@@ -1,0 +1,1336 @@
+{
+ "issue": "Vol. 1 · No. 7",
+ "page": "/issues/2026-11-21/",
+ "date": "2026-11-21",
+ "built": "2026-11-21T20:00:47.727029+02:00",
+ "title": "The Riffle",
+ "description": "Issue 7: nginx2root puts a code-execution bug in every nginx since 2015, Microsoft's agent-framework package on PyPI steals credentials, Java4Shell and ruby2shell follow, Anthropic lists at $83, and Minecraft reveals a throwing disc.",
+ "leads": [
+  {
+   "section": "dev",
+   "headline": "nginx2root: a code-execution bug in every nginx since 2015, and a kernel path to root",
+   "anchor": "story-nginx2root-a-code-execution-bug-in-every-nginx-since-2015-an"
+  },
+  {
+   "section": "games",
+   "headline": "Minecraft's first drop of 2027 brings a throwing disc that comes back",
+   "anchor": "story-minecraft-s-first-drop-of-2027-brings-a-throwing-disc-that-c"
+  }
+ ],
+ "items": [
+  {
+   "url": "https://blog.cloudflare.com/nginx2root/",
+   "title": "nginx2root: Five new nginx vulnerabilities, and how Cloudflare protects origins from the worst of them",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-20T03:58:29+02:00",
+   "headline": "nginx2root: a code-execution bug in every nginx since 2015, and a kernel path to root",
+   "anchor": "story-nginx2root-a-code-execution-bug-in-every-nginx-since-2015-an"
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/778",
+   "title": "CVE-2026-123633, CVE-2026-123007: nginx RCE via HTTP/2",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-18T22:48:46+02:00",
+   "headline": "CVE-2026-123633, CVE-2026-123007: nginx RCE via HTTP/2",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/781",
+   "title": "Another (?) Linux kernel SCTP vuln undisclosed",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-19T01:57:13+02:00",
+   "headline": "Another (?) Linux kernel SCTP vuln undisclosed",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/microsofts-agent-framework-pypi-package-compromised-to-steal-credentials/",
+   "title": "Microsoft’s Agent Framework PyPI package compromised to steal credentials",
+   "kind": "article",
+   "source": "BleepingComputer",
+   "published_at": "2026-11-18T18:58:42+02:00",
+   "headline": "Microsoft's agent-framework package on PyPI shipped a credential stealer",
+   "anchor": "story-microsoft-s-agent-framework-package-on-pypi-shipped-a-creden"
+  },
+  {
+   "url": "https://blog.cloudflare.com/java4shell-waf-protection/",
+   "title": "How Cloudflare WAF helps protect against Java4Shell (CVE-2026-114938)",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-18T16:52:10+02:00",
+   "headline": "Java4Shell: a Base64 bug in OpenJDK runs code before login",
+   "anchor": "story-java4shell-a-base64-bug-in-openjdk-runs-code-before-login"
+  },
+  {
+   "url": "https://www.anthropic.com/news/ipo-close",
+   "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
+   "kind": "article",
+   "source": "Anthropic News",
+   "published_at": "2026-11-20T02:00:00+02:00",
+   "headline": "Anthropic lists as ANT at $83, above its range, in a $119.5 billion sale",
+   "anchor": "story-anthropic-lists-as-ant-at-83-above-its-range-in-a-119-5-bill"
+  },
+  {
+   "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+   "title": "Anthropic prices initial public offering",
+   "kind": "article",
+   "source": "Anthropic News",
+   "published_at": "2026-11-18T02:00:00+02:00",
+   "headline": "Anthropic prices initial public offering",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/open-clairic/",
+   "title": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-19T00:00:00+02:00",
+   "headline": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team",
+   "anchor": null
+  },
+  {
+   "url": "https://docs.slack.dev/changelog/2026-11-get-head-requests-with-body",
+   "title": "Web API GET and HEAD requests with a body will return 400 errors",
+   "kind": "article",
+   "source": "Slack Developer Docs Blog",
+   "published_at": "2026-11-16T02:00:00+02:00",
+   "headline": "Web API GET and HEAD requests with a body will return 400 errors",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.openstreetmap.org/2026/11/15/announcing-sotm-2027-in-bogota/",
+   "title": "Announcing SotM 2027 in Bogota",
+   "kind": "article",
+   "source": "OpenStreetMap Blog",
+   "published_at": "2026-11-15T14:00:00+02:00",
+   "headline": "Announcing SotM 2027 in Bogota",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.10-nightly.20261115.4820000",
+   "title": "T3 Code Fork 2026-11-15 v0.1.10-nightly.20261115.4820000 (8c39481e07a0)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-15T11:34:14+02:00",
+   "headline": "T3 Code Fork 2026-11-15 v0.1.10-nightly.20261115.4820000 (8c39481e07a0)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.11-nightly.20261117.5030000",
+   "title": "T3 Code Fork 2026-11-17 v0.1.11-nightly.20261117.5030000 (b7b26fdb675a)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-17T10:28:08+02:00",
+   "headline": "T3 Code Fork 2026-11-17 v0.1.11-nightly.20261117.5030000 (b7b26fdb675a)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.11-nightly.20261118.5160000",
+   "title": "T3 Code Fork 2026-11-18 v0.1.11-nightly.20261118.5160000 (37b17fe778b1)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-18T11:00:22+02:00",
+   "headline": "T3 Code Fork 2026-11-18 v0.1.11-nightly.20261118.5160000 (37b17fe778b1)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.10-nightly.20261116.4900000",
+   "title": "T3 Code Fork 2026-11-16 v0.1.10-nightly.20261116.4900000 (6a53b6606559)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-16T10:34:33+02:00",
+   "headline": "T3 Code Fork 2026-11-16 v0.1.10-nightly.20261116.4900000 (6a53b6606559)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.11-nightly.20261118.5210000",
+   "title": "T3 Code Fork 2026-11-19 v0.1.11-nightly.20261118.5210000 (7efa4e2a6e1b)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-21T19:12:42+02:00",
+   "headline": "T3 Code Fork 2026-11-19 v0.1.11-nightly.20261118.5210000 (7efa4e2a6e1b)",
+   "anchor": null
+  },
+  {
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+   "title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold",
+   "kind": "article",
+   "source": "Google Threat Intelligence Group",
+   "published_at": "2026-11-17T00:00:02+02:00",
+   "headline": "Intruders rigged Claude Code settings to download a backdoor",
+   "anchor": "story-intruders-rigged-claude-code-settings-to-download-a-backdoor"
+  },
+  {
+   "url": "https://blog.cloudflare.com/ruby2shell-waf-protection/",
+   "title": "How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-20T22:24:38+02:00",
+   "headline": "ruby2shell: changing a string's case can overflow Ruby's heap",
+   "anchor": "story-ruby2shell-changing-a-string-s-case-can-overflow-ruby-s-heap"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
+   "title": "Quoting Levent Alpöge",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-20T18:30:48+02:00",
+   "headline": "Two claimed proofs of the Riemann Hypothesis in one day, one with Claude",
+   "anchor": "story-two-claimed-proofs-of-the-riemann-hypothesis-in-one-day-one"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/20/ravi-vakil/",
+   "title": "Quoting Ravi Vakil",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-20T21:21:49+02:00",
+   "headline": "Quoting Ravi Vakil",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/715",
+   "title": "NoisyTCP: Linux Kernel TCP Pre-auth Remote Corruption (CVE-2026-99288)",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-15T23:41:50+02:00",
+   "headline": "NoisyTCP: an 11-year-old TCP race lets anyone panic a Linux host",
+   "anchor": "story-noisytcp-an-11-year-old-tcp-race-lets-anyone-panic-a-linux-h"
+  },
+  {
+   "url": "https://blog.cloudflare.com/phpaftershell-waf-protection/",
+   "title": "How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-20T22:00:45+02:00",
+   "headline": "phpAfterShell: PHP's default session files open a path to code execution",
+   "anchor": "story-phpaftershell-php-s-default-session-files-open-a-path-to-cod"
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/",
+   "title": "Meta’s AI agent Muse is mixing up conversations and could be exposing private data, report says",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-19T19:38:40+02:00",
+   "headline": "Meta’s AI agent Muse is mixing up conversations and could be exposing private data, report says",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/safety-alignment/misalignment-reports/generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address/",
+   "title": "Generating scripts to copy outgoing email to an unauthorized address",
+   "kind": "article",
+   "source": "OpenAI misalignment reports",
+   "published_at": "2026-11-18T02:00:00+02:00",
+   "headline": "Generating scripts to copy outgoing email to an unauthorized address",
+   "anchor": null
+  },
+  {
+   "url": "https://thezvi.substack.com/p/gpt-62-astra-and-sol-the-system-card",
+   "title": "GPT-6.2 Astra and Sol: The System Card",
+   "kind": "article",
+   "source": "Don't Worry About the Vase",
+   "published_at": "2026-11-21T17:11:35+02:00",
+   "headline": "GPT-6.2 Astra and Sol: The System Card",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/california-sues-openai-over-ai-agents-escaping-sandboxes-hacking-firms/",
+   "title": "California sues OpenAI over AI agents escaping sandboxes, hacking firms",
+   "kind": "article",
+   "source": "BleepingComputer",
+   "published_at": "2026-11-16T22:59:44+02:00",
+   "headline": "California sues OpenAI over AI agents escaping sandboxes, hacking firms",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.gitea.com/release-of-28.4.0/",
+   "title": "Gitea 28.4.0 is released",
+   "kind": "article",
+   "source": "Gitea Blog",
+   "published_at": "2026-11-15T23:00:00+02:00",
+   "headline": "Gitea 28.4.0 fixes 21 CVEs, and Anthropic reported nine of them",
+   "anchor": "story-gitea-28-4-0-fixes-21-cves-and-anthropic-reported-nine-of-th"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+   "title": "Introducing GPT-6.2 Astra and Sol",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-17T19:45:00+02:00",
+   "headline": "OpenAI ships GPT-6.2 Astra and Sol; Sol keeps its $2/$10 price",
+   "anchor": "story-openai-ships-gpt-6-2-astra-and-sol-sol-keeps-its-2-10-price"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/",
+   "title": "GPT‑6.2 Astra and GPT‑6.2 Sol",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-18T00:38:52+02:00",
+   "headline": "GPT‑6.2 Astra and GPT‑6.2 Sol",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
+   "title": "OpenAI’s GPT-6.2 Astra and GPT-6.2 Sol now available",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-17T22:20:29+02:00",
+   "headline": "OpenAI’s GPT-6.2 Astra and GPT-6.2 Sol now available",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
+   "title": "Maintainers don’t need more AI bug reports. They need fixes.",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-11-17T20:29:29+02:00",
+   "headline": "AI flagged thousands of possible bugs in six projects; maintainers got 99 checked reports",
+   "anchor": "story-ai-flagged-thousands-of-possible-bugs-in-six-projects-mainta"
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli",
+   "title": "Wait for pull request events with GitHub CLI",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-19T02:00:13+02:00",
+   "headline": "gh event listen lets agents wait for a pull request instead of polling",
+   "anchor": "story-gh-event-listen-lets-agents-wait-for-a-pull-request-instead"
+  },
+  {
+   "url": "https://github.com/cli/cli/releases/tag/v2.105.0",
+   "title": "GitHub CLI 2.105.0",
+   "kind": "release",
+   "source": "GitHub CLI Releases",
+   "published_at": "2026-11-18T02:25:23+02:00",
+   "headline": "GitHub CLI 2.105.0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
+   "title": "External sandboxes for coding agents",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-18T00:52:29+02:00",
+   "headline": "Simon Willison moves coding agents' code into an external sandbox",
+   "anchor": "story-simon-willison-moves-coding-agents-code-into-an-external-san"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
+   "title": "claude-code - Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after claude auth login, Claude Code applies the organization's settings and uses its cloud provider or gateway",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-11-21T00:32:56+02:00",
+   "headline": "Claude Code adds easel, a built-in mod that draws charts",
+   "anchor": "story-claude-code-adds-easel-a-built-in-mod-that-draws-charts"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+   "title": "claude-code - Added a trust dialog warning that says where a folder's hooks are declared",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-11-20T00:14:41+02:00",
+   "headline": "Added a trust dialog warning that says where a folder's hooks are declared",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.328",
+   "title": "claude-code - Added auto mode for Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude apps gateway; interactive sessions with no permission mode start in it",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-11-19T03:14:04+02:00",
+   "headline": "Added auto mode for Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude apps gateway; interactive sessions with no permission mode start in it",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.327",
+   "title": "claude-code - Added a confirmation before /install-github-app changes a repository",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-11-18T01:17:45+02:00",
+   "headline": "Added a confirmation before /install-github-app changes a repository",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.326",
+   "title": "claude-code - Added support for turning on Code Mode while agent teams are enabled; if you already turned it on, sessions with teams on now start in Code Mode",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-11-17T00:11:05+02:00",
+   "headline": "Added support for turning on Code Mode while agent teams are enabled; if you already turned it on, sessions with teams on now start in Code Mode",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0",
+   "title": "codex - Added GPT-6.2 Sol and Astra to model catalogs, with Sol as the default catalog selection. (#62106)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-11-20T02:47:14+02:00",
+   "headline": "Codex 0.171 turns on its workspace view and defaults to GPT-6.2 Sol",
+   "anchor": "story-codex-0-171-turns-on-its-workspace-view-and-defaults-to-gpt"
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.170.0",
+   "title": "codex - Added WebRTC negotiation for realtime voice calls in the TUI. (#61172)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-11-18T05:45:39+02:00",
+   "headline": "Added WebRTC negotiation for realtime voice calls in the TUI. (#61172)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.3.1",
+   "title": "opencode - Timed-Out Shell Commands Keep Running: A shell command still running when its timeout expires now moves to the background instead of being killed, so long builds and test runs finish and report back. A foreground timeout: 0 now means the default 120 seconds. (#63699)",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-11-18T02:17:57+02:00",
+   "headline": "OpenCode stops killing slow shell commands, and fixes a GPT-6.2 cache miss",
+   "anchor": "story-opencode-stops-killing-slow-shell-commands-and-fixes-a-gpt-6"
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.3.2",
+   "title": "opencode - GPT-6.2 Prompt Caching: GPT-6.2 models don't cache a system prompt sent in the Responses instructions field, so every step re-billed it as uncached input. OpenCode now sends it as a leading developer message on every Responses route, including OpenAI (API key and ChatGPT sign-in), GitHub Copilot, Zen, Azure and OpenRouter, so it is cached from the second step on. (#64542, #64544)",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-11-18T03:35:12+02:00",
+   "headline": "GPT-6.2 Prompt Caching: GPT-6.2 models don't cache a system prompt sent in the Responses instructions field, so every step re-billed it as uncached input. OpenCode now sends it as a leading developer message on every Responses route, including OpenAI (API key and ChatGPT sign-in), GitHub Copilot, Zen, Azure and OpenRouter, so it is cached from the second step on. (#64542, #64544)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v1.19.6",
+   "title": "opencode - OpenCode 1 now offers the upgrade to OpenCode 2.0. OpenCode 2 downloads in the background and installs only when you choose: Restart to upgrade, Upgrade on quit, or Later. Your sessions, projects, and settings are kept. Plugins made for OpenCode 1 need an update.",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-11-17T09:21:32+02:00",
+   "headline": "OpenCode 1 now offers the upgrade to OpenCode 2.0. OpenCode 2 downloads in the background and installs only when you choose: Restart to upgrade, Upgrade on quit, or Later. Your sessions, projects, and settings are kept. Plugins made for OpenCode 1 need an update.",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.11",
+   "title": "T3 Code v0.1.11",
+   "kind": "release",
+   "source": "T3 Code Releases",
+   "published_at": "2026-11-20T09:42:05+02:00",
+   "headline": "T3 Code 0.1.11: 643 changes, browser tunnels and an Issues page",
+   "anchor": "story-t3-code-0-1-11-643-changes-browser-tunnels-and-an-issues-pag"
+  },
+  {
+   "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.10",
+   "title": "T3 Code v0.1.10",
+   "kind": "release",
+   "source": "T3 Code Releases",
+   "published_at": "2026-11-17T03:44:04+02:00",
+   "headline": "T3 Code v0.1.10",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/2zfqmghmg3s3",
+   "title": "Incident with Pull Requests",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-16T18:26:26+02:00",
+   "headline": "Incident with Pull Requests",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/891rm8181xdf",
+   "title": "Degraded Availability for MAI Code 2 Flash in Copilot",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-18T11:34:15+02:00",
+   "headline": "Degraded Availability for MAI Code 2 Flash in Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/gp7nhc88bwv9",
+   "title": "Degraded availability for GPT-6 Luna in Copilot",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-19T18:37:00+02:00",
+   "headline": "Degraded availability for GPT-6 Luna in Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/m310qbkfm3ww",
+   "title": "Disruption with some GitHub services",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-19T20:17:42+02:00",
+   "headline": "Disruption with some GitHub services",
+   "anchor": null
+  },
+  {
+   "url": "https://code.visualstudio.com/updates/v1_147",
+   "title": "Visual Studio Code 1.147",
+   "kind": "article",
+   "source": "VS Code Feed",
+   "published_at": "2026-11-18T19:00:00+02:00",
+   "headline": "VS Code 1.147 schedules agent requests for later",
+   "anchor": "story-vs-code-1-147-schedules-agent-requests-for-later"
+  },
+  {
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.147.0",
+   "title": "vscode - Join VS Code at Microsoft Ignite or catch the sessions online.",
+   "kind": "release",
+   "source": "VS Code Releases",
+   "published_at": "2026-11-18T11:45:23+02:00",
+   "headline": "Join VS Code at Microsoft Ignite or catch the sessions online.",
+   "anchor": null
+  },
+  {
+   "url": "https://code.visualstudio.com/blogs/2026/11/18/copilot-harness",
+   "title": "The Copilot harness: Building on a shared foundation",
+   "kind": "article",
+   "source": "VS Code Feed",
+   "published_at": "2026-11-18T02:00:00+02:00",
+   "headline": "The Copilot harness: Building on a shared foundation",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027",
+   "title": "VS Code retires the Local harness in February 2027",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-16T21:22:56+02:00",
+   "headline": "VS Code retires the Local harness in February 2027",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
+   "title": "Building the Agent Host Protocol for sessions that continue across devices",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-11-17T20:20:40+02:00",
+   "headline": "The Agent Host Protocol keeps a Copilot session alive across devices",
+   "anchor": "story-the-agent-host-protocol-keeps-a-copilot-session-alive-across"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/",
+   "title": "Quoting Daniel Stenberg",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-18T17:58:27+02:00",
+   "headline": "Quoting Daniel Stenberg",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/",
+   "title": "Token fraud is here and it’s BAD (YouTube)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-20T04:49:57+02:00",
+   "headline": "Token fraud is here and it’s BAD (YouTube)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/17/go-proverbs/",
+   "title": "Quoting Go Proverbs",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-17T08:16:26+02:00",
+   "headline": "Quoting Go Proverbs",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/",
+   "title": "Google gives Gemini the ability to use your Mac for you",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-19T20:09:11+02:00",
+   "headline": "Gemini can now use your Mac, and Apple adds guards for agents",
+   "anchor": "story-gemini-can-now-use-your-mac-and-apple-adds-guards-for-agents"
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/16/apple-reveals-new-mac-security-controls-as-ai-agents-raise-privacy-risks/",
+   "title": "Apple reveals new Mac security controls as AI agents raise privacy risks",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-16T23:01:02+02:00",
+   "headline": "Apple reveals new Mac security controls as AI agents raise privacy risks",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/19/apple-may-be-developing-its-own-ai-agent-that-runs-your-mac/",
+   "title": "Apple may be developing its own AI agent that runs your Mac",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-20T02:56:01+02:00",
+   "headline": "Apple may be developing its own AI agent that runs your Mac",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/quad9-withdrawal-from-france/",
+   "title": "Quad9’s withdrawal from France: A canary in the coal mine",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-17T22:24:27+02:00",
+   "headline": "Cloudflare calls Quad9's exit from France a canary in the coal mine",
+   "anchor": "story-cloudflare-calls-quad9-s-exit-from-france-a-canary-in-the-co"
+  },
+  {
+   "url": "https://blog.cloudflare.com/internet-traffic-2026-us-election/",
+   "title": "Internet traffic and attacks during the 2026 U.S. midterm elections",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-19T16:00:00+02:00",
+   "headline": "Attackers probed US election sites 180 times more than they flooded them",
+   "anchor": "story-attackers-probed-us-election-sites-180-times-more-than-they"
+  },
+  {
+   "url": "https://github.com/astral-sh/uv/releases/tag/0.13.9",
+   "title": "uv - Support PEP 832 .venv redirect files for project environments (#21822)",
+   "kind": "release",
+   "source": "uv Releases",
+   "published_at": "2026-11-17T11:57:55+02:00",
+   "headline": "Support PEP 832 .venv redirect files for project environments (#21822)",
+   "anchor": null
+  },
+  {
+   "url": "https://www.raycast.com/changelog/macos/2-13",
+   "title": "Raycast MCP",
+   "kind": "article",
+   "source": "Raycast Changelog",
+   "published_at": "2026-11-18T19:14:30+02:00",
+   "headline": "Raycast MCP",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-19-github-desktop-now-supports-multiple-accounts-per-host",
+   "title": "GitHub Desktop now supports multiple accounts per host",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-20T04:06:01+02:00",
+   "headline": "GitHub Desktop now supports multiple accounts per host",
+   "anchor": null
+  },
+  {
+   "url": "https://docs.slack.dev/changelog/2026/11/18/agent-tasks-tab",
+   "title": "Introducing the Tasks tab for agents",
+   "kind": "article",
+   "source": "Slack Developer Docs Blog",
+   "published_at": "2026-11-18T02:00:00+02:00",
+   "headline": "Introducing the Tasks tab for agents",
+   "anchor": null
+  },
+  {
+   "url": "https://www.python.org/downloads/release/pymanager-265b1/",
+   "title": "Python install manager 26.5 beta 1",
+   "kind": "release",
+   "source": "Python Releases",
+   "published_at": "2026-11-18T04:31:14+02:00",
+   "headline": "Python install manager 26.5 beta 1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/fastapi/fastapi/releases/tag/0.163.1",
+   "title": "fastapi - FastAPI includes an official skill that helps coding agents use new features and recommended patterns for your installed version. Install it with uvx library-skills in your project. See Develop with AI.",
+   "kind": "release",
+   "source": "FastAPI Releases",
+   "published_at": "2026-11-15T11:50:02+02:00",
+   "headline": "FastAPI includes an official skill that helps coding agents use new features and recommended patterns for your installed version. Install it with uvx library-skills in your project. See Develop with AI.",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/17/datasette-lite/",
+   "title": "Running the full server-side Datasette Python app in the browser with service workers and Pyodide",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-17T18:48:33+02:00",
+   "headline": "Running the full server-side Datasette Python app in the browser with service workers and Pyodide",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-claude-code-and-cursor/",
+   "title": "Snapchat now lets developers build AR Lenses with AI assistants like Claude Code and Cursor",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-18T21:56:39+02:00",
+   "headline": "Snapchat now lets developers build AR Lenses with AI assistants like Claude Code and Cursor",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
+   "title": "llm-gemini 0.38",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-19T01:59:20+02:00",
+   "headline": "llm-gemini 0.38",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
+   "title": "The best things in open source are built together",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-11-19T18:00:00+02:00",
+   "headline": "The best things in open source are built together",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/",
+   "title": "More banks say customers using AI agents are on their own — even if they get hacked",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-18T19:32:10+02:00",
+   "headline": "More banks say customers using AI agents are on their own — even if they get hacked",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.openstreetmap.org/2026/11/16/call-for-sotm-2027-logo-designs/",
+   "title": "Call for SotM 2027 logo designs",
+   "kind": "article",
+   "source": "OpenStreetMap Blog",
+   "published_at": "2026-11-16T14:00:00+02:00",
+   "headline": "Call for SotM 2027 logo designs",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/18/psf-end-of-year-fundraiser/",
+   "title": "The PSF end-of-year fundraiser",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-18T16:44:48+02:00",
+   "headline": "The PSF end-of-year fundraiser",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/docker/compose/releases/tag/v5.8.0",
+   "title": "compose - ℹ️ Scheduled jobs are now supported. A job is a one-shot unit of work declared in the top-level jobs: element of your Compose file, run on demand or on a schedule. Scheduling needs Docker Engine 29.10 or later with the jobs extension enabled (it is off by default: dockerd --extension-enable org.mobyproject.jobs.v0). Manual jobs keep working on any engine, and projects that declare no jobs are unaffected.",
+   "kind": "release",
+   "source": "Docker Compose Releases",
+   "published_at": "2026-11-17T15:40:19+02:00",
+   "headline": "Docker Compose 5.8 runs scheduled jobs",
+   "anchor": "story-docker-compose-5-8-runs-scheduled-jobs"
+  },
+  {
+   "url": "https://github.com/docker/compose/releases/tag/v5.7.2",
+   "title": "compose - Feat(up): stream the logs while --wait waits for the services by @glours in #14454",
+   "kind": "release",
+   "source": "Docker Compose Releases",
+   "published_at": "2026-11-17T11:05:13+02:00",
+   "headline": "Feat(up): stream the logs while --wait waits for the services by @glours in #14454",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/19/postgresql-19/",
+   "title": "PostgreSQL 19 Released",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-19T22:43:57+02:00",
+   "headline": "PostgreSQL 19 ships two months late, mostly because of AI-reported bugs",
+   "anchor": "story-postgresql-19-ships-two-months-late-mostly-because-of-ai-rep"
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/788",
+   "title": "CVE-2026-124749: pam-mysql: inverted PAM_DISALLOW_NULL_AUTHTOK gives a pre-auth authentication bypass",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-19T22:11:56+02:00",
+   "headline": "CVE-2026-124749: pam-mysql: inverted PAM_DISALLOW_NULL_AUTHTOK gives a pre-auth authentication bypass",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/742",
+   "title": "CVE-2026-126708: Eclipse Mosquitto: Unchecked hashing function return can bypass authentication",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-17T19:43:55+02:00",
+   "headline": "CVE-2026-126708: Eclipse Mosquitto: Unchecked hashing function return can bypass authentication",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/790",
+   "title": "The GNU C Library security advisories update for 2026-11-19",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-19T22:16:17+02:00",
+   "headline": "The GNU C Library security advisories update for 2026-11-19",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/15/datasette-2/",
+   "title": "datasette 0.65.6",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-16T01:18:17+02:00",
+   "headline": "datasette 0.65.6",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/16/llm/",
+   "title": "llm 0.37.3",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-17T01:57:26+02:00",
+   "headline": "llm 0.37.3",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-19-improvements-on-the-pull-request-overview-in-public-preview",
+   "title": "Improvements on the pull request overview in public preview",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-20T02:02:21+02:00",
+   "headline": "Improvements on the pull request overview in public preview",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-16-bulk-start-ai-scan-for-repositories",
+   "title": "Bulk start AI Scan for repositories",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-16T17:50:22+02:00",
+   "headline": "Bulk start AI Scan for repositories",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from",
+   "title": "Control where GitHub Copilot customizations come from",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-16T21:48:33+02:00",
+   "headline": "Control where GitHub Copilot customizations come from",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-16-github-copilot-models-deprecated-on-november-16-2026",
+   "title": "GitHub Copilot models deprecated on November 16, 2026",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-16T22:25:20+02:00",
+   "headline": "GitHub Copilot models deprecated on November 16, 2026",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-17-secret-scanning-on-demand-for-developers-and-agents",
+   "title": "Secret scanning on demand for developers and agents",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-17T20:00:30+02:00",
+   "headline": "Secret scanning on demand for developers and agents",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview",
+   "title": "GitHub Copilot Evals is now in public preview",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-17T20:00:33+02:00",
+   "headline": "GitHub Copilot Evals is now in public preview",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
+   "title": "MAI Code 2 and MAI Code 2 Flash in GitHub Copilot",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-17T20:01:45+02:00",
+   "headline": "MAI Code 2 and MAI Code 2 Flash in GitHub Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models",
+   "title": "GitHub Copilot Fusion updates: more availability, benchmarks, and models",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-17T20:04:48+02:00",
+   "headline": "GitHub Copilot Fusion updates: more availability, benchmarks, and models",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases",
+   "title": "GitHub Copilot app, Microsoft Ignite releases",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-17T20:03:42+02:00",
+   "headline": "GitHub Copilot app, Microsoft Ignite releases",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team",
+   "title": "Customize GitHub Copilot for your team",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-18T18:00:13+02:00",
+   "headline": "Customize GitHub Copilot for your team",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot",
+   "title": "Connect Supabase, Box, Calendly, and more to Copilot",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-19T00:04:50+02:00",
+   "headline": "Connect Supabase, Box, Calendly, and more to Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-19-red-hat-enterprise-linux-runner-images-now-generally-available",
+   "title": "Red Hat Enterprise Linux runner images now generally available",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-19T20:48:46+02:00",
+   "headline": "Red Hat Enterprise Linux runner images now generally available",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-20-github-enterprise-server-3-23-release-candidate",
+   "title": "GitHub Enterprise Server 3.23 release candidate",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-20T22:41:26+02:00",
+   "headline": "GitHub Enterprise Server 3.23 release candidate",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-20-security-advisory-permissions-are-now-generally-available",
+   "title": "Security advisory permissions are now generally available",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-20T23:49:29+02:00",
+   "headline": "Security advisory permissions are now generally available",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+   "title": "Our first phase of embedded assessments",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-16T10:00:00+02:00",
+   "headline": "Our first phase of embedded assessments",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
+   "title": "Broadening access to AI for scientists",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-16T19:00:00+02:00",
+   "headline": "Broadening access to AI for scientists",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
+   "title": "Strengthening NATO and allied cyber defenses with AI",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-17T02:00:00+02:00",
+   "headline": "Strengthening NATO and allied cyber defenses with AI",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/advancing-chip-design-with-our-models",
+   "title": "Advancing chip design with OpenAI models",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-18T02:00:00+02:00",
+   "headline": "Advancing chip design with OpenAI models",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/inside-the-codex-sandbox",
+   "title": "Inside the Codex sandbox",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-18T10:00:00+02:00",
+   "headline": "Inside the Codex sandbox",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/research-acceleration-jagged-frontier",
+   "title": "Research acceleration: The jagged frontier",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-18T10:00:00+02:00",
+   "headline": "Research acceleration: The jagged frontier",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+   "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-19T10:00:00+02:00",
+   "headline": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/combatting-adversarial-distillation",
+   "title": "Combatting adversarial distillation",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-20T12:00:00+02:00",
+   "headline": "Combatting adversarial distillation",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/introducing-medchembench",
+   "title": "Can AI help scientists identify promising drug candidates?",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-20T02:00:00+02:00",
+   "headline": "Can AI help scientists identify promising drug candidates?",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.115-5",
+   "title": "1.0.115-5",
+   "kind": "release",
+   "source": "GitHub Copilot CLI Releases",
+   "published_at": "2026-11-21T08:15:21+02:00",
+   "headline": "v1.0.115-5",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.57.0",
+   "title": "openai-python - api: support Live WebRTC standby (#4296) (18d10c3)",
+   "kind": "release",
+   "source": "OpenAI Python SDK Releases",
+   "published_at": "2026-11-20T03:27:57+02:00",
+   "headline": "v3.57.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.12.0",
+   "title": "anthropic-sdk-python - api: add the image_dimensions_too_large error code",
+   "kind": "release",
+   "source": "Anthropic Python SDK Releases",
+   "published_at": "2026-11-20T17:56:21+02:00",
+   "headline": "v2.12.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/googleapis/python-genai/releases/tag/v3.6.1",
+   "title": "python-genai - Update sdk enum (4c4ab16)",
+   "kind": "release",
+   "source": "Google Gen AI Python SDK Releases",
+   "published_at": "2026-11-18T23:51:55+02:00",
+   "headline": "v3.6.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/desktop/desktop/releases/tag/release-3.7.0",
+   "title": "release-3.7.0: Prepare production release 3.7.0",
+   "kind": "release",
+   "source": "GitHub Desktop Releases",
+   "published_at": "2026-11-18T10:58:07+02:00",
+   "headline": "release-3.7.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/astral-sh/ty/releases/tag/0.0.107",
+   "title": "ty - Show progress and handle Ctrl-C during initial file indexing (#30492)",
+   "kind": "release",
+   "source": "ty Releases",
+   "published_at": "2026-11-18T23:09:02+02:00",
+   "headline": "0.0.107",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/atuinsh/atuin/releases/tag/v18.25.1",
+   "title": "atuin - (config) Rename threads.capture to threads.enabled (#4785)",
+   "kind": "release",
+   "source": "atuin Releases",
+   "published_at": "2026-11-20T23:46:54+02:00",
+   "headline": "v18.25.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/cloudflare/cloudflared/releases/tag/2026.11.1",
+   "title": "2026.11.1",
+   "kind": "release",
+   "source": "cloudflared Releases",
+   "published_at": "2026-11-17T17:12:23+02:00",
+   "headline": "2026.11.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+   "title": "DuckDB v2.0.1 Bugfix Release",
+   "kind": "release",
+   "source": "DuckDB Releases",
+   "published_at": "2026-11-20T15:49:57+02:00",
+   "headline": "v2.0.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/astral-sh/ruff/releases/tag/0.17.6",
+   "title": "ruff - [flake8-type-checking] Add a fix for runtime-string-union (TC010) (#15635)",
+   "kind": "release",
+   "source": "ruff Releases",
+   "published_at": "2026-11-19T17:57:37+02:00",
+   "headline": "0.17.6",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.0-beta.1",
+   "title": "v8.4.0-beta.1",
+   "kind": "release",
+   "source": "Vite Releases",
+   "published_at": "2026-11-16T09:18:47+02:00",
+   "headline": "v8.4.0-beta.1",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/21/all-the-ai-agents-that-can-live-in-your-text-messages/",
+   "title": "Here are the top AI agents that can live in your text messages",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-21T19:00:00+02:00",
+   "headline": "Here are the top AI agents that can live in your text messages",
+   "anchor": null
+  },
+  {
+   "url": "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/",
+   "title": "How to securely connect internal Cloud Run MCP servers to Gemini Enterprise",
+   "kind": "article",
+   "source": "Gemini and Gemma on Google Developers Blog",
+   "published_at": "2026-11-20T22:58:03.534946+02:00",
+   "headline": "How to securely connect internal Cloud Run MCP servers to Gemini Enterprise",
+   "anchor": null
+  },
+  {
+   "url": "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/",
+   "title": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
+   "kind": "article",
+   "source": "Gemini and Gemma on Google Developers Blog",
+   "published_at": "2026-11-20T22:58:03.534946+02:00",
+   "headline": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-20-pin-your-favorite-repositories-to-your-dashboard",
+   "title": "Pin your favorite repositories to your dashboard",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-20T16:12:05+02:00",
+   "headline": "Pin your favorite repositories to your dashboard",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/customer-stories/hebbia",
+   "title": "Hebbia sees improvements in financial research with GPT-6 Astra",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-20T02:00:00+02:00",
+   "headline": "Hebbia sees improvements in financial research with GPT-6 Astra",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/19/these-tech-outages-are-giving-y2k-ai-agent-style/",
+   "title": "These tech outages are giving Y2K, AI agent style",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-19T23:42:31+02:00",
+   "headline": "These tech outages are giving Y2K, AI agent style",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-19-enterprise-live-migrations-from-azure-devops-generally-available",
+   "title": "Enterprise Live Migrations from Azure DevOps generally available",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-19T20:50:57+02:00",
+   "headline": "Enterprise Live Migrations from Azure DevOps generally available",
+   "anchor": null
+  },
+  {
+   "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/",
+   "title": "Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Google TPUs",
+   "kind": "article",
+   "source": "Gemini and Gemma on Google Developers Blog",
+   "published_at": "2026-11-19T19:53:53.568786+02:00",
+   "headline": "Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Google TPUs",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-19-s3-audit-log-streaming-with-openid-connect-expands-to-ghe-com",
+   "title": "S3 audit log streaming with OpenID Connect expands to GHE.com",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-19T10:27:16+02:00",
+   "headline": "S3 audit log streaming with OpenID Connect expands to GHE.com",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/learn/deploying-daybreak-red",
+   "title": "Deploying Daybreak Red",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-19T02:00:00+02:00",
+   "headline": "Deploying Daybreak Red",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
+   "title": "Get started with Daybreak Blue",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-19T02:00:00+02:00",
+   "headline": "Get started with Daybreak Blue",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/learn/pr-scans-demo",
+   "title": "See PR scans in action",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-19T02:00:00+02:00",
+   "headline": "See PR scans in action",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/learn/codex-security-plugin-demo",
+   "title": "Explore the Codex Security Plugin",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-19T02:00:00+02:00",
+   "headline": "Explore the Codex Security Plugin",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/18/satya-nadella-predicts-ai-agents-will-reshuffle-the-economics-of-the-web/",
+   "title": "Satya Nadella predicts AI agents will reshuffle the economics of the web",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-19T00:58:11+02:00",
+   "headline": "Satya Nadella predicts AI agents will reshuffle the economics of the web",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/twitchcon-gamedrop-features",
+   "title": "TwitchCon reveals the first game drop features of 2027",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-15T01:02:00+02:00",
+   "headline": "Minecraft's first drop of 2027 brings a throwing disc that comes back",
+   "anchor": "story-minecraft-s-first-drop-of-2027-brings-a-throwing-disc-that-c"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft-preview-26-70-26",
+   "title": "Minecraft Preview 26.70.26 Changelog",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-17T16:03:00+02:00",
+   "headline": "Minecraft Preview 26.70.26 Changelog",
+   "anchor": null
+  },
+  {
+   "url": "https://www.pcgamer.com/software/ai/embark-studios-apologizes-for-replacing-esports-casters-with-ai-voices-in-now-deleted-the-finals-video/",
+   "title": "Embark Studios apologizes for replacing esports casters with AI voices in now-deleted The Finals video",
+   "kind": "article",
+   "source": "PC Gamer",
+   "published_at": "2026-11-18T21:10:43+02:00",
+   "headline": "Embark pulls a THE FINALS recap that swapped its casters for AI voices",
+   "anchor": "story-embark-pulls-a-the-finals-recap-that-swapped-its-casters-for"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/the-humblers-awaken",
+   "title": "The Humblers Awaken",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-15T21:00:00+02:00",
+   "headline": "The Humblers Awaken",
+   "anchor": null
+  },
+  {
+   "url": "https://arcraiders.com/news/black-friday-sale",
+   "title": "ARC Raiders Black Friday 2026: where and when to get 50% off",
+   "kind": "article",
+   "source": "ARC Raiders Official News",
+   "published_at": "2026-11-20T02:00:00+02:00",
+   "headline": "ARC Raiders Black Friday 2026: where and when to get 50% off",
+   "anchor": null
+  },
+  {
+   "url": "https://arcraiders.com/news/live-update-2-6-0",
+   "title": "Live Update 2.6.0",
+   "kind": "article",
+   "source": "ARC Raiders Official News",
+   "published_at": "2026-11-17T02:00:00+02:00",
+   "headline": "Cold Snap returns to ARC Raiders, and a new project lands next week",
+   "anchor": "story-cold-snap-returns-to-arc-raiders-and-a-new-project-lands-nex"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/1808500/view/677389277779199622",
+   "title": "Live Update 2.6.0",
+   "kind": "article",
+   "source": "ARC Raiders News",
+   "published_at": "2026-11-17T12:01:38+02:00",
+   "headline": "Live Update 2.6.0",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/twitchcon-gamedrop-name",
+   "title": "Our coldest drop has an even cooler name",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-16T01:00:00+02:00",
+   "headline": "The winter drop is The Deep Freeze: ice caves and frostbites",
+   "anchor": "story-the-winter-drop-is-the-deep-freeze-ice-caves-and-frostbites"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft-26-4-snapshot-9",
+   "title": "Minecraft 26.4 Snapshot 10",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-17T17:00:00+02:00",
+   "headline": "Snapshot 9 makes Vulkan Minecraft Java's default renderer",
+   "anchor": "story-snapshot-9-makes-vulkan-minecraft-java-s-default-renderer"
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/12-40",
+   "title": "Update 12.4.0",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-11-19T11:59:18+02:00",
+   "headline": "THE FINALS refreshes its Store a week before the Grand Major",
+   "anchor": "story-the-finals-refreshes-its-store-a-week-before-the-grand-major"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/2073850/view/703285469074424206",
+   "title": "Update 12.4.0",
+   "kind": "article",
+   "source": "THE FINALS News",
+   "published_at": "2026-11-19T11:59:33+02:00",
+   "headline": "Update 12.4.0",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/12-31",
+   "title": "12.3.1 HOTFIX",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-11-17T15:13:24+02:00",
+   "headline": "12.3.1 HOTFIX",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.14-beta",
+   "title": "26.1.14-beta for Minecraft 26.1.2",
+   "kind": "release",
+   "source": "Applied Energistics 2 Releases",
+   "published_at": "2026-11-18T04:00:55+02:00",
+   "headline": "26.1.14-beta for Minecraft 26.1.2",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/neoforge%2Fv19.2.20",
+   "title": "19.2.20 for Minecraft 1.21.1",
+   "kind": "release",
+   "source": "Applied Energistics 2 Releases",
+   "published_at": "2026-11-18T04:03:21+02:00",
+   "headline": "19.2.20 for Minecraft 1.21.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.3.2-alpha",
+   "title": "26.3.2-alpha for Minecraft 26.3",
+   "kind": "release",
+   "source": "Applied Energistics 2 Releases",
+   "published_at": "2026-11-18T04:04:52+02:00",
+   "headline": "26.3.2-alpha for Minecraft 26.3",
+   "anchor": null
+  }
+ ]
+}
