@@ -1,0 +1,985 @@
+{
+ "issue": "Vol. 1 · No. 8",
+ "page": "/issues/2026-11-28/",
+ "date": "2026-11-28",
+ "built": "2026-11-28T23:44:05.514378+02:00",
+ "title": "The Riffle",
+ "description": "Issue 8: Claude moves Anthropic's Messages API to Rust and cuts CPU 70%, NFS2ROOT gives remote root on Linux file servers, a Cacti zero-day goes public, Claude Ship lets agents approve pull requests, and THE FINALS plays for its Throne.",
+ "leads": [
+  {
+   "section": "dev",
+   "headline": "Claude moved Anthropic's Messages API from Python to Rust; CPU per request fell 70%",
+   "anchor": "story-claude-moved-anthropic-s-messages-api-from-python-to-rust-cp"
+  },
+  {
+   "section": "games",
+   "headline": "THE FINALS crowns its world champion on a new Throne in Stockholm",
+   "anchor": "story-the-finals-crowns-its-world-champion-on-a-new-throne-in-stoc"
+  }
+ ],
+ "items": [
+  {
+   "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+   "title": "Migrating our Messages API to Rust",
+   "kind": "article",
+   "source": "Anthropic Engineering",
+   "published_at": "2026-11-25T02:00:00+02:00",
+   "headline": "Claude moved Anthropic's Messages API from Python to Rust; CPU per request fell 70%",
+   "anchor": "story-claude-moved-anthropic-s-messages-api-from-python-to-rust-cp"
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
+   "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
+   "kind": "article",
+   "source": "BleepingComputer",
+   "published_at": "2026-11-27T10:06:58+02:00",
+   "headline": "NFS2ROOT: a 12-year-old nfsd bug gives remote root on Linux file servers",
+   "anchor": "story-nfs2root-a-12-year-old-nfsd-bug-gives-remote-root-on-linux-f"
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
+   "title": "Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-24T00:05:50+02:00",
+   "headline": "Claude Ship lets agents approve routine pull requests",
+   "anchor": "story-claude-ship-lets-agents-approve-routine-pull-requests"
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
+   "title": "OpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug",
+   "kind": "article",
+   "source": "BleepingComputer",
+   "published_at": "2026-11-26T23:06:22+02:00",
+   "headline": "A billing fix makes GPT-6.2 Astra limits arrive 40% sooner",
+   "anchor": "story-a-billing-fix-makes-gpt-6-2-astra-limits-arrive-40-sooner"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
+   "title": "Quoting Jack Despain Zhou",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-26T17:09:31+02:00",
+   "headline": "Quoting Jack Despain Zhou",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/874",
+   "title": "New OpenSSL Releases on 1 December",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-24T19:09:18+02:00",
+   "headline": "New OpenSSL Releases on 1 December",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+   "title": "Copilot code review billing will default to the organization",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-26T00:18:03+02:00",
+   "headline": "Copilot code review billing will default to the organization",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.13.0",
+   "title": "anthropic-sdk-python - api: add an error code to Message Batches creation",
+   "kind": "release",
+   "source": "Anthropic Python SDK Releases",
+   "published_at": "2026-11-23T20:34:26+02:00",
+   "headline": "api: add an error code to Message Batches creation",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261122.5290000",
+   "title": "T3 Code Fork 2026-11-22 v0.1.12-nightly.20261122.5290000 (a4546af8a945)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-22T20:37:09+02:00",
+   "headline": "T3 Code Fork 2026-11-22 v0.1.12-nightly.20261122.5290000 (a4546af8a945)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5350000",
+   "title": "T3 Code Fork 2026-11-23 v0.1.12-nightly.20261123.5350000 (69f38876b7dd)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-23T09:16:47+02:00",
+   "headline": "T3 Code Fork 2026-11-23 v0.1.12-nightly.20261123.5350000 (69f38876b7dd)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5400000",
+   "title": "T3 Code Fork 2026-11-24 v0.1.12-nightly.20261123.5400000 (9c6756037e0d)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-24T11:00:04+02:00",
+   "headline": "T3 Code Fork 2026-11-24 v0.1.12-nightly.20261123.5400000 (9c6756037e0d)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000",
+   "title": "T3 Code Fork 2026-11-25 v0.1.12-nightly.20261125.5590000 (dbdfce7efba1)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-25T10:52:51+02:00",
+   "headline": "T3 Code Fork 2026-11-25 v0.1.12-nightly.20261125.5590000 (dbdfce7efba1)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.13-nightly.20261125.5690000",
+   "title": "T3 Code Fork 2026-11-26 (a71b0a526632)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-26T09:02:50+02:00",
+   "headline": "T3 Code Fork 2026-11-26 (a71b0a526632)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000",
+   "title": "T3 Code Fork 2026-11-27 v0.1.14-nightly.20261127.5830000 (1b53ca5a9410)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-27T10:38:19+02:00",
+   "headline": "T3 Code Fork 2026-11-27 v0.1.14-nightly.20261127.5830000 (1b53ca5a9410)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261128.5950000",
+   "title": "T3 Code Fork 2026-11-28 v0.1.14-nightly.20261128.5950000 (726c2163f28d)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-11-28T12:55:59+02:00",
+   "headline": "T3 Code Fork 2026-11-28 v0.1.14-nightly.20261128.5950000 (726c2163f28d)",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
+   "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
+   "kind": "article",
+   "source": "BleepingComputer",
+   "published_at": "2026-11-27T19:06:13+02:00",
+   "headline": "A public Cacti zero-day runs commands in four requests, without a login",
+   "anchor": "story-a-public-cacti-zero-day-runs-commands-in-four-requests-witho"
+  },
+  {
+   "url": "https://gizmodo.com/one-ai-companys-overcaution-seems-to-be-many-users-sabotage-2000846414",
+   "title": "Anthropic's 'Overcaution' Seems to Be Many Users' 'Sabotage'",
+   "kind": "article",
+   "source": "Gizmodo",
+   "published_at": "2026-11-28T20:00:00+02:00",
+   "headline": "Anthropic's 'Overcaution' Seems to Be Many Users' 'Sabotage'",
+   "anchor": null
+  },
+  {
+   "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
+   "title": "Chinese-nexus actor's Cairn AI agents found a zero-day on their own",
+   "kind": "article",
+   "source": "AWS Security Blog",
+   "published_at": "2026-11-20T19:30:13+02:00",
+   "headline": "Chinese-nexus actor's Cairn AI agents found a zero-day on their own",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/",
+   "title": "Even the best AI agents struggle with everyday life",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-24T23:33:29+02:00",
+   "headline": "Even the best AI agents struggle with everyday life",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/890",
+   "title": "Slow Ubuntu security response times",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-25T19:34:22+02:00",
+   "headline": "Nine days after NoisyTCP, Ubuntu still had no kernel fix",
+   "anchor": "story-nine-days-after-noisytcp-ubuntu-still-had-no-kernel-fix"
+  },
+  {
+   "url": "https://blog.jetbrains.com/security/2026/11/java4shell-vulnerability/",
+   "title": "Java4Shell Vulnerability: Update Your JetBrains IDEs, ReSharper, .NET Tools, Toolbox App, and Gateway Now",
+   "kind": "article",
+   "source": "IntelliJ IDEA Blog",
+   "published_at": "2026-11-24T19:03:53+02:00",
+   "headline": "Java4Shell reaches JetBrains IDEs: update them, then your project JDKs",
+   "anchor": "story-java4shell-reaches-jetbrains-ides-update-them-then-your-proj"
+  },
+  {
+   "url": "https://openai.com/index/introducing-shirudo",
+   "title": "OpenAI and Cisco introduce Shirudo",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-23T23:20:00+02:00",
+   "headline": "Shirudo shields running Linux systems until the patch lands",
+   "anchor": "story-shirudo-shields-running-linux-systems-until-the-patch-lands"
+  },
+  {
+   "url": "https://github.com/cli/cli/releases/tag/v2.106.0",
+   "title": "GitHub CLI 2.106.0",
+   "kind": "release",
+   "source": "GitHub CLI Releases",
+   "published_at": "2026-11-26T00:57:46+02:00",
+   "headline": "gh 2.106.0 fixes seven security bugs, one in skill updates",
+   "anchor": "story-gh-2-106-0-fixes-seven-security-bugs-one-in-skill-updates"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+   "title": "Three LLM inflection points in twelve months",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-25T01:02:07+02:00",
+   "headline": "A year after Opus 4.5, Simon Willison counts three leaps",
+   "anchor": "story-a-year-after-opus-4-5-simon-willison-counts-three-leaps"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
+   "title": "claude-code - Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-11-25T03:32:14+02:00",
+   "headline": "Claude Code loads skills from MCP servers, in beta",
+   "anchor": "story-claude-code-loads-skills-from-mcp-servers-in-beta"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+   "title": "claude-code - Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-11-23T23:34:41+02:00",
+   "headline": "Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.12",
+   "title": "T3 Code v0.1.12",
+   "kind": "release",
+   "source": "T3 Code Releases",
+   "published_at": "2026-11-25T09:36:07+02:00",
+   "headline": "T3 Code 0.1.12: 1,092 changes from 226 contributors, and workflows",
+   "anchor": "story-t3-code-0-1-12-1-092-changes-from-226-contributors-and-workf"
+  },
+  {
+   "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+   "title": "T3 Code v0.1.13",
+   "kind": "release",
+   "source": "T3 Code Releases",
+   "published_at": "2026-11-26T21:32:24+02:00",
+   "headline": "T3 Code v0.1.13",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
+   "title": "opencode - Built-In Desktop Browser: Import your sign-ins and browsing history from Chrome, Edge, Firefox or Safari, and add extensions from Chromium browsers or the Chrome and Edge stores. Everything stays in one persistent desktop profile: chat links open signed in, your tabs survive restarts and the agent can read and drive the same pages without you switching apps. (#63002, #65073)",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-11-23T11:22:21+02:00",
+   "headline": "OpenCode 2.4 adds a desktop browser that imports your sign-ins",
+   "anchor": "story-opencode-2-4-adds-a-desktop-browser-that-imports-your-sign-i"
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.1",
+   "title": "opencode - macOS 12 Session Fix: OpenCode can save assistant messages again on the older SQLite version included with macOS 12. (#65771)",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-11-23T17:58:38+02:00",
+   "headline": "macOS 12 Session Fix: OpenCode can save assistant messages again on the older SQLite version included with macOS 12. (#65771)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.2",
+   "title": "opencode - GPT-6.2 System Prompt: GPT-6.2 Sol and Astra, and the gpt-latest aliases, use a system prompt written for GPT-6.2. (#66297)",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-11-26T03:00:12+02:00",
+   "headline": "GPT-6.2 System Prompt: GPT-6.2 Sol and Astra, and the gpt-latest aliases, use a system prompt written for GPT-6.2. (#66297)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0",
+   "title": "codex - Follow thread links from search results and transcripts to open saved conversations and nested agents in the terminal. (#62332)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-11-24T02:06:41+02:00",
+   "headline": "Codex 0.172 follows thread links to saved conversations",
+   "anchor": "story-codex-0-172-follows-thread-links-to-saved-conversations"
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/d56dzxzzlw0b",
+   "title": "Degraded Availability for MAI Code 2 in Copilot",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-24T16:14:05+02:00",
+   "headline": "Degraded Availability for MAI Code 2 in Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/m0wx9qml7yjh",
+   "title": "Disruption with Code Completions and Next Edit Suggestions",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-25T03:15:18+02:00",
+   "headline": "Disruption with Code Completions and Next Edit Suggestions",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/189rrqcfhc75",
+   "title": "MAI Code 2 Degredation",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-25T14:03:55+02:00",
+   "headline": "MAI Code 2 Degredation",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/qn8mfv6q5hlx",
+   "title": "Investigating degraded experiences across GitHub products",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-25T18:52:16+02:00",
+   "headline": "Investigating degraded experiences across GitHub products",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/m0wvf9pt3l0l",
+   "title": "LFS degradation for some customers",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-11-26T02:43:01+02:00",
+   "headline": "LFS degradation for some customers",
+   "anchor": null
+  },
+  {
+   "url": "https://code.visualstudio.com/updates/v1_148",
+   "title": "Visual Studio Code 1.148",
+   "kind": "article",
+   "source": "VS Code Feed",
+   "published_at": "2026-11-25T19:00:00+02:00",
+   "headline": "VS Code 1.148 keeps the machine awake while agents work",
+   "anchor": "story-vs-code-1-148-keeps-the-machine-awake-while-agents-work"
+  },
+  {
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.148.0",
+   "title": "vscode - 🎬 Watch the VS Code session recordings from Microsoft Ignite.",
+   "kind": "release",
+   "source": "VS Code Releases",
+   "published_at": "2026-11-25T11:44:02+02:00",
+   "headline": "🎬 Watch the VS Code session recordings from Microsoft Ignite.",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/search-for-agents/",
+   "title": "Introducing Search for Agents",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-25T16:00:00+02:00",
+   "headline": "One toggle gives your site a search endpoint for agents",
+   "anchor": "story-one-toggle-gives-your-site-a-search-endpoint-for-agents"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/23/ladybird/",
+   "title": "Ladybird's first alpha release",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-23T23:46:35+02:00",
+   "headline": "Ladybird, a browser built from scratch, ships its first alpha",
+   "anchor": "story-ladybird-a-browser-built-from-scratch-ships-its-first-alpha"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
+   "title": "Quoting Scott Aaronson",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-26T01:26:32+02:00",
+   "headline": "Quoting Scott Aaronson",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/21/muru/",
+   "title": "Muru",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-22T01:56:28+02:00",
+   "headline": "Muru",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/26/hn-50651685/",
+   "title": "The New York Times warns photographers not to update Photoshop over AI features",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-26T07:08:46+02:00",
+   "headline": "The New York Times warns photographers not to update Photoshop over AI features",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/23/datasette-charts/",
+   "title": "datasette-charts 0.1a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-23T02:37:20+02:00",
+   "headline": "datasette-charts goes from prototype to annotated charts in a week",
+   "anchor": "story-datasette-charts-goes-from-prototype-to-annotated-charts-in"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/24/datasette-charts/",
+   "title": "datasette-charts 0.2a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-24T06:24:29+02:00",
+   "headline": "datasette-charts 0.2a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/24/datasette-charts-2/",
+   "title": "datasette-charts 0.2a1",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-24T08:07:19+02:00",
+   "headline": "datasette-charts 0.2a1",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/25/datasette-charts/",
+   "title": "datasette-charts 0.3a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-25T20:16:50+02:00",
+   "headline": "datasette-charts 0.3a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+   "title": "datasette-charts 0.4a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-28T01:57:17+02:00",
+   "headline": "datasette-charts 0.4a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/24/datasette-agent/",
+   "title": "datasette-agent 0.7a1",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-24T05:45:57+02:00",
+   "headline": "datasette-agent 0.7a1",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+   "title": "datasette-mcp 0.4",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-27T02:26:17+02:00",
+   "headline": "datasette-mcp 0.4",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/",
+   "title": "CrowdStrike to acquire Zscaler for $44 billion",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-23T18:20:11+02:00",
+   "headline": "CrowdStrike will buy Zscaler for about $44 billion in stock",
+   "anchor": "story-crowdstrike-will-buy-zscaler-for-about-44-billion-in-stock"
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/",
+   "title": "Amazon and Meta reportedly in talks to lift blockade on AI agent Muse",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-25T16:10:18+02:00",
+   "headline": "Muse moves into Instagram DMs, and Amazon may lift its blockade",
+   "anchor": "story-muse-moves-into-instagram-dms-and-amazon-may-lift-its-blocka"
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/",
+   "title": "Meta brings its Muse AI assistant directly into Instagram DMs",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-24T19:00:00+02:00",
+   "headline": "Meta brings its Muse AI assistant directly into Instagram DMs",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/",
+   "title": "Walmart teams up with Meta to bring Black Friday deals to AI agent Muse",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-24T23:32:38+02:00",
+   "headline": "Walmart teams up with Meta to bring Black Friday deals to AI agent Muse",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview",
+   "title": "Issue statuses and repository boards are in public preview",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-23T22:37:11+02:00",
+   "headline": "Issue statuses and repository boards are in public preview",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-24-more-predictable-notifications-on-github-com",
+   "title": "More predictable notifications on GitHub.com",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-24T18:40:59+02:00",
+   "headline": "More predictable notifications on GitHub.com",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1",
+   "title": "Usage reports will include a user ID column starting December 1",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-23T12:29:36+02:00",
+   "headline": "Usage reports will include a user ID column starting December 1",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
+   "title": "sqlite3_rsync: Database Remote-Copy Tool For SQLite",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-26T08:08:25+02:00",
+   "headline": "sqlite3_rsync: Database Remote-Copy Tool For SQLite",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/22/select-styling/",
+   "title": "Select Styling Specimens",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-22T21:45:06+02:00",
+   "headline": "Select Styling Specimens",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
+   "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-24T01:40:49+02:00",
+   "headline": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+   "anchor": null
+  },
+  {
+   "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/",
+   "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
+   "kind": "article",
+   "source": "Gemini and Gemma on Google Developers Blog",
+   "published_at": "2026-11-23T19:38:32.570177+02:00",
+   "headline": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
+   "anchor": null
+  },
+  {
+   "url": "https://www.raycast.com/changelog/macos/2-14",
+   "title": "🌐 Browser Use",
+   "kind": "article",
+   "source": "Raycast Changelog",
+   "published_at": "2026-11-27T18:19:36+02:00",
+   "headline": "🌐 Browser Use",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
+   "title": "GPT 6.2 Astra Solves a Historical Mystery",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-24T18:53:59+02:00",
+   "headline": "GPT 6.2 Astra Solves a Historical Mystery",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-11-28T19:45:40+02:00",
+   "headline": "Code-driven AI illustrations are more useful than images from dedicated image models",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/docker/compose/releases/tag/v5.8.1",
+   "title": "compose - Feat(oci): directly load from cache if possible by @gzm0 in #14466",
+   "kind": "release",
+   "source": "Docker Compose Releases",
+   "published_at": "2026-11-27T15:24:04+02:00",
+   "headline": "Feat(oci): directly load from cache if possible by @gzm0 in #14466",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
+   "title": "Two Years of MCP Builders",
+   "kind": "article",
+   "source": "MCP Blog",
+   "published_at": "2026-11-24T11:00:00+02:00",
+   "headline": "MCP turns two, with more than 2,500 contributors",
+   "anchor": "story-mcp-turns-two-with-more-than-2-500-contributors"
+  },
+  {
+   "url": "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
+   "title": "Probing DNS at Cloudflare",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-11-23T16:00:00+02:00",
+   "headline": "Cloudflare probes DNS from every data center, and lets results stop a release",
+   "anchor": "story-cloudflare-probes-dns-from-every-data-center-and-lets-result"
+  },
+  {
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117",
+   "title": "copilot-cli - 2026-11-27",
+   "kind": "release",
+   "source": "GitHub Copilot CLI Releases",
+   "published_at": "2026-11-27T15:04:12+02:00",
+   "headline": "2026-11-27",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/astral-sh/uv/releases/tag/0.13.10",
+   "title": "uv - This release addresses GHSA-vjvj-3m3f-fgmm.",
+   "kind": "release",
+   "source": "uv Releases",
+   "published_at": "2026-11-24T23:23:07+02:00",
+   "headline": "This release addresses GHSA-vjvj-3m3f-fgmm.",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/839",
+   "title": "CPython [CVE-2026-107784] tarfile extraction filters accept drive-relative paths on Windows",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-23T20:11:38+02:00",
+   "headline": "CPython [CVE-2026-107784] tarfile extraction filters accept drive-relative paths on Windows",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/865",
+   "title": "CVE-2026-129959: Apache Karaf: SFTP SCP file transfer on the SSH port bypasses the command ACL entirely",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-24T11:18:53+02:00",
+   "headline": "CVE-2026-129959: Apache Karaf: SFTP SCP file transfer on the SSH port bypasses the command ACL entirely",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/868",
+   "title": "OpenSSL: 4 Low severity fixes merged publicly: QUIC, X.509 (CRL processing) and TLS (DANE)",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-11-24T15:30:44+02:00",
+   "headline": "OpenSSL: 4 Low severity fixes merged publicly: QUIC, X.509 (CRL processing) and TLS (DANE)",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/perplexity-and-intelligence",
+   "title": "Perplexity and Intelligence",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-22T02:00:00+02:00",
+   "headline": "Perplexity and Intelligence",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
+   "title": "Richpanel helps companies automate 50% of support in 30 days",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-23T10:00:00+02:00",
+   "headline": "Richpanel helps companies automate 50% of support in 30 days",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/ifood",
+   "title": "How iFood scales coding agents across 15,000 repositories",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-24T02:00:00+02:00",
+   "headline": "How iFood scales coding agents across 15,000 repositories",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+   "title": "Clay helps sales teams win with Codex and ChatGPT",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-24T02:00:00+02:00",
+   "headline": "Clay helps sales teams win with Codex and ChatGPT",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+   "title": "Searching for distant planets with Astra",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-24T13:00:00+02:00",
+   "headline": "Searching for distant planets with Astra",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+   "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-24T15:00:00+02:00",
+   "headline": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/astral-sh/ty/releases/tag/0.0.112",
+   "title": "ty - Fix a crash when pressing Ctrl+C just after saving a watched file. ty check --watch now exits with the usual interrupt status 130. (#29976)",
+   "kind": "release",
+   "source": "ty Releases",
+   "published_at": "2026-11-26T18:24:29+02:00",
+   "headline": "0.0.112",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/desktop/desktop/releases/tag/release-3.7.1",
+   "title": "GitHub Desktop 3.7.1",
+   "kind": "release",
+   "source": "GitHub Desktop Releases",
+   "published_at": "2026-11-27T18:02:02+02:00",
+   "headline": "release-3.7.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.60.0",
+   "title": "openai-python - api: add spend alerts and response compaction fields (#4335) (4713afd)",
+   "kind": "release",
+   "source": "OpenAI Python SDK Releases",
+   "published_at": "2026-11-26T09:09:55+02:00",
+   "headline": "v3.60.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.0",
+   "title": "vite - add plugin name to hook errors (#24107) (40475e5)",
+   "kind": "release",
+   "source": "Vite Releases",
+   "published_at": "2026-11-26T13:05:04+02:00",
+   "headline": "v8.4.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2",
+   "title": "2026.11.2",
+   "kind": "release",
+   "source": "cloudflared Releases",
+   "published_at": "2026-11-23T15:11:47+02:00",
+   "headline": "2026.11.2",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/ghostty-org/ghostty/releases/tag/vt-1.0.2",
+   "title": "vt-1.0.2",
+   "kind": "release",
+   "source": "Ghostty Releases",
+   "published_at": "2026-11-24T20:24:34+02:00",
+   "headline": "vt-1.0.2",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/",
+   "title": "Art of play in the age of AI",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-11-25T18:00:00+02:00",
+   "headline": "Art of play in the age of AI",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
+   "title": "How to choose the next safe step in application modernization",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-11-25T17:00:00+02:00",
+   "headline": "How to choose the next safe step in application modernization",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
+   "title": "These are the gifts developers will actually want",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-11-24T18:00:00+02:00",
+   "headline": "These are the gifts developers will actually want",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/customer-stories/intentful-dots",
+   "title": "How Intentful uses dots to make more time for growth",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-24T02:00:00+02:00",
+   "headline": "How Intentful uses dots to make more time for growth",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/",
+   "title": "Supertake raises $20M to let AI agents turn your market predictions into stock portfolios",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-11-24T00:02:05+02:00",
+   "headline": "Supertake raises $20M to let AI agents turn your market predictions into stock portfolios",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-23-secret-scanning-reduces-false-positives-for-slack",
+   "title": "Secret scanning reduces false positives for Slack",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-23T20:32:59+02:00",
+   "headline": "Secret scanning reduces false positives for Slack",
+   "anchor": null
+  },
+  {
+   "url": "https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats",
+   "title": "Code coverage uploads now flag invalid report formats",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-11-23T17:28:36+02:00",
+   "headline": "Code coverage uploads now flag invalid report formats",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
+   "title": "Connected intelligence for in-house legal",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-11-23T10:00:00+02:00",
+   "headline": "Connected intelligence for in-house legal",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/tgm26-seedings",
+   "title": "TGM26 | SEEDINGS REVEAL",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-11-23T18:59:03+02:00",
+   "headline": "THE FINALS crowns its world champion on a new Throne in Stockholm",
+   "anchor": "story-the-finals-crowns-its-world-champion-on-a-new-throne-in-stoc"
+  },
+  {
+   "url": "https://arcraiders.com/news/store-update-2-7-0",
+   "title": "Store Update 2.7.0 - Flickering Flames",
+   "kind": "article",
+   "source": "ARC Raiders Official News",
+   "published_at": "2026-11-24T02:00:00+02:00",
+   "headline": "ARC Raiders lights the Flickering Flames project",
+   "anchor": "story-arc-raiders-lights-the-flickering-flames-project"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/1808500/view/719048067771270384",
+   "title": "Store Update 2.7.0 - Flickering Flames",
+   "kind": "article",
+   "source": "ARC Raiders News",
+   "published_at": "2026-11-24T12:02:19+02:00",
+   "headline": "Store Update 2.7.0 - Flickering Flames",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/tgm26-talent",
+   "title": "MEET THE TALENT",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-11-26T18:59:29+02:00",
+   "headline": "MEET THE TALENT",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/2073850/view/695403626868245365",
+   "title": "From THE FINALS, with love!",
+   "kind": "article",
+   "source": "THE FINALS News",
+   "published_at": "2026-11-23T20:01:18+02:00",
+   "headline": "From THE FINALS, with love!",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/block-friday-2026",
+   "title": "Is it Block Friday yet?",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-24T22:00:20+02:00",
+   "headline": "Is it Block Friday yet?",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/12-50",
+   "title": "Update 12.5.0",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-11-26T11:59:48+02:00",
+   "headline": "Update 12.5.0 dresses the Arena for the Grand Major",
+   "anchor": "story-update-12-5-0-dresses-the-arena-for-the-grand-major"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/2073850/view/703286102818029672",
+   "title": "Update 12.5.0",
+   "kind": "article",
+   "source": "THE FINALS News",
+   "published_at": "2026-11-26T11:59:52+02:00",
+   "headline": "Update 12.5.0",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-1",
+   "title": "Minecraft 26.4 Pre-Release 1",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-24T16:00:00+02:00",
+   "headline": "The Deep Freeze reaches pre-release, one step before 26.4",
+   "anchor": "story-the-deep-freeze-reaches-pre-release-one-step-before-26-4"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-2",
+   "title": "Minecraft 26.4 Pre-Release 2",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-27T13:30:00+02:00",
+   "headline": "Minecraft 26.4 Pre-Release 2",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/new-on-java-realms--frankenstein-s-map",
+   "title": "New on Java Realms: Frankenstein's Map",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-11-27T17:30:37+02:00",
+   "headline": "New on Java Realms: Frankenstein's Map",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/295560/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-11-26T04:57:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/295555/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-11-26T03:09:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/293917/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-11-24T00:35:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  }
+ ]
+}

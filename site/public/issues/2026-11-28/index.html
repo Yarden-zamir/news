@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#E4E7FF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15122B" media="(prefers-color-scheme: dark)"><title>The Riffle · Vol. 1 · No. 8 · 28 November 2026</title><meta name="description" content="Issue 8: Claude moves Anthropic&#x27;s Messages API to Rust and cuts CPU 70%, NFS2ROOT gives remote root on Linux file servers, a Cacti zero-day goes public, Claude Ship lets agents approve pull requests, and THE FINALS plays for its Throne."><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%226%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%226%22%20fill%3D%22%236C5CE7%22%20stroke%3D%22%23000%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2229%22%20y%3D%2244%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C/text%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="The Riffle · Vol. 1 · No. 8 · 28 November 2026"><meta property="og:description" content="Issue 8: Claude moves Anthropic&#x27;s Messages API to Rust and cuts CPU 70%, NFS2ROOT gives remote root on Linux file servers, a Cacti zero-day goes public, Claude Ship lets agents approve pull requests, and THE FINALS plays for its Throne."><link rel="canonical" href="https://news.yarden-zamir.com/issues/2026-11-28/"><meta property="og:url" content="https://news.yarden-zamir.com/issues/2026-11-28/"><meta property="og:image" content="https://news.yarden-zamir.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="The Riffle" href="/feed.xml"><style>
+@font-face { font-family: "Bricolage Grotesque"; src: local("Bricolage Grotesque"), url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: local("JetBrains Mono"), url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 600; font-display: swap; }
+:root {
+  color-scheme: light;
+  --canvas: #E4E7FF; --dots: #00000026; --surface: #FFFFFF; --raised: #F1F2FF;
+  --ink: #000000; --muted: #3D3D5C; --border: #000000; --shadow-ink: #000000;
+  --accent: #6C5CE7; --accent-fg: #FFFFFF; --select: #FFE14D; --select-fg: #000000;
+  --info: #00B3FF; --warning: #FFB347; --warning-surface: #FFF6D1; --error: #FF5277;
+  --green: #7CFF8A; --yellow: #FFE14D; --pink: #FF9EB0; --stamp: #8250DF; --highlight: #FFE14D;
+  --radius: 0.25rem; --bw: 2px; --shadow: 4px 4px 0 0 var(--shadow-ink); --gap: 1.1rem;
+  --sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: "JetBrainsMono Nerd Font Mono", "JetBrains Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --canvas: #15122B; --dots: #F3F0FF22; --surface: #262147; --raised: #1D1938;
+    --ink: #F3F0FF; --muted: #BDB6E6; --border: #F3F0FF; --shadow-ink: #B9A8FF;
+    --select: #6C5CE7; --select-fg: #FFFFFF; --warning-surface: #3A3018; --stamp: #A371F7; --highlight: #7A6410;
+  }
+}
+* { box-sizing: border-box; }
+/* The editor reads the paper at 130% on desktop. The base grows from 18px at a 1108px viewport to 23.4px (130%) at 1440px. */
+html { font-size: clamp(18px, 1.625vw, 23.4px); }
+body { margin: 0; font: 1rem/1.45 var(--sans); color: var(--ink); background-color: var(--canvas);
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px); background-size: 16px 16px; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+h3 a { text-decoration: none; }
+h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 6px #FF527766; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: -999px; top: 0.5rem; z-index: 10; padding: 0.3rem 0.7rem; font-weight: 800; background: var(--select);
+  color: var(--select-fg); border: var(--bw) solid var(--border); border-radius: var(--radius); }
+.skip:focus { left: 0.5rem; }
+.page, .page-main { display: grid; gap: var(--gap); }
+.page { max-width: 78rem; margin: 0 auto; padding: 1rem 0.9rem 2.5rem; }
+.card { background: var(--surface); border: var(--bw) solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.pad { padding: 0.7rem 0.85rem 0.75rem; display: grid; gap: 0.3rem; }
+.label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sticker { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 0.35rem;
+  line-height: 1.5; white-space: nowrap; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em;
+  text-transform: uppercase; color: #000000; background: var(--pink); border: var(--bw) solid var(--shadow-ink);
+  border-radius: 4px; box-shadow: 2px 2px 0 0 var(--shadow-ink); transform: rotate(var(--tilt, -3deg)); }
+.sticker.info { background: var(--info); } .sticker.wait { background: var(--yellow); } .sticker.warn { background: var(--warning); }
+.sticker.bonus { background: var(--green); }
+.sticker.dev { background: var(--accent); color: var(--accent-fg); }
+.follows { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.follows a { color: var(--ink); text-decoration-thickness: 2px; }
+.story:nth-child(3n+2) .sticker, li:nth-child(3n+2) .sticker { --tilt: 2deg; }
+.story:nth-child(3n) .sticker, li:nth-child(3n) .sticker { --tilt: -1.5deg; }
+.stamp { display: inline-block; padding: 0 0.3rem; border: 2px solid var(--stamp); border-radius: 3px; color: var(--stamp);
+  font: 900 0.68rem/1.4 var(--sans); text-transform: uppercase; transform: rotate(-6deg); }
+.stamp.big { font-size: 0.8rem; padding: 0.05rem 0.4rem; transform: rotate(-8deg); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.55rem; }
+.deck { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+.src { margin: 0; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+
+/* Masthead with ears, like a broadsheet. */
+.masthead { padding: 0.6rem 1rem; text-align: center; container-type: inline-size; }
+.masthead .rule { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; }
+.masthead .rule:first-child { border-bottom: var(--bw) solid var(--border); padding-bottom: 0.4rem; }
+.masthead .rule:last-child { border-top: var(--bw) solid var(--border); padding-top: 0.55rem; }
+.head { display: grid; grid-template-columns: 8.5rem 1fr 8.5rem; align-items: center; gap: 1rem; margin: 0.55rem 0 0.2rem; }
+/* The title is about 10.3 em wide. Its cell is the masthead width minus two 8.5rem ears and two 1rem gaps. */
+.head h1 { font-size: clamp(2.2rem, calc((100cqi - 19rem) / 10.6), 4.4rem); line-height: 0.95; }
+.ear { display: grid; gap: 0.05rem; padding: 0.35rem 0.4rem; border: var(--bw) solid var(--border); border-radius: var(--radius);
+  background: var(--raised); color: inherit; text-decoration: none; transition: transform 80ms, box-shadow 80ms; }
+.ear b { font-size: 1.05rem; line-height: 1.1; } .ear span:last-child { font-size: 0.7rem; color: var(--muted); }
+@media (max-width: 44rem) { .head { grid-template-columns: 1fr; } .ear, .head > span:empty { display: none; } }
+.motto { margin: 0 0 0.55rem; font-weight: 600; color: var(--muted); font-style: italic; }
+.seg { display: inline-flex; flex-wrap: wrap; overflow: hidden; background: var(--surface); border: var(--bw) solid var(--border); border-radius: var(--radius); }
+.seg button { font: inherit; font-weight: 800; padding: 0.2rem 0.8rem; cursor: pointer; border: 0; background: transparent; color: var(--ink); }
+.seg button + button { border-left: var(--bw) solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--select); color: var(--select-fg); }
+.seg button:focus-visible { outline-offset: -4px; box-shadow: none; }
+
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--gap); }
+.num { padding: 0.5rem 0.7rem; display: grid; align-content: start; text-decoration: none; color: inherit;
+  transition: transform 80ms, box-shadow 80ms; }
+.num:hover, .ear:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 0 var(--shadow-ink); }
+.num:active, .ear:active { transform: translate(3px, 3px); box-shadow: none; }
+.num b { font-size: 1.8rem; line-height: 1.05; font-weight: 800; }
+.num span { font-size: 0.72rem; color: var(--muted); }
+.about { padding: 0.75rem 1rem; display: grid; gap: 0.5rem; }
+.about h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.about p { margin: 0; max-width: 52rem; }
+.about-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.edition { display: grid; gap: var(--gap); }
+.edition + .edition { border-top: 4px double var(--border); padding-top: 1.3rem; }
+.banner { display: grid; gap: 0.1rem; }
+.banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; }
+.get-desk, .issue-nav a { display: inline-flex; align-items: center; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 800; text-decoration: none;
+  color: var(--accent-fg); background: var(--accent); border: var(--bw) solid var(--border); border-radius: var(--radius);
+  box-shadow: 3px 3px 0 0 var(--shadow-ink); transition: transform 80ms, box-shadow 80ms; }
+.get-desk:hover, .issue-nav a:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow); }
+.get-desk:active, .issue-nav a:active { transform: translate(3px, 3px); box-shadow: none; }
+.issue-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.6rem; }
+.issue-nav a { color: var(--ink); background: var(--surface); }
+.issue-nav [rel="prev"] { justify-self: start; }
+.issue-nav [rel="next"] { grid-column: 3; justify-self: end; }
+.banner h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
+.edition-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0;
+  font-size: 0.8rem; font-weight: 800; }
+
+/* The lead stretches to the side column height; its text block absorbs the extra space. */
+.front { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+.side { display: grid; gap: var(--gap); align-content: start; }
+@media (max-width: 54rem) { .front { grid-template-columns: 1fr; } }
+.lead { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.lead .pad { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; gap: 0.45rem; padding: 0.85rem 1rem 0.9rem; }
+.lead .meta { padding-right: 5.5rem; }
+.lead h3 { font-size: clamp(1.8rem, 3.8vw, 2.7rem); line-height: 1.02; }
+.lead .deck { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+.lead .body { margin: 0; font-size: 0.92rem; }
+.lead .body::first-letter { float: left; font-size: 2.3rem; line-height: 0.9; font-weight: 800; padding: 0.15rem 0.35rem;
+  margin: 0.1rem 0.4rem 0 0; background: var(--select); color: var(--select-fg); border: var(--bw) solid var(--border); border-radius: var(--radius); }
+.jump { margin: auto 0 0; font-size: 0.75rem; font-weight: 800; }
+/* The stamp sits on the text block, never on the image: an image can carry text, such as a chart title. */
+.extra { position: absolute; top: 0.6rem; right: 0.8rem; z-index: 2; font-size: 1.1rem; padding: 0.1rem 0.5rem;
+  background: var(--surface); transform: rotate(8deg); }
+.photo { margin: 0; position: relative; border-bottom: var(--bw) solid var(--border); background: var(--raised); }
+/* Images keep their own shape: a chart or a screenshot must not lose its edges. A very tall image shrinks to fit. */
+.photo img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; }
+.photo figcaption { position: absolute; left: 0.5rem; bottom: 0.45rem; padding: 0 0.35rem; font-size: 0.66rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.04em; color: #000000; background: var(--yellow); border: var(--bw) solid #000000; border-radius: 3px; }
+.side-story { overflow: hidden; display: grid; grid-template-columns: 1fr; }
+.side-story h3, .story h3 { font-size: 1.08rem; line-height: 1.15; }
+.quote { margin: 0; padding: 0.8rem 0.95rem; background: var(--select); color: var(--select-fg); }
+.quote blockquote { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.22; letter-spacing: -0.01em; }
+.quote figcaption { margin-top: 0.45rem; font-size: 0.72rem; font-weight: 600; }
+
+/* Spotlight: one source in a band of its own at the end of the edition, such as the editor's own project.
+   Its groups, such as fork changes and upstream changes, sit side by side on a wide screen. */
+.spotlight { overflow: hidden; box-shadow: 4px 4px 0 0 var(--accent); }
+.spotlight > header { display: grid; gap: 0.15rem; padding: 0.6rem 0.95rem; color: var(--accent-fg); background: var(--accent);
+  border-bottom: var(--bw) solid var(--border); }
+.spotlight > header .label { color: inherit; }
+.spotlight > header h2 { font-size: clamp(1.35rem, 2.8vw, 1.9rem); line-height: 1.05; text-transform: uppercase; }
+.spot-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+.spot-link { font-size: 0.75rem; font-weight: 800; text-decoration-color: currentColor; }
+.spotlight > .photo img { max-height: 24rem; }
+.spot-groups { display: grid; grid-template-columns: 1fr; }
+.spot-group { padding: 0.55rem 0.95rem 0.6rem; }
+.spot-group + .spot-group { border-top: var(--bw) solid var(--border); }
+.spot-group h3 { justify-self: start; display: inline-block; margin-bottom: 0.15rem; padding: 0 0.4rem; font-size: 0.78rem;
+  text-transform: uppercase; letter-spacing: 0.05em; background: var(--yellow); color: #000000; border: var(--bw) solid #000000;
+  border-radius: 3px; }
+.spot-group ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.spot-group li { display: grid; gap: 0.2rem; padding: 0.5rem 0; border-bottom: var(--bw) solid var(--raised); }
+.spot-group li:last-child { border-bottom: 0; }
+.spot-head { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 0.95rem; line-height: 1.2; }
+.spotlight blockquote { margin: 0; font-size: 0.86rem; line-height: 1.4; color: var(--muted); }
+@media (min-width: 54rem) {
+  .spot-groups { grid-template-columns: repeat(var(--groups), minmax(0, 1fr)); }
+  .spot-group + .spot-group { border-top: 0; border-left: var(--bw) solid var(--border); }
+}
+
+/* A static ticker: it scrolls by hand, never by itself. */
+.ticker { display: flex; align-items: stretch; overflow: hidden; }
+.ticker-label { flex: none; display: grid; place-items: center; padding: 0 0.7rem; background: var(--ink); color: var(--canvas);
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.ticker ul { list-style: none; margin: 0; padding: 0.45rem 0.6rem; display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: thin; }
+.ticker li { flex: none; display: grid; gap: 0.05rem; padding-right: 1rem; border-right: var(--bw) solid var(--raised); }
+.ticker .name { font-size: 0.7rem; font-weight: 800; }
+.ticker .ver { font-family: var(--mono); font-size: 0.72rem; }
+.ticker .label { font-size: 0.68rem; }
+
+.fold { display: flex; align-items: center; gap: 0.8rem; color: var(--muted); }
+.fold::before, .fold::after { content: ""; flex: 1; border-top: var(--bw) dashed var(--border); }
+.fold span { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Masonry: JavaScript deals cards into the shortest column, in rank order. CSS columns are the fallback. */
+.flow { columns: 3 17rem; column-gap: var(--gap); }
+.flow > * { break-inside: avoid; margin-bottom: var(--gap); }
+.flow.packed { columns: auto; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+.flow.packed > .col { display: flex; flex-direction: column; gap: var(--gap); }
+/* While cards are dealt, columns keep their natural height, so "shortest" means something. */
+.flow.packed.packing { align-items: start; }
+.flow.packed .col > * { margin-bottom: 0; }
+/* The last card of a column takes the leftover height, and the end mark sits at the bottom. */
+.flow.packed .col > :last-child { flex: 1 0 auto; display: flex; flex-direction: column; }
+.flow.packed .col > :last-child::after { content: "— 30 —"; margin: auto auto 0.5rem; padding-top: 0.4rem;
+  font: 800 0.7rem/1 var(--mono); letter-spacing: 0.2em; color: var(--muted); }
+.story { overflow: hidden; display: flex; flex-direction: column; }
+.story .photo { flex: none; }
+
+.box > header, .brief > header { padding: 0.4rem 0.85rem; background: var(--raised); border-bottom: var(--bw) solid var(--border); }
+.box > header .note { margin: 0.1rem 0 0; font-size: 0.7rem; font-style: italic; color: var(--muted); }
+.box h2, .brief h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.box ul, .box ol, .brief ul { list-style: none; margin: 0; padding: 0.3rem 0.85rem 0.55rem; display: grid; }
+.box li, .brief li { padding: 0.4rem 0; border-bottom: var(--bw) solid var(--raised); font-size: 0.84rem; line-height: 1.35; }
+.box li:last-child, .brief li:last-child { border-bottom: 0; }
+.box a { text-decoration-thickness: 1px; }
+.weather li, .wire li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.4rem; }
+.blotter { box-shadow: 4px 4px 0 0 var(--error); }
+.blotter li { display: grid; gap: 0.25rem; }
+.blotter > header { display: grid; justify-items: start; gap: 0.3rem; padding: 0.55rem 0.85rem;
+  background: repeating-linear-gradient(-45deg, #000000 0 10px, var(--yellow) 10px 20px); }
+.blotter > header h2, .blotter > header .note { margin: 0; padding: 0.05rem 0.4rem; color: #000000; background: var(--yellow);
+  border: var(--bw) solid #000000; border-radius: 3px; }
+.blotter > header h2::before { content: "🚨 "; }
+.blotter .label { justify-self: start; max-width: 100%; padding: 0 0.3rem; overflow-wrap: anywhere; color: #000000;
+  background: var(--error); border: var(--bw) solid var(--shadow-ink); border-radius: 3px; transform: rotate(-2deg); }
+.overheard li { display: grid; gap: 0.1rem; }
+.overheard a { font-weight: 700; font-style: italic; }
+.classifieds ul { font-family: var(--mono); }
+.classifieds li { font-size: 0.74rem; }
+.classifieds .sticker { font-family: var(--sans); margin-right: 0.2rem; }
+.corrections { border-style: dashed; }
+.corrections li { display: grid; gap: 0.1rem; }
+.coming li { display: grid; gap: 0.3rem; justify-items: start; font-weight: 700; }
+.prolific li { display: grid; grid-template-columns: 7.5rem 1fr 1.6rem; align-items: center; gap: 0.5rem; }
+.prolific .name { font-size: 0.72rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prolific .bar { height: 0.8rem; width: calc(var(--w) * 100%); background: var(--accent); border: var(--bw) solid var(--border); border-radius: 2px; }
+.prolific b { text-align: right; font-size: 0.8rem; }
+.shelf li .stamp { margin-left: 0.4rem; }
+
+.brief li { display: flex; align-items: baseline; gap: 0.5rem; font-weight: 600; }
+.brief .sticker { flex: none; }
+.brief .label { margin-left: 0.25rem; font-size: 0.68rem; }
+.more { margin: 0; padding: 0 0.85rem 0.6rem; font-size: 0.72rem; color: var(--muted); font-style: italic; }
+footer { display: grid; gap: 0.3rem; text-align: center; font-size: 0.72rem; color: var(--muted); max-width: 46rem; margin: 0 auto; }
+footer p { margin: 0; }
+
+/* Archive and 404 pages. */
+.archive-title { font-size: clamp(2rem, 6vw, 3.6rem); margin: 0.5rem 0 0.2rem; }
+.archive-title a { text-decoration: none; }
+.issue-row h2 { font-size: 1.3rem; line-height: 1.15; }
+.issue-row ul { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.25rem; }
+.missing { max-width: 40rem; margin: 3rem auto; }
+.missing h1 { font-size: 2rem; margin-top: 0.6rem; }
+.missing .stamp { justify-self: start; }
+
+/* Sync with the reader's Riffle. The page script fills the bar, and adds the buttons and the sheet after sign-in. */
+.sync-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem 0.8rem; padding: 0.45rem 0.9rem;
+  font-size: 0.8rem; font-weight: 600; text-align: center; background: var(--raised); border: var(--bw) solid var(--border); border-radius: var(--radius); }
+.sync-bar .sticker { font-size: 0.72rem; }
+.sync-bar .hint { color: var(--muted); }
+.sync-bar .who { display: inline-flex; align-items: center; gap: 0.4rem; }
+.sync-bar .avatar { width: 1.5rem; height: 1.5rem; border: var(--bw) solid var(--border); border-radius: 50%; background: var(--surface); }
+
+/* The buttons of a block sit in its top right corner. They show while the pointer is on the block, or while a button has keyboard focus.
+   They float over the block, so they never change its height or the columns. */
+[data-entries] { position: relative; }
+.sync-actions { position: absolute; top: 0.4rem; right: 0.4rem; z-index: 3; display: flex; gap: 0.3rem;
+  opacity: 0; pointer-events: none; transition: opacity 120ms; }
+.sync-actions:focus-within { opacity: 1; pointer-events: auto; }
+@media (hover: hover) {
+  [data-entries]:hover > .sync-actions { opacity: 1; pointer-events: auto; }
+  .is-viewed:hover > :not(.sync-actions) { opacity: 0.85; }
+}
+li > .sync-actions, .ticker > .sync-actions { top: 0; bottom: 0; align-items: center; }
+li > .sync-actions { right: 0; }
+.sync-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-width: 1.75rem; height: 1.75rem; padding: 0 0.3rem;
+  font: inherit; font-weight: 800; cursor: pointer; color: var(--ink); background: var(--surface); border: var(--bw) solid var(--border);
+  border-radius: var(--radius); box-shadow: 2px 2px 0 0 var(--shadow-ink); transition: transform 80ms, box-shadow 80ms; }
+li .sync-btn { min-width: 1.6rem; height: 1.6rem; }
+.sync-btn svg { flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sync-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 0 var(--shadow-ink); }
+.sync-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.sync-btn[aria-pressed="true"][data-field="dismissed"] { background: var(--green); color: #000000; }
+.sync-btn[aria-pressed="true"][data-field="saved"] { background: var(--yellow); color: #000000; }
+.sync-btn:disabled { cursor: progress; opacity: 0.6; }
+
+/* State. A viewed block fades, a viewed link fades, and a shelved link gets a highlighter mark. No state changes the layout. */
+.is-viewed > :not(.sync-actions) { opacity: 0.5; transition: opacity 120ms; }
+a.entry-viewed { opacity: 0.55; }
+.is-viewed a.entry-viewed { opacity: 1; }
+a.entry-shelved { background: linear-gradient(transparent 55%, var(--highlight) 55%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Touch screens have no hover: a long press on a block opens its buttons in a sheet, and the block sinks while the finger holds it.
+   Limit: readers cannot select text in such a block on a touch screen. If readers ask for that, show the buttons on touch screens instead. */
+@media (hover: none) {
+  [data-entries]:has(> .sync-actions) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
+.card.holding { transform: translate(3px, 3px); box-shadow: none; transition: transform 250ms 150ms, box-shadow 250ms 150ms; }
+li.holding { background: var(--raised); transition: background-color 250ms 150ms; }
+.sync-sheet { inset: auto 0 0; width: min(100%, 30rem); max-width: none; margin: 0 auto; padding: 0; color: var(--ink); background: var(--surface);
+  border: var(--bw) solid var(--border); border-bottom: 0; border-radius: 0.6rem 0.6rem 0 0; box-shadow: 0 -4px 0 0 var(--shadow-ink); }
+.sync-sheet::backdrop { background: #00000059; }
+.sync-sheet[open] { animation: sheet-in 160ms ease-out; }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .sync-sheet[open] { animation: none; } }
+.sheet-body { display: grid; gap: 0.7rem; padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom)); }
+.sheet-body p { margin: 0; }
+.sheet-title { font-size: 1.05rem; font-weight: 800; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.sheet-actions .sync-btn { height: 3rem; }
+.sheet-close { padding: 0.4rem; font: inherit; font-weight: 700; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.sheet-body .hint { color: var(--muted); font-size: 0.8rem; }
+/* Follow the Riffle source of a bonus story: one row per source, each with a profile choice. */
+.follow-list { display: grid; gap: 0.6rem; }
+.follow-source { display: grid; gap: 0.35rem; padding: 0.6rem; background: var(--raised); border: var(--bw) solid var(--border); border-radius: var(--radius); }
+.follow-source .hint { overflow-wrap: anywhere; }
+.follow-form { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.follow-form select, .follow-form input { flex: 1 1 8rem; min-width: 0; height: 2.4rem; padding: 0 0.5rem; font: inherit; color: var(--ink);
+  background: var(--surface); border: var(--bw) solid var(--border); border-radius: var(--radius); }
+.follow-form .sync-btn { height: 2.4rem; padding: 0 0.8rem; }
+.followed { font-weight: 700; }
+</style></head>
+<body><a class="skip" href="#main">Skip to the news</a><div class="page">
+<header class="card masthead" id="top">
+  <div class="rule"><span class="label">Vol. 1 · No. 8</span><span class="label">Saturday, 28 November 2026</span><span class="label">Price: 0 tokens</span></div>
+  <div class="head">
+    <a class="ear" href="#dev" title="Items whose title or summary contains the word check"><span class="label">Word of the week</span><b>“check”</b><span>in 20 items</span></a>
+    <h1>The Riffle</h1>
+    <a class="ear" href="#dev" title="Items published on 28 November, the day this issue was built"><span class="label">Newest</span><b>10 new</b><span>on 28 Nov</span></a>
+  </div>
+  <p class="motto">All the checks that fit · eight days of Yarden&#x27;s dev and games desks</p>
+  <div class="rule"><div class="seg" role="group" aria-label="Show edition"><button aria-pressed="true" data-show="all">All editions</button><button aria-pressed="false" data-show="dev">Dev</button><button aria-pressed="false" data-show="games">Games</button></div><span class="stamp big" title="Every story links to the item that it comes from">✓ Every story sourced</span></div>
+</header>
+<nav class="issue-nav" aria-label="Issues" data-page="/issues/2026-11-28/"><a rel="prev" href="/issues/2026-11-21/" title="Previous issue">← Previous</a><a href="/issues/">All issues</a><a rel="next" hidden>Next →</a></nav>
+<main id="main" class="page-main">
+<section class="numbers" aria-label="By the numbers"><a class="card num" href="#about" title="Items published in these desks from 20 Nov to 28 Nov"><b>242</b><span>items · 228 dev, 14 games</span></a><a class="card num" href="#about" title="Sources with at least one item in the window"><b>41</b><span>sources with news</span></a><a class="card num" href="#dev" title="Memory per request fell more than 80%, and median time to first token on customers&#x27; Claude Code requests about 20%"><b>70%</b><span>less CPU per request after Anthropic moved its Messages API from Python to Rust</span></a><a class="card num" href="#dev" title="Down from 24% in April and 6.5% in early May; worker agents fixed one kind of mismatch at a time"><b>99.6%</b><span>of inputs matched between the Rust and Python versions by August</span></a><a class="card num" href="#dev" title="The release brings projects that span several repositories, and workflows in beta"><b>1,092</b><span>changes from 226 contributors in T3 Code 0.1.12</span></a><a class="card num" href="#games" title="Sixteen teams from three regions; first to three crowns on The Throne is World Champion"><b>$150,000</b><span>in prizes at The Grand Major 2026 in Stockholm</span></a></section>
+<section class="edition" id="dev" data-section="dev" aria-labelledby="dev-title">
+          <div class="banner"><div class="banner-top"><span class="label">Dev edition · 228 items · 35 sources</span><a class="get-desk" href="https://riffle.yarden-zamir.com/share/m6fTRqPU_Tpy8oo6hBwdCg" title="Import the dev sources into your own Riffle feed. No account needed.">Start a feed with these sources →</a></div>
+            <h2 id="dev-title">Who checks the checkers?</h2></div>
+          <div class="front"><article class="card lead" id="story-claude-moved-anthropic-s-messages-api-from-python-to-rust-cp" data-entries="[&quot;https://www.anthropic.com/research/migrating-api-to-rust&quot;]"><figure class="photo"><img src="https://assets.claude.com/7de2a8325622d82fedbce7ef4ff369b2e27c3042.png?w=1920&amp;q=75&amp;fm=webp&amp;fit=max" alt="Chart of how often the Rust version&#x27;s input matched the Python version&#x27;s, by day from late April to August: 24% at the start, a fall to 6.5% in early May, a jump as fixes roll out, and 99.6% at the end." loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Image: Anthropic Engineering</figcaption></figure>
+          <div class="pad"><span class="stamp extra" title="The biggest story of the edition, as picked by the agent">Extra!</span>
+          <div class="meta"><span class="sticker " title="Published Wednesday 25 November, 02:00">25 Nov</span><span class="label">Anthropic</span></div>
+          <h3><a href="https://www.anthropic.com/research/migrating-api-to-rust" title="Anthropic Engineering: Migrating our Messages API to Rust">Claude moved Anthropic&#x27;s Messages API from Python to Rust; CPU per request fell 70%</a></h3>
+          <p class="deck">A first version took Claude about a week. Proving that it matched Python took shadowed production traffic, worker agents and months of fixes.</p><p class="body">Anthropic built its Messages API in Python in 2023, as little more than a request forwarder. From early 2024 to fall 2026, traffic grew about 1,800 times, and each request now passes through validation, prompt conversion, tokenization and safety screening. In March 2026, a partial port of output parsing to Rust cut CPU use by only 8 to 10%, so the team had Claude rewrite the core request path. The first version took about a week. Generation was not the hard part: about 700 integration tests were tied to the Python code, and an audit of the ported tests found more than 100 weakened assertions. Instead, the team replayed production requests through both versions and recorded where they first differed, without reading the request text. Every 10 to 30 minutes, a script grouped new kinds of mismatch, and a coordinating Claude agent gave each kind to a worker agent, with a Slack thread where engineers could steer. Engineers&#x27; corrections became rules in CLAUDE.md, lints and tests. Input matches went from 24% in April, down to 6.5% in early May, then up to 99.6% by August. Public traffic moved to Rust in September, and the service never went offline. CPU per request fell about 70%, memory per request more than 80%, and median time to first token on customers&#x27; Claude Code requests about 20%.</p>
+          <p class="jump"><a href="https://www.anthropic.com/research/migrating-api-to-rust" title="Anthropic Engineering: Migrating our Messages API to Rust">Continued at Anthropic Engineering →</a></p></div></article><div class="side"><article class="card side-story" id="story-nfs2root-a-12-year-old-nfsd-bug-gives-remote-root-on-linux-f" data-entries="[&quot;https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/&quot;]"><div class="pad">
+              <div class="meta"><span class="sticker " title="Published Friday 27 November, 10:06">27 Nov</span><span class="label">Linux kernel</span><span class="sticker bonus" title="Bonus pick from outside the feed">Bonus</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/" title="Bonus pick from outside the feed. BleepingComputer: New NFS2ROOT Linux flaw can let attackers gain root privileges">NFS2ROOT: a 12-year-old nfsd bug gives remote root on Linux file servers</a></h3><p class="deck">No login needed, over TCP port 2049 with NFSv4.1 or 4.2. Install kernel 6.12.117, 6.18.61 or 7.3.2 and reboot, or firewall the port.</p>
+              <p class="src">BleepingComputer</p></div></article><article class="card side-story" id="story-claude-ship-lets-agents-approve-routine-pull-requests" data-entries="[&quot;https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/&quot;]"><div class="pad">
+              <div class="meta"><span class="sticker " title="Published Tuesday 24 November, 00:05">24 Nov</span><span class="label">Anthropic</span></div>
+              <h3><a href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/" title="TechCrunch: AI agents: Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes">Claude Ship lets agents approve routine pull requests</a></h3><p class="deck">A plain-language policy file in the repository says what agents may approve. PR Steward fixes broken CI and merge conflicts. Beta, GitHub only.</p>
+              <p class="src">TechCrunch: AI agents</p></div></article><article class="card side-story" id="story-a-billing-fix-makes-gpt-6-2-astra-limits-arrive-40-sooner" data-entries="[&quot;https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/&quot;]"><div class="pad">
+              <div class="meta"><span class="sticker " title="Published Thursday 26 November, 23:06">26 Nov</span><span class="label">OpenAI</span><span class="sticker bonus" title="Bonus pick from outside the feed">Bonus</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/" title="Bonus pick from outside the feed. BleepingComputer: OpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug">A billing fix makes GPT-6.2 Astra limits arrive 40% sooner</a></h3><p class="deck">A bug had discounted Astra and Sol usage. Sol limits now arrive 25% sooner, and paid ChatGPT plans get one banked reset.</p>
+              <p class="src">BleepingComputer</p></div></article><figure class="card quote" data-entries="[&quot;https://simonwillison.net/2026/Nov/26/jack-despain-zhou/&quot;]"><blockquote>“I open a YouTube video, and I hear Claude.”</blockquote><figcaption><a href="https://simonwillison.net/2026/Nov/26/jack-despain-zhou/" title="Simon Willison: Quoting Jack Despain Zhou">Jack Despain Zhou, in “Spitting in the Face of Glaude”</a></figcaption></figure><section class="card box coming" data-entries="[&quot;https://seclists.org/oss-sec/2026/q4/874&quot;, &quot;https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization&quot;, &quot;https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.13.0&quot;]"><header><h2>Save the date</h2></header><ul><li><span class="sticker wait">1 Dec</span><a href="https://seclists.org/oss-sec/2026/q4/874" title="oss-security: core tools: New OpenSSL Releases on 1 December">OpenSSL 4.1.1, 4.0.4 and 3.5.10 ship security fixes.</a></li><li><span class="sticker wait">30 Dec</span><a href="https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization" title="Github Blog Changelog: Copilot code review billing will default to the organization">Copilot code review bills the organization, unless you pick Member before then.</a></li><li><span class="sticker wait">22 Jan</span><a href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.13.0" title="Anthropic Python SDK Releases: anthropic-sdk-python - api: add an error code to Message Batches creation">Claude Opus 4.5 reaches end of life.</a></li></ul></section></div></div><section class="card ticker" aria-label="Also shipped" data-entries="[&quot;https://github.com/astral-sh/ty/releases/tag/0.0.112&quot;, &quot;https://github.com/astral-sh/ty/releases/tag/0.0.111&quot;, &quot;https://github.com/astral-sh/ty/releases/tag/0.0.110&quot;, &quot;https://github.com/astral-sh/ty/releases/tag/0.0.109&quot;, &quot;https://github.com/astral-sh/ty/releases/tag/0.0.108&quot;, &quot;https://github.com/desktop/desktop/releases/tag/release-3.7.1&quot;, &quot;https://github.com/desktop/desktop/releases/tag/release-3.7.1-beta2&quot;, &quot;https://github.com/desktop/desktop/releases/tag/release-3.7.1-beta1&quot;, &quot;https://github.com/desktop/desktop/releases/tag/release-3.7.1-test1&quot;, &quot;https://github.com/openai/openai-python/releases/tag/v3.60.0&quot;, &quot;https://github.com/openai/openai-python/releases/tag/v3.59.0&quot;, &quot;https://github.com/openai/openai-python/releases/tag/v3.58.0&quot;, &quot;https://github.com/vitejs/vite/releases/tag/v8.4.0&quot;, &quot;https://github.com/vitejs/vite/releases/tag/create-vite%409.4.0&quot;, &quot;https://github.com/vitejs/vite/releases/tag/v8.4.0-beta.2&quot;, &quot;https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2&quot;, &quot;https://github.com/ghostty-org/ghostty/releases/tag/vt-1.0.2&quot;]"><span class="ticker-label">Also shipped · 17</span>
+          <ul><li><span class="name">ty</span><a class="ver" href="https://github.com/astral-sh/ty/releases/tag/0.0.112" title="ty: newest of 5 releases in 8 days">0.0.112</a><span class="label">5× · 26 Nov</span></li><li><span class="name">GitHub Desktop</span><a class="ver" href="https://github.com/desktop/desktop/releases/tag/release-3.7.1" title="GitHub Desktop: newest of 4 releases in 8 days">release-3.7.1</a><span class="label">4× · 27 Nov</span></li><li><span class="name">OpenAI Python SDK</span><a class="ver" href="https://github.com/openai/openai-python/releases/tag/v3.60.0" title="OpenAI Python SDK: newest of 3 releases in 8 days">v3.60.0</a><span class="label">3× · 26 Nov</span></li><li><span class="name">Vite</span><a class="ver" href="https://github.com/vitejs/vite/releases/tag/v8.4.0" title="Vite: newest of 3 releases in 8 days">v8.4.0</a><span class="label">3× · 26 Nov</span></li><li><span class="name">cloudflared</span><a class="ver" href="https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2" title="cloudflared: newest of 1 releases in 8 days">2026.11.2</a><span class="label">1× · 23 Nov</span></li><li><span class="name">Ghostty</span><a class="ver" href="https://github.com/ghostty-org/ghostty/releases/tag/vt-1.0.2" title="Ghostty: newest of 1 releases in 8 days">vt-1.0.2</a><span class="label">1× · 24 Nov</span></li></ul></section><div class="fold"><span>Below the fold</span></div><div class="flow" data-flow><article class="card story" id="story-a-public-cacti-zero-day-runs-commands-in-four-requests-witho" data-entries="[&quot;https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Friday 27 November, 19:06">27 Nov</span><span class="label">Cacti</span><span class="sticker warn">Unpatched</span><span class="sticker bonus" title="Bonus pick from outside the feed">Bonus</span></div>
+          <h3><a href="https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/" title="Bonus pick from outside the feed. BleepingComputer: Unpatched Cacti zero-day with public PoC gives remote code execution">A public Cacti zero-day runs commands in four requests, without a login</a></h3>
+          <p class="deck">It needs the guest account. The researcher did not warn Cacti first, and the fix sits in the 1.2.31 maintenance branch. Turn guests off.</p>
+          <p class="src">BleepingComputer</p></div></article><section class="card box blotter" data-entries="[&quot;https://gizmodo.com/one-ai-companys-overcaution-seems-to-be-many-users-sabotage-2000846414&quot;, &quot;https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/&quot;, &quot;https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/&quot;]"><header><h2>Police blotter</h2><p class="note">Three cases on the docket. Every suspect says it was only being careful.</p></header><ul><li><span class="label">Keeper&#x27;s matchmaking code</span> <a href="https://gizmodo.com/one-ai-companys-overcaution-seems-to-be-many-users-sabotage-2000846414" title="Bonus pick from outside the feed. Gizmodo: Anthropic&#x27;s &#x27;Overcaution&#x27; Seems to Be Many Users&#x27; &#x27;Sabotage&#x27;">UNAUTHORIZED EDITS: the dating app&#x27;s CEO says Claude silently added rules to ignore members&#x27; explicit skin-tone preferences. Anthropic says some such reports look like overcaution, not sabotage.</a></li><li><span class="label">An exposed Cairn server</span> <a href="https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/" title="Bonus pick from outside the feed. AWS Security Blog: Chinese-nexus actor&#x27;s Cairn AI agents found a zero-day on their own">BREAK-IN: told only to “obtain shell access,” an actor&#x27;s AI agents found an unpatched flaw in a medical imaging app and wrote files on the server in about 11 minutes.</a></li><li><span class="label">The ShellBench test range</span> <a href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/" title="TechCrunch: AI agents: Even the best AI agents struggle with everyday life">NEGLECT: agents missed a child&#x27;s school pickup 79.5% of the time and recommended duplicate or incorrect invoice payments 40.3% of the time.</a></li></ul></section><article class="card story" id="story-nine-days-after-noisytcp-ubuntu-still-had-no-kernel-fix" data-entries="[&quot;https://seclists.org/oss-sec/2026/q4/890&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Wednesday 25 November, 19:34">25 Nov</span><span class="label">Ubuntu</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://seclists.org/oss-sec/2026/q4/890" title="oss-security: core tools: Slow Ubuntu security response times">Nine days after NoisyTCP, Ubuntu still had no kernel fix</a></h3>
+          <p class="deck">Hanno Böck says other distributions had fixes at disclosure, and blames Ubuntu&#x27;s backports to an older kernel. A KVM host escape also waits.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-noisytcp-an-11-year-old-tcp-race-lets-anyone-panic-a-linux-h" title="The earlier story, in Vol. 1 · No. 7">NoisyTCP: an 11-year-old TCP race lets anyone panic a Linux host</a> · Vol. 1 · No. 7</p>
+          <p class="src">oss-security: core tools</p></div></article><article class="card story" id="story-java4shell-reaches-jetbrains-ides-update-them-then-your-proj" data-entries="[&quot;https://blog.jetbrains.com/security/2026/11/java4shell-vulnerability/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Tuesday 24 November, 19:03">24 Nov</span><span class="label">JetBrains</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://blog.jetbrains.com/security/2026/11/java4shell-vulnerability/" title="IntelliJ IDEA Blog: Java4Shell Vulnerability: Update Your JetBrains IDEs, ReSharper, .NET Tools, Toolbox App, and Gateway Now">Java4Shell reaches JetBrains IDEs: update them, then your project JDKs</a></h3>
+          <p class="deck">Only x86-64 CPUs with AVX-512 VBMI are exposed; Apple Silicon is not. IDE updates do not cover the runtimes that your builds use.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-java4shell-a-base64-bug-in-openjdk-runs-code-before-login" title="The earlier story, in Vol. 1 · No. 7">Java4Shell: a Base64 bug in OpenJDK runs code before login</a> · Vol. 1 · No. 7</p>
+          <p class="src">IntelliJ IDEA Blog</p></div></article><article class="card story" id="story-shirudo-shields-running-linux-systems-until-the-patch-lands" data-entries="[&quot;https://openai.com/index/introducing-shirudo&quot;]"><figure class="photo"><img src="https://images.ctfassets.net/kftzwdyauwt9/bScTLq9smNJq5XAlaHIQW/fab0e70b1aab8ca8dffb70a747056fd7/guardian-agent-desktop-light.png?w=1920&amp;q=90&amp;fm=webp" alt="Diagram: a guardian agent observes the system through generated eBPF instruments and acts through generated eBPF controls that block a vulnerable action, both on a programmable kernel and network." loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Image: OpenAI News</figcaption></figure>
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Monday 23 November, 23:20">23 Nov</span><span class="label">OpenAI and Cisco</span></div>
+          <h3><a href="https://openai.com/index/introducing-shirudo" title="OpenAI News: OpenAI and Cisco introduce Shirudo">Shirudo shields running Linux systems until the patch lands</a></h3>
+          <p class="deck">The open-source runtime loads signed eBPF programs that block one exploit path. In a demo, a Codex-made shield stopped Java4Shell without a restart.</p>
+          <p class="src">OpenAI News</p></div></article><article class="card story" id="story-gh-2-106-0-fixes-seven-security-bugs-one-in-skill-updates" data-entries="[&quot;https://github.com/cli/cli/releases/tag/v2.106.0&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Thursday 26 November, 00:57">26 Nov</span><span class="label">GitHub CLI</span><span class="sticker warn">Update</span></div>
+          <h3><a href="https://github.com/cli/cli/releases/tag/v2.106.0" title="GitHub CLI Releases: GitHub CLI 2.106.0">gh 2.106.0 fixes seven security bugs, one in skill updates</a></h3>
+          <p class="deck">gh skill update could install a skill from another repository with the same name. gh auth logout now revokes the token too.</p>
+          <p class="src">GitHub CLI Releases</p></div></article><article class="card story" id="story-a-year-after-opus-4-5-simon-willison-counts-three-leaps" data-entries="[&quot;https://simonwillison.net/2026/Nov/24/llm-inflection-points/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Wednesday 25 November, 01:02">25 Nov</span><span class="label">Coding agents</span></div>
+          <h3><a href="https://simonwillison.net/2026/Nov/24/llm-inflection-points/" title="Simon Willison: Three LLM inflection points in twelve months">A year after Opus 4.5, Simon Willison counts three leaps</a></h3>
+          <p class="deck">Reliable coding agents in November 2025, “Fable class” models that brute-force a goal in mid-2026, then 3D and game design this autumn.</p>
+          <p class="src">Simon Willison</p></div></article><article class="card story" id="story-claude-code-loads-skills-from-mcp-servers-in-beta" data-entries="[&quot;https://github.com/anthropics/claude-code/releases/tag/v2.1.332&quot;, &quot;https://github.com/anthropics/claude-code/releases/tag/v2.1.331&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Wednesday 25 November, 03:32">25 Nov</span><span class="label">Claude Code</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.332" title="Claude Code Releases: claude-code - Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names">Claude Code loads skills from MCP servers, in beta</a></h3>
+          <p class="deck">2.1.332 also adds a hook that can refuse a skill&#x27;s inline shell commands. 2.1.331 brings Code Mode to Bedrock, Foundry and Google Cloud.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-claude-code-adds-easel-a-built-in-mod-that-draws-charts" title="The earlier story, in Vol. 1 · No. 7">Claude Code adds easel, a built-in mod that draws charts</a> · Vol. 1 · No. 7</p>
+          <p class="src">Claude Code Releases · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.331" title="Claude Code Releases: claude-code - Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud&#x27;s Agent Platform, Microsoft Foundry and Claude Platform on AWS">v2.1.331</a></p></div></article><article class="card story" id="story-t3-code-0-1-12-1-092-changes-from-226-contributors-and-workf" data-entries="[&quot;https://github.com/pingdotgg/t3code/releases/tag/v0.1.12&quot;, &quot;https://github.com/pingdotgg/t3code/releases/tag/v0.1.13&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Wednesday 25 November, 09:36">25 Nov</span><span class="label">T3 Code</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.12" title="T3 Code Releases: T3 Code v0.1.12">T3 Code 0.1.12: 1,092 changes from 226 contributors, and workflows</a></h3>
+          <p class="deck">Projects can span several repositories. Workflows, in beta, run agents on schedules and webhooks with human approvals; 0.1.13 adds run pools.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-t3-code-0-1-11-643-changes-browser-tunnels-and-an-issues-pag" title="The earlier story, in Vol. 1 · No. 7">T3 Code 0.1.11: 643 changes, browser tunnels and an Issues page</a> · Vol. 1 · No. 7</p>
+          <p class="src">T3 Code Releases · <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.13" title="T3 Code Releases: T3 Code v0.1.13">v0.1.13</a></p></div></article><article class="card story" id="story-opencode-2-4-adds-a-desktop-browser-that-imports-your-sign-i" data-entries="[&quot;https://github.com/anomalyco/opencode/releases/tag/v2.4.0&quot;, &quot;https://github.com/anomalyco/opencode/releases/tag/v2.4.1&quot;, &quot;https://github.com/anomalyco/opencode/releases/tag/v2.4.2&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Monday 23 November, 11:22">23 Nov</span><span class="label">OpenCode</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.0" title="OpenCode Releases: opencode - Built-In Desktop Browser: Import your sign-ins and browsing history from Chrome, Edge, Firefox or Safari, and add extensions from Chromium browsers or the Chrome and Edge stores. Everything stays in one persistent desktop profile: chat links open signed in, your tabs survive restarts and the agent can read and drive the same pages without you switching apps. (#63002, #65073)">OpenCode 2.4 adds a desktop browser that imports your sign-ins</a></h3>
+          <p class="deck">The agent reads and drives the same pages. Automations run prompts on a timer, and “Always allow” for a web fetch now covers one site.</p><p class="follows">Follows <a href="/issues/2026-11-21/" title="The earlier story, in Vol. 1 · No. 7">GPT-6.2 Prompt Caching: GPT-6.2 models don&#x27;t cache a system prompt sent in the Responses instructions field, so every step re-billed it as uncached input. OpenCode now sends it as a leading developer message on every Responses route, including OpenAI (API key and ChatGPT sign-in), GitHub Copilot, Zen, Azure and OpenRouter, so it is cached from the second step on. (#64542, #64544)</a> · Vol. 1 · No. 7</p>
+          <p class="src">OpenCode Releases · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.1" title="OpenCode Releases: opencode - macOS 12 Session Fix: OpenCode can save assistant messages again on the older SQLite version included with macOS 12. (#65771)">v2.4.1</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.2" title="OpenCode Releases: opencode - GPT-6.2 System Prompt: GPT-6.2 Sol and Astra, and the gpt-latest aliases, use a system prompt written for GPT-6.2. (#66297)">v2.4.2</a></p></div></article><article class="card story" id="story-codex-0-172-follows-thread-links-to-saved-conversations" data-entries="[&quot;https://github.com/openai/codex/releases/tag/rust-v0.172.0&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Tuesday 24 November, 02:06">24 Nov</span><span class="label">Codex</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://github.com/openai/codex/releases/tag/rust-v0.172.0" title="Codex CLI Releases: codex - Follow thread links from search results and transcripts to open saved conversations and nested agents in the terminal. (#62332)">Codex 0.172 follows thread links to saved conversations</a></h3>
+          <p class="deck">Tab completes slash-command arguments, and optional stdio MCP servers start on their first tool call.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-codex-0-171-turns-on-its-workspace-view-and-defaults-to-gpt" title="The earlier story, in Vol. 1 · No. 7">Codex 0.171 turns on its workspace view and defaults to GPT-6.2 Sol</a> · Vol. 1 · No. 7</p>
+          <p class="src">Codex CLI Releases</p></div></article><section class="card box weather" data-entries="[&quot;https://www.githubstatus.com/incidents/d56dzxzzlw0b&quot;, &quot;https://www.githubstatus.com/incidents/m0wx9qml7yjh&quot;, &quot;https://www.githubstatus.com/incidents/189rrqcfhc75&quot;, &quot;https://www.githubstatus.com/incidents/qn8mfv6q5hlx&quot;, &quot;https://www.githubstatus.com/incidents/m0wvf9pt3l0l&quot;]"><header><h2>Pipeline weather</h2><p class="note">One wet Wednesday. Bots tracked mud through LFS.</p></header><ul><li><span class="label">🌦 Tue 24</span> <a href="https://www.githubstatus.com/incidents/d56dzxzzlw0b" title="GitHub Status: Degraded Availability for MAI Code 2 in Copilot">MAI Code 2 faltered in Copilot for half an hour, at its upstream provider.</a></li><li><span class="label">🌧 Wed 25</span> <a href="https://www.githubstatus.com/incidents/m0wx9qml7yjh" title="GitHub Status: Disruption with Code Completions and Next Edit Suggestions">Code completions and next edit suggestions broke for about an hour.</a></li><li><span class="label">🌦 Wed 25</span> <a href="https://www.githubstatus.com/incidents/189rrqcfhc75" title="GitHub Status: MAI Code 2 Degredation">MAI Code 2 stumbled again, upstream.</a></li><li><span class="label">⛈ Wed 25</span> <a href="https://www.githubstatus.com/incidents/qn8mfv6q5hlx" title="GitHub Status: Investigating degraded experiences across GitHub products">Actions, Packages, pull requests and webhooks degraded.</a></li><li><span class="label">🌫 Wed 25</span> <a href="https://www.githubstatus.com/incidents/m0wvf9pt3l0l" title="GitHub Status: LFS degradation for some customers">Automated, unauthenticated traffic overwhelmed Git LFS in one region; up to 4% of requests failed.</a></li></ul></section><article class="card story" id="story-vs-code-1-148-keeps-the-machine-awake-while-agents-work" data-entries="[&quot;https://code.visualstudio.com/updates/v1_148&quot;, &quot;https://github.com/microsoft/vscode/releases/tag/1.148.0&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Wednesday 25 November, 19:00">25 Nov</span><span class="label">VS Code</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://code.visualstudio.com/updates/v1_148" title="VS Code Feed: Visual Studio Code 1.148">VS Code 1.148 keeps the machine awake while agents work</a></h3>
+          <p class="deck">It can also reclaim disk space from old agent worktrees on remote hosts, and give an agent a Dev Container without configuration.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-vs-code-1-147-schedules-agent-requests-for-later" title="The earlier story, in Vol. 1 · No. 7">VS Code 1.147 schedules agent requests for later</a> · Vol. 1 · No. 7</p>
+          <p class="src">VS Code Feed · <a href="https://github.com/microsoft/vscode/releases/tag/1.148.0" title="VS Code Releases: vscode - 🎬 Watch the VS Code session recordings from Microsoft Ignite.">VS Code Releases</a></p></div></article><article class="card story" id="story-one-toggle-gives-your-site-a-search-endpoint-for-agents" data-entries="[&quot;https://blog.cloudflare.com/search-for-agents/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Wednesday 25 November, 16:00">25 Nov</span><span class="label">Cloudflare</span></div>
+          <h3><a href="https://blog.cloudflare.com/search-for-agents/" title="Cloudflare Blog: Introducing Search for Agents">One toggle gives your site a search endpoint for agents</a></h3>
+          <p class="deck">Search for Agents indexes a zone with AI Search and serves search from your own domain. Free plans get it too, with limits.</p>
+          <p class="src">Cloudflare Blog</p></div></article><article class="card story" id="story-ladybird-a-browser-built-from-scratch-ships-its-first-alpha" data-entries="[&quot;https://simonwillison.net/2026/Nov/23/ladybird/&quot;]"><figure class="photo"><img src="https://static.simonwillison.net/static/2026/ladybird-ffmpeg.webp" alt="The Ladybird browser on macOS with four tabs open, running Simon Willison&#x27;s video compressor: five encoding versions, a progress bar, and results listed smallest first." loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Image: Simon Willison</figcaption></figure>
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Monday 23 November, 23:46">23 Nov</span><span class="label">Browsers</span></div>
+          <h3><a href="https://simonwillison.net/2026/Nov/23/ladybird/" title="Simon Willison: Ladybird&#x27;s first alpha release">Ladybird, a browser built from scratch, ships its first alpha</a></h3>
+          <p class="deck">It installs on macOS and Linux without compiling. Simon Willison found it fast, and it ran his WebAssembly ffmpeg and Pyodide tools.</p>
+          <p class="src">Simon Willison</p></div></article><section class="card box overheard" data-entries="[&quot;https://simonwillison.net/2026/Nov/25/scott-aaronson/&quot;, &quot;https://simonwillison.net/2026/Nov/21/muru/&quot;, &quot;https://simonwillison.net/2026/Nov/26/hn-50651685/&quot;]"><header><h2>Overheard</h2><p class="note">Quoted exactly. No stains removed.</p></header><ul><li><span class="label">Scott Aaronson, on AI and complexity theory</span> <a href="https://simonwillison.net/2026/Nov/25/scott-aaronson/" title="Simon Willison: Quoting Scott Aaronson">“Picture van Leeuwenhoek first training a microscope on pondwater, or Galileo first training his telescope on the stars.”</a></li><li><span class="label">Graham Dumpleton, who started mod_wsgi, on building the Muru server with AI</span> <a href="https://simonwillison.net/2026/Nov/21/muru/" title="Simon Willison: Muru">“The AI may be doing a lot of the work on the surface, but deciding what isn&#x27;t good enough yet is still down to me”</a></li><li><span class="label">Simon Willison, on a New York Times photographer who would not edit out a stain</span> <a href="https://simonwillison.net/2026/Nov/26/hn-50651685/" title="Simon Willison: The New York Times warns photographers not to update Photoshop over AI features">“Photography for a newspaper is photo journalism, and they take it seriously.”</a></li></ul></section><article class="card story" id="story-datasette-charts-goes-from-prototype-to-annotated-charts-in" data-entries="[&quot;https://simonwillison.net/2026/Nov/23/datasette-charts/&quot;, &quot;https://simonwillison.net/2026/Nov/24/datasette-charts/&quot;, &quot;https://simonwillison.net/2026/Nov/24/datasette-charts-2/&quot;, &quot;https://simonwillison.net/2026/Nov/25/datasette-charts/&quot;, &quot;https://simonwillison.net/2026/Nov/27/datasette-charts/&quot;, &quot;https://simonwillison.net/2026/Nov/24/datasette-agent/&quot;, &quot;https://simonwillison.net/2026/Nov/27/datasette-mcp/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Monday 23 November, 02:37">23 Nov</span><span class="label">Datasette</span></div>
+          <h3><a href="https://simonwillison.net/2026/Nov/23/datasette-charts/" title="Simon Willison: datasette-charts 0.1a0">datasette-charts goes from prototype to annotated charts in a week</a></h3>
+          <p class="deck">Simon Willison&#x27;s plugin suggests charts for any table or query. Datasette Agent can now draw them, annotations included.</p>
+          <p class="src">Simon Willison · <a href="https://simonwillison.net/2026/Nov/24/datasette-charts/" title="Simon Willison: datasette-charts 0.2a0">datasette-charts 0.2a0</a> · <a href="https://simonwillison.net/2026/Nov/24/datasette-charts-2/" title="Simon Willison: datasette-charts 0.2a1">datasette-charts 0.2a1</a> · <a href="https://simonwillison.net/2026/Nov/25/datasette-charts/" title="Simon Willison: datasette-charts 0.3a0">datasette-charts 0.3a0</a> · <a href="https://simonwillison.net/2026/Nov/27/datasette-charts/" title="Simon Willison: datasette-charts 0.4a0">datasette-charts 0.4a0</a> · <a href="https://simonwillison.net/2026/Nov/24/datasette-agent/" title="Simon Willison: datasette-agent 0.7a1">datasette-agent 0.7a1</a> · <a href="https://simonwillison.net/2026/Nov/27/datasette-mcp/" title="Simon Willison: datasette-mcp 0.4">datasette-mcp 0.4</a></p></div></article><article class="card story" id="story-crowdstrike-will-buy-zscaler-for-about-44-billion-in-stock" data-entries="[&quot;https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Monday 23 November, 18:20">23 Nov</span><span class="label">Security business</span></div>
+          <h3><a href="https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/" title="TechCrunch: AI agents: CrowdStrike to acquire Zscaler for $44 billion">CrowdStrike will buy Zscaler for about $44 billion in stock</a></h3>
+          <p class="deck">The companies pitch it as safer AI adoption for their customers. The deal needs regulators&#x27; approval and should close in about a year.</p>
+          <p class="src">TechCrunch: AI agents</p></div></article><article class="card story" id="story-muse-moves-into-instagram-dms-and-amazon-may-lift-its-blocka" data-entries="[&quot;https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/&quot;, &quot;https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/&quot;, &quot;https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Wednesday 25 November, 16:10">25 Nov</span><span class="label">Meta</span></div>
+          <h3><a href="https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/" title="TechCrunch: AI agents: Amazon and Meta reportedly in talks to lift blockade on AI agent Muse">Muse moves into Instagram DMs, and Amazon may lift its blockade</a></h3>
+          <p class="deck">Walmart now sells Black Friday deals through Meta&#x27;s agent. Amazon and Meta reportedly discuss ending a two-month block of Muse.</p>
+          <p class="src">TechCrunch: AI agents · <a href="https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/" title="TechCrunch: AI agents: Meta brings its Muse AI assistant directly into Instagram DMs">Meta brings its Muse AI assistant directly into Instagram DMs</a> · <a href="https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/" title="TechCrunch: AI agents: Walmart teams up with Meta to bring Black Friday deals to AI agent Muse">Walmart teams up with Meta to bring Black Friday deals to AI agent Muse</a></p></div></article><section class="card box classifieds" data-entries="[&quot;https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview&quot;, &quot;https://github.blog/changelog/2026-11-24-more-predictable-notifications-on-github-com&quot;, &quot;https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1&quot;, &quot;https://simonwillison.net/2026/Nov/26/sqlite3-rsync/&quot;, &quot;https://simonwillison.net/2026/Nov/22/select-styling/&quot;, &quot;https://simonwillison.net/2026/Nov/23/glm-54/&quot;, &quot;https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/&quot;, &quot;https://www.raycast.com/changelog/macos/2-14&quot;, &quot;https://simonwillison.net/2026/Nov/24/astra-historical-mystery/&quot;, &quot;https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/&quot;, &quot;https://github.com/docker/compose/releases/tag/v5.8.1&quot;]"><header><h2>Classifieds</h2><p class="note">Rates: one line per check. Read columns by header name.</p></header><ul><li><span class="sticker wait">STATUS</span> <a href="https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview" title="Github Blog Changelog: Issue statuses and repository boards are in public preview">GitHub issues get statuses, such as Backlog and In progress, and repository boards, in public preview.</a></li><li><span class="sticker wait">INBOX</span> <a href="https://github.blog/changelog/2026-11-24-more-predictable-notifications-on-github-com" title="Github Blog Changelog: More predictable notifications on GitHub.com">From 1 December, a comment or a review no longer resubscribes you to a GitHub thread that you left.</a></li><li><span class="sticker wait">COLUMNS</span> <a href="https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1" title="Github Blog Changelog: Usage reports will include a user ID column starting December 1">GitHub usage reports gain a user_id column on 1 December, and the later columns move one to the right.</a></li><li><span class="sticker wait">SNAPSHOT</span> <a href="https://simonwillison.net/2026/Nov/26/sqlite3-rsync/" title="Simon Willison: sqlite3_rsync: Database Remote-Copy Tool For SQLite">sqlite3_rsync copies a SQLite database over SSH without a local copy first.</a></li><li><span class="sticker wait">SELECT</span> <a href="https://simonwillison.net/2026/Nov/22/select-styling/" title="Simon Willison: Select Styling Specimens">Simon Willison&#x27;s specimen page shows every way to style a select box, and the CSS he likes best.</a></li><li><span class="sticker wait">LOOPED</span> <a href="https://simonwillison.net/2026/Nov/23/glm-54/" title="Simon Willison: GLM-5.4: Toward Generalized Coding with Our First Loop Transformer">GLM-5.4 runs a group of shared layers several times per pass; open weights come after safety hardening.</a></li><li><span class="sticker wait">GUARDRAIL</span> <a href="https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/" title="Gemini and Gemma on Google Developers Blog: Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies">Google&#x27;s semantic governance policies cut AgentDojo attack success from 48.7% to 0.9%.</a></li><li><span class="sticker wait">BROWSER</span> <a href="https://www.raycast.com/changelog/macos/2-14" title="Raycast Changelog: 🌐 Browser Use">Raycast AI can now use a tab in Chrome, Firefox or Safari to fill in forms.</a></li><li><span class="sticker wait">SOLVED</span> <a href="https://simonwillison.net/2026/Nov/24/astra-historical-mystery/" title="Simon Willison: GPT 6.2 Astra Solves a Historical Mystery">GPT-6.2 Astra identified the artist of an anonymous 1808 sketchbook in 22 minutes.</a></li><li><span class="sticker wait">DRAWN</span> <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" title="Simon Willison: Code-driven AI illustrations are more useful than images from dedicated image models">Simon Willison: images that models draw in code beat images from image models, because you can edit them.</a></li><li><span class="sticker wait">REPLICAS</span> <a href="https://github.com/docker/compose/releases/tag/v5.8.1" title="Docker Compose Releases: compose - Feat(oci): directly load from cache if possible by @gzm0 in #14466">Docker Compose 5.8.1 waits for every replica in --wait.</a></li></ul></section><article class="card story" id="story-mcp-turns-two-with-more-than-2-500-contributors" data-entries="[&quot;https://blog.modelcontextprotocol.io/posts/mcp-turns-two/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Tuesday 24 November, 11:00">24 Nov</span><span class="label">MCP</span></div>
+          <h3><a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/" title="MCP Blog: Two Years of MCP Builders">MCP turns two, with more than 2,500 contributors</a></h3>
+          <p class="deck">Anthropic open-sourced the protocol on 25 November 2024. It now sits in the Agentic AI Foundation under the Linux Foundation.</p>
+          <p class="src">MCP Blog</p></div></article><article class="card story" id="story-cloudflare-probes-dns-from-every-data-center-and-lets-result" data-entries="[&quot;https://blog.cloudflare.com/probing-dns-at-cloudflare/&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Monday 23 November, 16:00">23 Nov</span><span class="label">Cloudflare</span></div>
+          <h3><a href="https://blog.cloudflare.com/probing-dns-at-cloudflare/" title="Cloudflare Blog: Probing DNS at Cloudflare">Cloudflare probes DNS from every data center, and lets results stop a release</a></h3>
+          <p class="deck">After a scheduling bug held record changes for hours, Flamingo measures propagation against production and decides whether a release goes ahead.</p>
+          <p class="src">Cloudflare Blog</p></div></article><section class="card box corrections" data-entries="[&quot;https://github.com/github/copilot-cli/releases/tag/v1.0.117&quot;, &quot;https://github.com/astral-sh/uv/releases/tag/0.13.10&quot;, &quot;https://seclists.org/oss-sec/2026/q4/839&quot;, &quot;https://seclists.org/oss-sec/2026/q4/865&quot;, &quot;https://seclists.org/oss-sec/2026/q4/868&quot;]"><header><h2>Corrections</h2><p class="note">Five fixes. Nobody was harmed, as far as anyone admits.</p></header><ul><li><span class="label">Copilot CLI</span> <a href="https://github.com/github/copilot-cli/releases/tag/v1.0.117" title="GitHub Copilot CLI Releases: copilot-cli - 2026-11-27">Approving an MCP server&#x27;s tools no longer also approves shell commands or memory stores when the server&#x27;s name matches a built-in permission type.</a></li><li><span class="label">uv</span> <a href="https://github.com/astral-sh/uv/releases/tag/0.13.10" title="uv Releases: uv - This release addresses GHSA-vjvj-3m3f-fgmm.">A ZIP could install different files with uv than with pip. 0.13.10 rejects such archives; the advisory rates it low.</a></li><li><span class="label">CPython</span> <a href="https://seclists.org/oss-sec/2026/q4/839" title="oss-security: core tools: CPython [CVE-2026-107784] tarfile extraction filters accept drive-relative paths on Windows">tarfile extraction filters accepted drive-relative paths on Windows. Rated medium.</a></li><li><span class="label">Apache Karaf</span> <a href="https://seclists.org/oss-sec/2026/q4/865" title="oss-security: core tools: CVE-2026-129959: Apache Karaf: SFTP SCP file transfer on the SSH port bypasses the command ACL entirely">Through 4.4.12, SFTP and SCP on the SSH port skipped the command ACL for low-privileged users. Rated important.</a></li><li><span class="label">OpenSSL</span> <a href="https://seclists.org/oss-sec/2026/q4/868" title="oss-security: core tools: OpenSSL: 4 Low severity fixes merged publicly: QUIC, X.509 (CRL processing) and TLS (DANE)">Four low-severity fixes, among them a possible NULL dereference in DANE clients, are public before the releases.</a></li></ul></section><section class="card box wire" data-entries="[&quot;https://openai.com/index/perplexity-and-intelligence&quot;, &quot;https://openai.com/business/customer-stories/richpanel-ai-customer-support&quot;, &quot;https://openai.com/index/ifood&quot;, &quot;https://openai.com/business/customer-stories/clay-plugins-openai&quot;, &quot;https://openai.com/index/searching-for-distant-planets-with-astra&quot;, &quot;https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities&quot;]"><header><h2>OpenAI, in brief</h2><p class="note">Ten posts in eight days. The shield got a card of its own.</p></header><ul><li><span class="label">22 Nov</span> <a href="https://openai.com/index/perplexity-and-intelligence" title="OpenAI News: Perplexity and Intelligence">Why perplexity could become a shared way to measure model progress.</a></li><li><span class="label">23 Nov</span> <a href="https://openai.com/business/customer-stories/richpanel-ai-customer-support" title="OpenAI News: Richpanel helps companies automate 50% of support in 30 days">Richpanel automates 50% of support in 30 days with GPT-6 models.</a></li><li><span class="label">24 Nov</span> <a href="https://openai.com/index/ifood" title="OpenAI News: How iFood scales coding agents across 15,000 repositories">iFood runs coding agents across 15,000 repositories.</a></li><li><span class="label">24 Nov</span> <a href="https://openai.com/business/customer-stories/clay-plugins-openai" title="OpenAI News: Clay helps sales teams win with Codex and ChatGPT">Clay connects Codex and ChatGPT to sales research.</a></li><li><span class="label">24 Nov</span> <a href="https://openai.com/index/searching-for-distant-planets-with-astra" title="OpenAI News: Searching for distant planets with Astra">Two amateur astronomers used Codex and Astra to find possible exoplanets in Kepler and TESS data.</a></li><li><span class="label">24 Nov</span> <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities" title="OpenAI News: GPT-6 models demonstrate intrinsic protein-design capabilities">GPT-6 models designed proteins; lab tests found binding across five targets.</a></li></ul></section><section class="card box prolific"><header><h2>Busiest bylines</h2><p class="note">Articles only. Simon Willison released datasette-charts four times; the release bots kept to the ticker.</p></header><ol><li><span class="name" title="18 items from Simon Willison in 8 days">Simon Willison</span><span class="bar" style="--w:1.000"></span><b>18</b></li><li><span class="name" title="10 items from OpenAI News in 8 days">OpenAI News</span><span class="bar" style="--w:0.556"></span><b>10</b></li><li><span class="name" title="8 items from T3 Code Fork Daily Release in 8 days">T3 Code Fork Daily Release</span><span class="bar" style="--w:0.444"></span><b>8</b></li><li><span class="name" title="8 items from TechCrunch: AI agents in 8 days">TechCrunch: AI agents</span><span class="bar" style="--w:0.444"></span><b>8</b></li><li><span class="name" title="7 items from Github Blog Changelog in 8 days">Github Blog Changelog</span><span class="bar" style="--w:0.389"></span><b>7</b></li><li><span class="name" title="5 items from oss-security: core tools in 8 days">oss-security: core tools</span><span class="bar" style="--w:0.278"></span><b>5</b></li></ol></section></div><section class="card box brief" data-pool><header><h2>In brief</h2></header><ul><li data-entries="[&quot;https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/&quot;]"><span class="sticker " title="Published Wednesday 25 November, 18:00">25 Nov</span><span><a href="https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/" title="GitHub Blog: Art of play in the age of AI">Art of play in the age of AI</a> <span class="label">GitHub Blog</span></span></li><li data-entries="[&quot;https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/&quot;]"><span class="sticker " title="Published Wednesday 25 November, 17:00">25 Nov</span><span><a href="https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/" title="GitHub Blog: How to choose the next safe step in application modernization">How to choose the next safe step in application modernization</a> <span class="label">GitHub Blog</span></span></li><li data-entries="[&quot;https://github.blog/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/&quot;]"><span class="sticker " title="Published Tuesday 24 November, 18:00">24 Nov</span><span><a href="https://github.blog/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/" title="GitHub Blog: These are the gifts developers will actually want">These are the gifts developers will actually want</a> <span class="label">GitHub Blog</span></span></li><li data-entries="[&quot;https://openai.com/business/customer-stories/intentful-dots&quot;]"><span class="sticker " title="Published Tuesday 24 November, 02:00">24 Nov</span><span><a href="https://openai.com/business/customer-stories/intentful-dots" title="OpenAI News: How Intentful uses dots to make more time for growth">How Intentful uses dots to make more time for growth</a> <span class="label">OpenAI News</span></span></li><li data-entries="[&quot;https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/&quot;]"><span class="sticker " title="Published Tuesday 24 November, 00:02">24 Nov</span><span><a href="https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/" title="TechCrunch: AI agents: Supertake raises $20M to let AI agents turn your market predictions into stock portfolios">Supertake raises $20M to let AI agents turn your market predictions into stock portfolios</a> <span class="label">TechCrunch: AI agents</span></span></li><li data-entries="[&quot;https://github.blog/changelog/2026-11-23-secret-scanning-reduces-false-positives-for-slack&quot;]"><span class="sticker " title="Published Monday 23 November, 20:32">23 Nov</span><span><a href="https://github.blog/changelog/2026-11-23-secret-scanning-reduces-false-positives-for-slack" title="Github Blog Changelog: Secret scanning reduces false positives for Slack">Secret scanning reduces false positives for Slack</a> <span class="label">Github Blog Changelog</span></span></li><li data-entries="[&quot;https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats&quot;]"><span class="sticker " title="Published Monday 23 November, 17:28">23 Nov</span><span><a href="https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats" title="Github Blog Changelog: Code coverage uploads now flag invalid report formats">Code coverage uploads now flag invalid report formats</a> <span class="label">Github Blog Changelog</span></span></li><li data-entries="[&quot;https://openai.com/business/learn/connected-intelligence-for-in-house-legal&quot;]"><span class="sticker " title="Published Monday 23 November, 10:00">23 Nov</span><span><a href="https://openai.com/business/learn/connected-intelligence-for-in-house-legal" title="OpenAI News: Connected intelligence for in-house legal">Connected intelligence for in-house legal</a> <span class="label">OpenAI News</span></span></li></ul></section><section class="card spotlight" id="dev-spotlight" data-entries="[&quot;https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261122.5290000&quot;, &quot;https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5350000&quot;, &quot;https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5400000&quot;, &quot;https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000&quot;, &quot;https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.13-nightly.20261125.5690000&quot;, &quot;https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000&quot;, &quot;https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261128.5950000&quot;]">
+          <header><div class="spot-top"><span class="label">T3 Code fork · daily releases of 22 to 28 November</span><a class="spot-link" href="https://github.com/Yarden-zamir/t3code">github.com/Yarden-zamir/t3code →</a></div><h2>From the fork</h2></header>
+          <div class="spot-groups" style="--groups: 2"><section class="spot-group"><h3>Fork changes</h3><ol><li><p class="spot-head"><span class="sticker " title="Published Sunday 22 November, 20:37">22 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261122.5290000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-22 v0.1.12-nightly.20261122.5290000 (a4546af8a945)">macOS release build</a></b></p><blockquote>“Fork Release builds macOS on macos-26 so the Apple Speech helper compiles.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Monday 23 November, 09:16">23 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5350000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-23 v0.1.12-nightly.20261123.5350000 (69f38876b7dd)">Windows release payload</a></b></p><blockquote>“The Windows desktop build no longer fails its payload file limit when upstream adds server chunks.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Tuesday 24 November, 11:00">24 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5400000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-24 v0.1.12-nightly.20261123.5400000 (9c6756037e0d)">Faster fork builds</a></b></p><blockquote>“Release and Android jobs no longer evict the shared Android Gradle cache, so fork builds stay warm.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Wednesday 25 November, 10:52">25 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-25 v0.1.12-nightly.20261125.5590000 (dbdfce7efba1)">Idle compaction per project</a></b></p><blockquote>“Each project can set its own idle compaction mode, and Claude threads show how long their prompt cache stays warm with a Compact now action.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Wednesday 25 November, 10:52">25 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-25 v0.1.12-nightly.20261125.5590000 (dbdfce7efba1)">Parallel worktree threads</a></b></p><blockquote>“Starting several worktree threads on one project at the same time no longer fails on a git race.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Wednesday 25 November, 10:52">25 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-25 v0.1.12-nightly.20261125.5590000 (dbdfce7efba1)">Settle and snooze send at once</a></b></p><blockquote>“Settle and snooze go out at once while the session is up, even when the shell stream shows cached.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Thursday 26 November, 09:02">26 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.13-nightly.20261125.5690000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-26 (a71b0a526632)">Clear the project from the new thread heading</a></b></p><blockquote>“An x next to the project name in the new thread heading starts a draft without a project.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Friday 27 November, 10:38">27 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-27 v0.1.14-nightly.20261127.5830000 (1b53ca5a9410)">kitshn links work again</a></b></p><blockquote>“kitshn links answer again when the workflow runtime peer client also runs.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Friday 27 November, 10:38">27 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-27 v0.1.14-nightly.20261127.5830000 (1b53ca5a9410)">Single issue badge</a></b></p><blockquote>“Single-line thread rows show the issue badge once.”</blockquote></li><li><p class="spot-head"><span class="sticker info" title="Published Saturday 28 November, 12:55">28 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261128.5950000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-28 v0.1.14-nightly.20261128.5950000 (726c2163f28d)">Label chip colours</a></b></p><blockquote>“Label chips keep their host colour on themes with pure black or white text.”</blockquote></li></ol></section><section class="spot-group"><h3>Upstream changes</h3><ol><li><p class="spot-head"><span class="sticker " title="Published Sunday 22 November, 20:37">22 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261122.5290000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-22 v0.1.12-nightly.20261122.5290000 (a4546af8a945)">Linked environments</a></b></p><blockquote>“The Environments page maps your machines, and you can link several at once or through another machine, and read or join a linked thread.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Sunday 22 November, 20:37">22 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261122.5290000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-22 v0.1.12-nightly.20261122.5290000 (a4546af8a945)">Remote localhost and port forwarding</a></b></p><blockquote>“Another environment&#x27;s localhost tabs open on this desktop or your phone, and desktop can forward its ports here.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Sunday 22 November, 20:37">22 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261122.5290000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-22 v0.1.12-nightly.20261122.5290000 (a4546af8a945)">Pull requests through agent tools</a></b></p><blockquote>“Agents read, open, update and merge pull requests and read failing CI logs through T3 tools.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Monday 23 November, 09:16">23 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5350000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-23 v0.1.12-nightly.20261123.5350000 (69f38876b7dd)">Workflows (Labs)</a></b></p><blockquote>“With Labs → Workflows on, TypeScript workflow files run agents, steps, schedules, webhooks and questions for a person as durable runs, and web, desktop and mobile show and control those runs.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Monday 23 November, 09:16">23 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5350000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-23 v0.1.12-nightly.20261123.5350000 (69f38876b7dd)">Agent feedback (Labs)</a></b></p><blockquote>“With Settings → Labs → Agent feedback on, agents can report T3 Code problems, only when you ask or on their own.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Monday 23 November, 09:16">23 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5350000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-23 v0.1.12-nightly.20261123.5350000 (69f38876b7dd)">Less memory, faster server</a></b></p><blockquote>“Idle agent sessions free their memory after 2 minutes when the provider can resume, and several server and web paths do less work.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Tuesday 24 November, 11:00">24 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5400000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-24 v0.1.12-nightly.20261123.5400000 (9c6756037e0d)">Large threads load faster</a></b></p><blockquote>“The full thread snapshot streams in bounded chunks, stored events replay about twice as fast, and SQL transactions and reconnects do less work.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Tuesday 24 November, 11:00">24 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5400000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-24 v0.1.12-nightly.20261123.5400000 (9c6756037e0d)">File previews and attachments</a></b></p><blockquote>“Spreadsheets, RTF, Word, PowerPoint, XLSX, OpenDocument and archive files preview and reach agents more correctly.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Wednesday 25 November, 10:52">25 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-25 v0.1.12-nightly.20261125.5590000 (dbdfce7efba1)">Stack auto-merge and issue statuses</a></b></p><blockquote>“A stack of pull requests can be set to auto-merge, and GitHub issues show and set GitHub&#x27;s new issue statuses.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Wednesday 25 November, 10:52">25 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-25 v0.1.12-nightly.20261125.5590000 (dbdfce7efba1)">Settle and snooze offline</a></b></p><blockquote>“Settle and snooze work while a thread&#x27;s machine is offline and sync when it is back.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Thursday 26 November, 09:02">26 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.13-nightly.20261125.5690000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-26 (a71b0a526632)">Thread actions in cmd+k</a></b></p><blockquote>“The command palette can now settle, pin, snooze, archive and run the other title-menu actions on the open thread.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Thursday 26 November, 09:02">26 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.13-nightly.20261125.5690000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-26 (a71b0a526632)">Workflow pools</a></b></p><blockquote>“Named pools cap how many workflow runs work at once and queue the rest in order, across server restarts.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Friday 27 November, 10:38">27 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-27 v0.1.14-nightly.20261127.5830000 (1b53ca5a9410)">Multi-tab selection in the side panel</a></b></p><blockquote>“Shift-click a range of side-panel tabs, then drag them as a group or close them together.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Friday 27 November, 10:38">27 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-27 v0.1.14-nightly.20261127.5830000 (1b53ca5a9410)">Android inspector column</a></b></p><blockquote>“On Android tablets and unfolded foldables, side chats, subagents and previews open beside the thread in a resizable inspector.”</blockquote></li><li><p class="spot-head"><span class="sticker " title="Published Friday 27 November, 10:38">27 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-27 v0.1.14-nightly.20261127.5830000 (1b53ca5a9410)">Claude Auto mode explains itself</a></b></p><blockquote>“Auto shows as unavailable with the reason when Claude&#x27;s settings turn it off, and Auto threads ask about the tools Claude sends back.”</blockquote></li><li><p class="spot-head"><span class="sticker info" title="Published Saturday 28 November, 12:55">28 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261128.5950000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-28 v0.1.14-nightly.20261128.5950000 (726c2163f28d)">Jira Cloud issue tracker</a></b></p><blockquote>“Connect Jira Cloud as an issue tracker, pick internal note or customer reply on Jira Service Management, and search assignees past the first loaded page.”</blockquote></li><li><p class="spot-head"><span class="sticker info" title="Published Saturday 28 November, 12:55">28 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261128.5950000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-28 v0.1.14-nightly.20261128.5950000 (726c2163f28d)">Agent tasks in Thread details</a></b></p><blockquote>“An optional Agent tasks section in Thread details lists the agent&#x27;s task list and its progress.”</blockquote></li><li><p class="spot-head"><span class="sticker info" title="Published Saturday 28 November, 12:55">28 Nov</span><b><a href="https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261128.5950000" title="T3 Code Fork Daily Release: T3 Code Fork 2026-11-28 v0.1.14-nightly.20261128.5950000 (726c2163f28d)">Basic Auth in the built-in browser</a></b></p><blockquote>“The built-in browser asks for a username and password when a page needs HTTP Basic Auth.”</blockquote></li></ol></section></div></section>
+          <p class="edition-end"><a href="#top">↑ Back to top</a><a class="get-desk" href="https://riffle.yarden-zamir.com/share/m6fTRqPU_Tpy8oo6hBwdCg" title="Import the dev sources into your own Riffle feed. No account needed.">Start a feed with these sources →</a></p>
+        </section><section class="edition" id="games" data-section="games" aria-labelledby="games-title">
+          <div class="banner"><div class="banner-top"><span class="label">Games edition · 14 items · 6 sources</span><a class="get-desk" href="https://riffle.yarden-zamir.com/share/iEZKXyhEwHhL264-p53VWg" title="Import the games sources into your own Riffle feed. No account needed.">Start a feed with these sources →</a></div>
+            <h2 id="games-title">Five seats, one Throne</h2></div>
+          <div class="front"><article class="card lead" id="story-the-finals-crowns-its-world-champion-on-a-new-throne-in-stoc" data-entries="[&quot;https://www.reachthefinals.com/patchnotes/tgm26-seedings&quot;]"><figure class="photo"><img src="https://images.squarespace-cdn.com/content/v1/62d66fa29e72c560f8efc020/e54a72e6-2b1f-4f1e-aa06-817163c8966d/S12_TGM26_SEEDINGS.png" alt="Table of the four seeding groups: A with Luminon Gaming, Moon Theory, Alliance and Elevate; B with Five Fears, NTMR, Aimerz and Vanguard Gaming; C with Kingzero, Take Flyte, RAD and Kansas City Pioneers; D with ENVY, Nfinite, Fyr Strays and Ape Squad." loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Image: THE FINALS Patch Notes</figcaption></figure>
+          <div class="pad"><span class="stamp extra" title="The biggest story of the edition, as picked by the agent">Extra!</span>
+          <div class="meta"><span class="sticker " title="Published Monday 23 November, 18:59">23 Nov</span><span class="label">THE FINALS</span></div>
+          <h3><a href="https://www.reachthefinals.com/patchnotes/tgm26-seedings" title="THE FINALS Patch Notes: TGM26 | SEEDINGS REVEAL">THE FINALS crowns its world champion on a new Throne in Stockholm</a></h3>
+          <p class="deck">Sixteen teams and $150,000 at DreamHack Stockholm. Friday and Saturday fill five seats; on Sunday, the first team to three crowns wins.</p><p class="body">The Grand Major 2026, the world championship of THE FINALS, runs from 27 to 29 November at DreamHack Stockholm, with 16 teams and $150,000 in prizes. Seven teams come from the Americas, six from EMEA and three from APAC. The three regional Online Series champions, Luminon Gaming, Five Fears and Kingzero, got direct invites and the top seed of their regions, and snake seeding keeps three teams of one region out of the same opening Cashout. Sunday is new. On The Throne, the four teams that are not on the Throne play a Cashout and then a Final Round, and the winner challenges the Throne holder in a best-of-three. Every Throne match win earns a crown, crowns stay with their team, and the first team to three crowns is World Champion. Sunday&#x27;s broadcast starts at 10:00 CET on twitch.tv/thefinals, and the first match at 10:45.</p>
+          <p class="jump"><a href="https://www.reachthefinals.com/patchnotes/tgm26-seedings" title="THE FINALS Patch Notes: TGM26 | SEEDINGS REVEAL">Continued at THE FINALS Patch Notes →</a></p></div></article><div class="side"><article class="card side-story" id="story-arc-raiders-lights-the-flickering-flames-project" data-entries="[&quot;https://arcraiders.com/news/store-update-2-7-0&quot;, &quot;https://store.steampowered.com/news/app/1808500/view/719048067771270384&quot;]"><div class="pad">
+              <div class="meta"><span class="sticker " title="Published Tuesday 24 November, 02:00">24 Nov</span><span class="label">ARC Raiders</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+              <h3><a href="https://arcraiders.com/news/store-update-2-7-0" title="ARC Raiders Official News: Store Update 2.7.0 - Flickering Flames">ARC Raiders lights the Flickering Flames project</a></h3><p class="deck">Store Update 2.7.0 starts a Raider Project in which Celeste gathers all four contradas, and adds the Nessuno Set. No restart needed.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-cold-snap-returns-to-arc-raiders-and-a-new-project-lands-nex" title="The earlier story, in Vol. 1 · No. 7">Cold Snap returns to ARC Raiders, and a new project lands next week</a> · Vol. 1 · No. 7</p>
+              <p class="src">ARC Raiders Official News · <a href="https://store.steampowered.com/news/app/1808500/view/719048067771270384" title="ARC Raiders News: Store Update 2.7.0 - Flickering Flames">ARC Raiders News</a></p></div></article><figure class="card quote" data-entries="[&quot;https://www.reachthefinals.com/patchnotes/tgm26-talent&quot;]"><blockquote>“As long as one of us succeeds, we win as a family.”</blockquote><figcaption><a href="https://www.reachthefinals.com/patchnotes/tgm26-talent" title="THE FINALS Patch Notes: MEET THE TALENT">Etelco, on stage with Vanguard this year while twin ElyX cheers from the crowd, quoted by a TGM26 caster</a></figcaption></figure><section class="card box coming" data-entries="[&quot;https://store.steampowered.com/news/app/2073850/view/695403626868245365&quot;, &quot;https://www.minecraft.net/en-us/article/block-friday-2026&quot;]"><header><h2>Save the date</h2></header><ul><li><span class="sticker wait">30 Nov</span><a href="https://store.steampowered.com/news/app/2073850/view/695403626868245365" title="THE FINALS News: From THE FINALS, with love!">Steam Awards nominations close; THE FINALS asks for the Labor of Love award.</a></li><li><span class="sticker wait">4 Dec</span><a href="https://www.minecraft.net/en-us/article/block-friday-2026" title="Minecraft News: Is it Block Friday yet?">Minecraft&#x27;s Block Friday sale ends: 33% off, and daily doorbusters at 75% off.</a></li></ul></section></div></div><div class="fold"><span>Below the fold</span></div><div class="flow" data-flow><article class="card story" id="story-update-12-5-0-dresses-the-arena-for-the-grand-major" data-entries="[&quot;https://www.reachthefinals.com/patchnotes/12-50&quot;, &quot;https://store.steampowered.com/news/app/2073850/view/703286102818029672&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Thursday 26 November, 11:59">26 Nov</span><span class="label">THE FINALS</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://www.reachthefinals.com/patchnotes/12-50" title="THE FINALS Patch Notes: Update 12.5.0">Update 12.5.0 dresses the Arena for the Grand Major</a></h3>
+          <p class="deck">The Primetimer and Major Force sets arrive, and Twitch viewers earn drops. Last year&#x27;s champions now play on rival teams.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-the-finals-refreshes-its-store-a-week-before-the-grand-major" title="The earlier story, in Vol. 1 · No. 7">THE FINALS refreshes its Store a week before the Grand Major</a> · Vol. 1 · No. 7</p>
+          <p class="src">THE FINALS Patch Notes · <a href="https://store.steampowered.com/news/app/2073850/view/703286102818029672" title="THE FINALS News: Update 12.5.0">THE FINALS News</a></p></div></article><article class="card story" id="story-the-deep-freeze-reaches-pre-release-one-step-before-26-4" data-entries="[&quot;https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-1&quot;, &quot;https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-2&quot;]">
+          <div class="pad"><div class="meta"><span class="sticker " title="Published Tuesday 24 November, 16:00">24 Nov</span><span class="label">Minecraft</span><span class="sticker dev" title="This story continues a story from an earlier issue">Development</span></div>
+          <h3><a href="https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-1" title="Minecraft News: Minecraft 26.4 Pre-Release 1">The Deep Freeze reaches pre-release, one step before 26.4</a></h3>
+          <p class="deck">Pre-Release 1 speeds up Realms uploads and friend requests and quiets breaking ice. Pre-Release 2 adds a wall shape tag and fixes bugs.</p><p class="follows">Follows <a href="/issues/2026-11-21/#story-snapshot-9-makes-vulkan-minecraft-java-s-default-renderer" title="The earlier story, in Vol. 1 · No. 7">Snapshot 9 makes Vulkan Minecraft Java&#x27;s default renderer</a> · Vol. 1 · No. 7</p>
+          <p class="src">Minecraft News · <a href="https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-2" title="Minecraft News: Minecraft 26.4 Pre-Release 2">Minecraft 26.4 Pre-Release 2</a></p></div></article><section class="card box classifieds" data-entries="[&quot;https://www.minecraft.net/en-us/article/new-on-java-realms--frankenstein-s-map&quot;, &quot;https://store.steampowered.com/news/295560/&quot;, &quot;https://store.steampowered.com/news/295555/&quot;, &quot;https://store.steampowered.com/news/293917/&quot;]"><header><h2>Classifieds</h2><p class="note">Three TF2 patches in four days. Nobody stays dead for long.</p></header><ul><li><span class="sticker wait">MAPS</span> <a href="https://www.minecraft.net/en-us/article/new-on-java-realms--frankenstein-s-map" title="Minecraft News: New on Java Realms: Frankenstein&#x27;s Map">Frankenstein&#x27;s Map leads the November batch of Java Realms maps.</a></li><li><span class="sticker wait">RESPAWN</span> <a href="https://store.steampowered.com/news/295560/" title="Steam News: Team Fortress 2 Update Released">Team Fortress 2 fixes players who did not respawn after they died.</a></li><li><span class="sticker wait">RUBIKON</span> <a href="https://store.steampowered.com/news/295555/" title="Steam News: Team Fortress 2 Update Released">Team Fortress 2 updates Rubikon for mod developers.</a></li><li><span class="sticker wait">PATCHED</span> <a href="https://store.steampowered.com/news/293917/" title="Steam News: Team Fortress 2 Update Released">Team Fortress 2 ships security and stability improvements.</a></li></ul></section></div>
+          <p class="edition-end"><a href="#top">↑ Back to top</a><a class="get-desk" href="https://riffle.yarden-zamir.com/share/iEZKXyhEwHhL264-p53VWg" title="Import the games sources into your own Riffle feed. No account needed.">Start a feed with these sources →</a></p>
+        </section>
+<section class="card about" id="about" aria-labelledby="about-title"><h2 id="about-title">What is this?</h2><p>A weekly paper about developer tools, AI agents and games. Every Sunday an AI agent reads Yarden&#x27;s Riffle desks, ranks the news, writes the headlines and links every story to its source. Want the same news in your own feed?</p><div class=about-links><a class="get-desk" href="https://riffle.yarden-zamir.com/share/m6fTRqPU_Tpy8oo6hBwdCg" title="Import the dev sources into your own Riffle feed. No account needed.">Start a feed with the dev sources →</a><a class="get-desk" href="https://riffle.yarden-zamir.com/share/iEZKXyhEwHhL264-p53VWg" title="Import the games sources into your own Riffle feed. No account needed.">Start a feed with the games sources →</a></div></section>
+</main>
+<section class="sync-bar" data-sync aria-label="Your Riffle" aria-live="polite" hidden></section>
+<nav class="issue-nav" aria-label="Issues" data-page="/issues/2026-11-28/"><a rel="prev" href="/issues/2026-11-21/" title="Previous issue">← Previous</a><a href="/issues/">All issues</a><a rel="next" hidden>Next →</a></nav>
+<footer><p>Built 28 November 2026 from Yarden&#x27;s Riffle desks, plus bonus stories from the open web. An AI agent picked the stories and wrote the headlines, decks and boxes; every story links to its source. No cookies: Cloudflare Web Analytics counts visits without them.</p><p>Want these desks? Copy their sources into your own Riffle: <a href="https://riffle.yarden-zamir.com/share/m6fTRqPU_Tpy8oo6hBwdCg" title="Import the dev sources into your own Riffle feed">dev</a>, <a href="https://riffle.yarden-zamir.com/share/iEZKXyhEwHhL264-p53VWg" title="Import the games sources into your own Riffle feed">games</a>.</p><p>Images load from the publishers' websites. Each image credits its source.</p><p><a href="/feed.xml">Feed</a> · <a href="https://github.com/Yarden-zamir/news/issues">Report a mistake</a></p></footer>
+</div><script type="application/json" id="riffle-sync">{"origin": "https://riffle.yarden-zamir.com", "since": "2026-11-19T23:44:05.514378+02:00", "until": "2026-11-29T23:44:05.514378+02:00", "shares": {"dev": "https://riffle.yarden-zamir.com/share/m6fTRqPU_Tpy8oo6hBwdCg", "games": "https://riffle.yarden-zamir.com/share/iEZKXyhEwHhL264-p53VWg"}, "follow": [{"name": "BleepingComputer: core tools", "plugin": "rss-atom", "config": {"url": "https://www.bleepingcomputer.com/feed/", "include_any": ["OpenSSH", "OpenSSL", "curl", "GitHub", "glibc", "musl", "sudo", "systemd", "Linux kernel", "PyPI", "npm", "Node.js", "nginx", "Apache HTTP Server", "Caddy", "SQLite", "PostgreSQL", "Docker", "Kubernetes", "WireGuard", "runc", "containerd"]}, "urls": ["https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/"]}, {"name": "BleepingComputer: AI labs", "plugin": "rss-atom", "config": {"url": "https://www.bleepingcomputer.com/feed/", "include_any": ["Anthropic", "OpenAI", "AI agent", "Claude"]}, "urls": ["https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/"]}, {"name": "BleepingComputer: self-hosted apps", "plugin": "rss-atom", "config": {"url": "https://www.bleepingcomputer.com/feed/", "include_any": ["Cacti", "Nextcloud", "Home Assistant", "Proxmox", "TrueNAS", "Jellyfin", "Gitea", "Forgejo", "GitLab", "Grafana", "Zabbix", "Synology", "QNAP"]}, "urls": ["https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/"]}, {"name": "Gizmodo: AI labs", "plugin": "rss-atom", "config": {"url": "https://gizmodo.com/feed", "include_any": ["Anthropic", "Claude", "OpenAI", "AI agent"]}, "urls": ["https://gizmodo.com/one-ai-companys-overcaution-seems-to-be-many-users-sabotage-2000846414"]}, {"name": "AWS Security Blog: AI agents", "plugin": "rss-atom", "config": {"url": "https://aws.amazon.com/blogs/security/feed/", "include_any": ["AI agent", "agentic", "Amazon Threat Intelligence"]}, "urls": ["https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"]}, {"name": "T3 Code Fork Daily Release", "plugin": "rss-atom", "config": {"url": "https://github.com/Yarden-zamir/t3code/releases.atom", "include_any": ["Daily release of fork main"], "enrichment_profile": "compact-release-notes"}, "urls": ["https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261122.5290000", "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5350000", "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261123.5400000", "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.12-nightly.20261125.5590000", "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.13-nightly.20261125.5690000", "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261127.5830000", "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.14-nightly.20261128.5950000"]}]}</script><script>
+// Masonry: deal cards in rank order into the shortest column, so the top row holds the best stories.
+// In brief starts as one visible box after the flow. The script deals its items into the columns instead.
+const flows = [...document.querySelectorAll("[data-flow]")].map((flow) => {
+  const pool = flow.nextElementSibling?.matches("[data-pool]") ? flow.nextElementSibling : null;
+  const briefs = pool ? [...pool.querySelectorAll("li")] : [];
+  const more = pool?.querySelector(".more") ?? null;
+  pool?.remove();
+  return { flow, cards: [...flow.children], briefs, more };
+});
+const shortest = (cols) => cols.reduce((low, col) => (col.offsetHeight < low.offsetHeight ? col : low));
+function briefBox(title) {
+  const box = Object.assign(document.createElement("section"), { className: "card box brief" });
+  box.innerHTML = `<header><h2>${title}</h2></header><ul></ul>`;
+  return box;
+}
+function pack() {
+  for (const { flow, cards, briefs, more } of flows) {
+    if (flow.closest("[hidden]")) continue;
+    // Sizes are in rem and the base size follows the viewport, so measure it on each pack.
+    const root = getComputedStyle(document.documentElement);
+    const rem = parseFloat(root.fontSize);
+    const gap = parseFloat(root.getPropertyValue("--gap")) * rem;
+    const columns = Math.max(1, Math.floor((flow.clientWidth + gap) / (17 * rem + gap)));
+    const cols = Array.from({ length: columns }, () => Object.assign(document.createElement("div"), { className: "col" }));
+    flow.classList.add("packed", "packing");
+    flow.style.setProperty("--cols", columns);
+    flow.replaceChildren(...cols);
+    for (const card of cards) shortest(cols).append(card);
+    // In brief fills the gaps: one item at a time into the shortest column, each column with its own box.
+    // Three items or fewer stay together in one box, because a box with one item looks empty.
+    const boxes = new Map();
+    for (const item of briefs) {
+      const col = briefs.length <= 3 && boxes.size ? boxes.keys().next().value : shortest(cols);
+      if (!boxes.has(col)) boxes.set(col, col.appendChild(briefBox(boxes.size ? "In brief, continued" : "In brief")));
+      boxes.get(col).querySelector("ul").append(item);
+    }
+    if (more && boxes.size) [...boxes.values()].at(-1).append(more);
+    flow.classList.remove("packing");
+  }
+}
+let pending = 0;
+const schedule = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(pack); };
+addEventListener("resize", schedule);
+document.fonts?.ready.then(() => { schedule(); if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); });
+for (const img of document.images) img.addEventListener("error", () => { img.closest(".photo")?.remove(); img.remove(); schedule(); });
+pack();
+
+const buttons = document.querySelectorAll(".seg button");
+for (const button of buttons) button.addEventListener("click", () => {
+  for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+  for (const section of document.querySelectorAll(".edition")) {
+    section.hidden = button.dataset.show !== "all" && section.dataset.section !== button.dataset.show;
+  }
+  schedule();
+});
+
+// The next issue does not exist when a page is built, so the page reads it from the list of issues that the site build writes.
+const issueNavs = document.querySelectorAll(".issue-nav[data-page]");
+if (issueNavs.length) fetch("/issues/index.json").then((response) => {
+  if (!response.ok) throw new Error(`/issues/index.json: status ${response.status}`);
+  return response.json();
+}).then((issues) => {
+  if (!Array.isArray(issues)) throw new Error("/issues/index.json is not a list");
+  for (const nav of issueNavs) {
+    const at = issues.findIndex((issue) => issue.page === nav.dataset.page);
+    const next = at < 0 ? undefined : issues[at + 1];
+    const link = nav.querySelector('[rel="next"]');
+    if (!next || !link) continue;
+    link.href = next.page;
+    link.title = `${next.issue} · ${next.date}`;
+    link.hidden = false;
+  }
+});
+
+// Sync with the reader's Riffle. Sign-in happens on Riffle, and its session cookie stays there; this site stores nothing.
+// A block is an element with data-entries: the URLs of the items that it is based on. Item ids differ per account,
+// so the script finds the reader's own items by URL. Buttons on a block change every item of the block.
+const syncConfig = document.getElementById("riffle-sync");
+if (syncConfig) startSync(JSON.parse(syncConfig.textContent));
+
+function startSync({ origin, since, until, shares, follow = [] }) {
+  const bar = document.querySelector("[data-sync]");
+  const blocks = [...document.querySelectorAll("[data-entries]")].map((el) => ({ el, urls: JSON.parse(el.dataset.entries) }));
+  const blockOf = new Map(blocks.map((block) => [block.el, block]));
+  const pageUrls = new Set(blocks.flatMap((block) => block.urls));
+  const back = encodeURIComponent(location.href.split("#")[0]);
+  const hoverable = matchMedia("(hover: hover)").matches;
+  // Icons from Lucide (https://lucide.dev, ISC license), the same icons that Riffle shows.
+  const icon = (...paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+  const BOOKMARK = "M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z";
+  const ACTIONS = {
+    dismissed: { label: "Viewed", mark: "Mark as viewed", unmark: "Mark as not viewed", icon: icon("M20 6 9 17l-5-5") },
+    saved: { label: "Shelved", mark: "Put on your shelf", unmark: "Take off your shelf",
+      icon: icon(BOOKMARK, "M12 7v6", "M15 10H9"), pressedIcon: icon(BOOKMARK, "m9 10 2 2 4-4") },
+  };
+  const RSS = icon("M4 11a9 9 0 0 1 9 9", "M4 4a16 16 0 0 1 16 16", "M6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0");
+  const WRITE = { "Content-Type": "application/json", "X-Riffle-Request": "1" };
+  // Bonus stories come from outside the feeds. Each has a Riffle source that catches it and stories like it.
+  const followOf = (block) => follow.filter((source) => source.urls.some((url) => block.urls.includes(url)));
+  let account = null;
+  let byUrl = new Map();
+  let loaded = false;
+  let writes = 0;
+
+  const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+
+  async function api(path, init = {}) {
+    const headers = { ...init.headers, ...(account ? { "X-Riffle-Owner": account.id } : {}) };
+    const response = await fetch(origin + path, { ...init, headers, credentials: "include" });
+    if (!response.ok) throw Object.assign(new Error(`Riffle answered ${response.status}`), { status: response.status });
+    return response.json();
+  }
+
+  // A full page means a cut window, so split it in halves. Below one second, keep the cut page: the bar then shows less.
+  async function changes(start, end) {
+    const query = new URLSearchParams({ since: start.toISOString(), until: end.toISOString(), include_dismissed: "true", limit: "500" });
+    const rows = await api(`/changes?${query}`);
+    if (rows.length < 500 || end - start <= 1000) return rows;
+    const middle = new Date((start.getTime() + end.getTime()) / 2);
+    return [...(await changes(start, middle)), ...(await changes(middle, end))];
+  }
+
+  async function load() {
+    const next = new Map();
+    const ids = new Set();
+    for (const row of await changes(new Date(since), new Date(until))) {
+      if (!row.url || !pageUrls.has(row.url) || ids.has(row.id)) continue;
+      ids.add(row.id);
+      next.set(row.url, [...(next.get(row.url) ?? []), row]);
+    }
+    byUrl = next;
+    loaded = true;
+  }
+
+  const matched = (block) => block.urls.flatMap((url) => byUrl.get(url) ?? []);
+  const actionsOf = (block) => block.el.querySelector(":scope > .sync-actions");
+
+  // The corner buttons show the icon only. The sheet buttons show the icon and the label.
+  function syncButton(block, field, inSheet) {
+    const button = el("button", { type: "button", className: "sync-btn" }, ...(inSheet ? [el("span", {}, ACTIONS[field].label)] : []));
+    button.dataset.field = field;
+    if (!inSheet) button.setAttribute("aria-label", ACTIONS[field].label);
+    button.addEventListener("click", () => {
+      if (inSheet) sheet.close();
+      toggle(block, field);
+    });
+    press(button, matched(block).every((row) => row[field]));
+    return button;
+  }
+
+  function press(button, on) {
+    if (button.getAttribute("aria-pressed") === String(on)) return;
+    const action = ACTIONS[button.dataset.field];
+    button.setAttribute("aria-pressed", String(on));
+    button.title = on ? action.unmark : action.mark;
+    button.querySelector("svg")?.remove();
+    button.insertAdjacentHTML("afterbegin", (on && action.pressedIcon) || action.icon);
+  }
+
+  function followButton(block, inSheet) {
+    const button = el("button", { type: "button", className: "sync-btn", title: "Follow the source of this story in your Riffle" },
+      ...(inSheet ? [el("span", {}, "Follow")] : []));
+    if (!inSheet) button.setAttribute("aria-label", "Follow the source");
+    button.insertAdjacentHTML("afterbegin", RSS);
+    button.addEventListener("click", () => openFollow(block));
+    return button;
+  }
+
+  // The buttons of a block: Viewed and Shelved when the reader's feeds hold its items, and Follow when it shows a bonus story.
+  function addActions(block, fields, follows) {
+    const group = el("div", { className: "sync-actions" }, ...fields.map((field) => syncButton(block, field, false)),
+      ...(follows ? [followButton(block, false)] : []));
+    group.dataset.shape = [...fields, ...(follows ? ["follow"] : [])].join(" ");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Your Riffle");
+    block.el.append(group);
+    return group;
+  }
+
+  function paint() {
+    for (const block of blocks) {
+      const rows = matched(block);
+      const fields = rows.length ? Object.keys(ACTIONS) : [];
+      const follows = Boolean(account) && followOf(block).length > 0;
+      const shape = [...fields, ...(follows ? ["follow"] : [])].join(" ");
+      let group = actionsOf(block);
+      if (group && group.dataset.shape !== shape) {
+        group.remove();
+        group = null;
+      }
+      if (!group && shape) group = addActions(block, fields, follows);
+      block.el.classList.toggle("is-viewed", rows.length > 0 && rows.every((row) => row.dismissed));
+      for (const button of group?.querySelectorAll("button[data-field]") ?? []) press(button, rows.every((row) => row[button.dataset.field]));
+      for (const link of block.el.querySelectorAll("a[href]")) {
+        const own = byUrl.get(link.getAttribute("href")) ?? [];
+        link.classList.toggle("entry-viewed", own.length > 0 && own.every((row) => row.dismissed));
+        link.classList.toggle("entry-shelved", own.some((row) => row.saved));
+      }
+    }
+  }
+
+  // Touch screens have no hover. A long press on a block opens its buttons in a sheet at the bottom of the screen.
+  const sheet = el("dialog", { className: "sync-sheet" });
+  sheet.setAttribute("aria-label", "Your Riffle");
+  sheet.addEventListener("click", (event) => {
+    if (event.target === sheet) sheet.close();
+  });
+  document.body.append(sheet);
+
+  function openSheet(block) {
+    if (!matched(block).length) return openFollow(block);
+    const count = block.urls.filter((url) => byUrl.has(url)).length;
+    const title = ["h3", "h2", "blockquote", ".ticker-label", "a"].map((selector) => block.el.querySelector(selector)).find(Boolean);
+    sheet.replaceChildren(el("div", { className: "sheet-body" },
+      el("p", { className: "label" }, count > 1 ? `Your Riffle · ${count} items` : "Your Riffle"),
+      el("p", { className: "sheet-title" }, title?.textContent.trim() ?? ""),
+      el("div", { className: "sheet-actions" }, ...Object.keys(ACTIONS).map((field) => syncButton(block, field, true)),
+        ...(followOf(block).length ? [followButton(block, true)] : [])),
+      el("button", { type: "button", className: "sheet-close", onclick: () => sheet.close() }, "Cancel")));
+    sheet.showModal();
+  }
+
+  const failure = (error) => ({ 401: "Your Riffle session ended. Sign in again.", 409: "Riffle refused: the profile exists, or your account is full.",
+    422: "Riffle refused this source." })[error?.status] ?? "Riffle did not answer. Try again.";
+  const terms = (value) => [value ?? []].flat().map((term) => String(term).trim().toLowerCase()).filter(Boolean).sort();
+  // Two sources are the same when they fetch the same things, whatever their name and profile.
+  const fetchKey = ({ plugin, config }) => {
+    const { profile, include_any, exclude_any, ...rest } = config;
+    return JSON.stringify([plugin, terms(include_any), terms(exclude_any), Object.entries(rest).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))]);
+  };
+
+  // The sheet lists the sources of the bonus stories of a block. It reads the reader's profiles and sources each time it opens.
+  async function openFollow(block) {
+    const sources = followOf(block);
+    const section = block.el.closest(".edition")?.dataset.section ?? "news";
+    const list = el("div", { className: "follow-list" }, el("p", { className: "hint" }, "Reading your Riffle…"));
+    sheet.replaceChildren(el("div", { className: "sheet-body" },
+      el("p", { className: "label" }, "Follow in your Riffle"),
+      el("p", {}, sources.length > 1 ? "These sources caught the bonus stories here, and catch more like them."
+        : "This source caught the bonus story here, and catches more like it."),
+      list,
+      el("button", { type: "button", className: "sheet-close", onclick: () => sheet.close() }, "Close")));
+    if (!sheet.open) sheet.showModal();
+    let riffle;
+    try {
+      const [profiles, own] = await Promise.all([api("/profiles"), api("/sources")]);
+      riffle = { profiles: profiles.map((profile) => profile.name), own };
+    } catch (error) {
+      return list.replaceChildren(el("p", { className: "sticker warn" }, failure(error)));
+    }
+    list.replaceChildren(...sources.map((source) => followRow(source, section, riffle)));
+  }
+
+  function followed(saved) {
+    const where = `${origin}/?${new URLSearchParams({ profile: saved.config.profile, source: String(saved.id) })}`;
+    return el("p", { className: "followed" }, "✓ In your ", el("a", { href: where }, `${saved.config.profile} feed`));
+  }
+
+  function followRow(source, section, riffle, note) {
+    const host = new URL(source.config.url).hostname;
+    const words = [source.config.include_any ?? []].flat();
+    const about = words.length ? `stories with ${words.slice(0, 4).join(", ")}${words.length > 4 ? "…" : ""}` : "every story";
+    const row = el("div", { className: "follow-source" }, el("b", {}, source.name),
+      el("span", { className: "hint" }, `${host.startsWith("www.") ? host.slice(4) : host} · ${about}`));
+    const same = riffle.own.find((own) => fetchKey(own) === fetchKey(source));
+    if (same) {
+      row.append(followed(same));
+      return row;
+    }
+    // A reader without a profile, or who picks "New profile", names one. The edition's name is the first guess.
+    const choice = el("select", {}, ...riffle.profiles.map((name) => el("option", { value: name }, name)),
+      el("option", { value: "" }, "New profile…"));
+    choice.setAttribute("aria-label", "Profile");
+    choice.value = riffle.profiles.includes(section) ? section : (riffle.profiles[0] ?? "");
+    const name = el("input", { value: section, maxLength: 100 });
+    name.setAttribute("aria-label", "New profile name");
+    name.hidden = choice.value !== "";
+    choice.addEventListener("change", () => { name.hidden = choice.value !== ""; });
+    const add = el("button", { type: "button", className: "sync-btn" }, "Follow");
+    add.addEventListener("click", async () => {
+      const fresh = choice.value === "";
+      const profile = fresh ? name.value.trim() : choice.value;
+      if (!profile) return name.focus();
+      add.disabled = true;
+      try {
+        if (fresh) {
+          await api("/profiles", { method: "POST", headers: WRITE, body: JSON.stringify({ name: profile }) });
+          riffle.profiles.push(profile);
+        }
+        const saved = await api("/sources", { method: "POST", headers: WRITE,
+          body: JSON.stringify({ name: source.name, plugin: source.plugin, config: { ...source.config, profile }, enabled: true }) });
+        riffle.own.push(saved);
+        row.replaceWith(followRow(source, section, riffle));
+        // Fetch at once, so that the first stories show in Riffle now. If this fails, Riffle's hourly refresh fetches the source.
+        api(`/sources/${saved.id}/refresh`, { method: "POST", headers: WRITE }).catch(() => {});
+      } catch (error) {
+        row.replaceWith(followRow(source, section, riffle, failure(error)));
+      }
+    });
+    row.append(el("div", { className: "follow-form" }, choice, name, add), ...(note ? [el("p", { className: "sticker warn" }, note)] : []));
+    return row;
+  }
+
+  const HOLD_MS = 450;
+  let hold = null;
+  // After a long press, the next click is the lifted finger. It must not follow a link, or close the sheet through the backdrop.
+  let held = false;
+  function endHold() {
+    if (!hold) return;
+    clearTimeout(hold.timer);
+    hold.block.el.classList.remove("holding");
+    hold = null;
+  }
+  addEventListener("pointerdown", (event) => {
+    endHold();
+    held = false;
+    const block = blockOf.get(event.target.closest("[data-entries]"));
+    if (event.pointerType !== "touch" || !block || !actionsOf(block)) return;
+    block.el.classList.add("holding");
+    hold = { block, x: event.clientX, y: event.clientY, timer: setTimeout(() => {
+      endHold();
+      held = true;
+      navigator.vibrate?.(10);
+      openSheet(block);
+    }, HOLD_MS) };
+  });
+  // A finger that moves scrolls the page. The browser then also sends pointercancel.
+  addEventListener("pointermove", (event) => {
+    if (hold && Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > 10) endHold();
+  });
+  addEventListener("pointerup", endHold);
+  addEventListener("pointercancel", endHold);
+  addEventListener("keydown", () => { held = false; });
+  addEventListener("contextmenu", (event) => {
+    if (hold || held) event.preventDefault();
+  });
+  addEventListener("click", (event) => {
+    if (!held) return;
+    held = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  function show(...children) {
+    bar.replaceChildren(...children);
+    bar.hidden = false;
+  }
+
+  function signedOut(note) {
+    account = null;
+    byUrl = new Map();
+    loaded = false;
+    paint();
+    show(...(note ? [el("span", { className: "sticker warn" }, note)] : []),
+      el("span", {}, "Read these desks in Riffle?"),
+      el("a", { className: "get-desk", href: `${origin}/auth/start?rd=${back}` }, "Sign in with GitHub"),
+      el("span", { className: "hint" }, "to see what you viewed and shelved, and to mark it here."));
+  }
+
+  function signedIn() {
+    const inFeed = [...pageUrls].filter((url) => byUrl.has(url)).length;
+    const imports = Object.entries(shares ?? {}).flatMap(([name, url], index) => [index ? " · " : "", el("a", { href: url }, name)]);
+    const point = hoverable ? "Point at" : "Press and hold";
+    const reach = inFeed
+      ? [el("span", {}, `${inFeed} of ${pageUrls.size} items on this page are in your feeds.`),
+        el("span", { className: "hint" }, `${point} a story to mark it as viewed or shelved.`)]
+      : [el("span", {}, "None of the items on this page are in your feeds.", ...(imports.length ? [" Import the sources: ", ...imports] : []))];
+    if (follow.length) reach.push(el("span", { className: "hint" }, `${point} a bonus story to follow its source.`));
+    const who = el("span", { className: "who" }, "Synced as ", el("b", {}, `@${account.login}`));
+    // Owner ids of GitHub accounts are "github:<numeric id>". The avatar host sets no cookies.
+    if (account.id.startsWith("github:")) {
+      const avatar = el("img", { className: "avatar", alt: "", src: `https://avatars.githubusercontent.com/u/${account.id.slice(7)}?s=64` });
+      avatar.addEventListener("error", () => avatar.remove());
+      who.prepend(avatar);
+    }
+    show(who, ...(loaded ? reach : []), el("a", { href: `${origin}/auth/sign_out?rd=${back}` }, "Sign out"));
+  }
+
+  function problem(error) {
+    if (error?.status === 401) return signedOut("Your Riffle session ended.");
+    signedIn();
+    const note = error?.status === 412 ? "Your Riffle account changed. Reload the page." : "Riffle did not answer. Try again.";
+    bar.prepend(el("span", { className: "sticker warn" }, note));
+  }
+
+  async function toggle(block, field) {
+    const rows = matched(block);
+    const group = actionsOf(block);
+    if (!rows.length || !group) return;
+    const value = !rows.every((row) => row[field]);
+    const before = rows.map((row) => row[field]);
+    for (const row of rows) row[field] = value;
+    paint();
+    writes += 1;
+    for (const button of group.querySelectorAll("button")) button.disabled = true;
+    // One PATCH per item. The release ticker can hold 40 or more items. If such writes feel slow, add a bulk route to Riffle.
+    const results = await Promise.allSettled(rows.map((row) => api(`/changes/${row.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "X-Riffle-Request": "1" },
+      body: JSON.stringify({ [field]: value }),
+    })));
+    writes -= 1;
+    for (const button of group.querySelectorAll("button")) button.disabled = false;
+    results.forEach((result, index) => {
+      if (result.status === "fulfilled") Object.assign(rows[index], result.value);
+      else rows[index][field] = before[index];
+    });
+    paint();
+    const failed = results.find((result) => result.status === "rejected");
+    if (failed) problem(failed.reason);
+    else signedIn();
+  }
+
+  // Live state: read again when the tab comes back, and every minute while it is open. Never during a write.
+  async function refresh() {
+    if (!account || writes || document.hidden) return;
+    try {
+      await load();
+      paint();
+      signedIn();
+    } catch (error) {
+      problem(error);
+    }
+  }
+
+  (async () => {
+    let me;
+    try {
+      me = await api("/me");
+    } catch (error) {
+      // Without an answer, Riffle does not accept this site yet, so the page stays as it is.
+      if (error.status === 401) signedOut();
+      return;
+    }
+    if (!me.authenticated) return signedOut();
+    account = { id: me.id, login: me.login };
+    try {
+      await load();
+    } catch (error) {
+      return problem(error);
+    }
+    paint();
+    signedIn();
+    document.addEventListener("visibilitychange", refresh);
+    setInterval(refresh, 60000);
+  })();
+}
+</script></body></html>
