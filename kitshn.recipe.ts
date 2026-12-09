@@ -1,9 +1,9 @@
-import { cfApp, defineApp } from "kitshn";
+import { defineApp, site } from "kitshn";
 
 // news.<zone> is the canonical host; the-riffle.<zone> serves the same files.
 export default defineApp(
-  cfApp({
-    assets: "site/public",
+  site({
+    output: "site/public",
     hostname: ["news", "the-riffle"],
     previews: true,
   }),
