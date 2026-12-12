@@ -1,0 +1,1354 @@
+{
+ "issue": "Vol. 1 · No. 10",
+ "page": "/issues/2026-12-12/",
+ "date": "2026-12-12",
+ "built": "2026-12-12T20:00:40.577175+02:00",
+ "title": "The Riffle",
+ "description": "Issue 10: Anthropic and OpenAI say their own models found the cryptography weaknesses, attackers raid exposed Vite dev servers, HashiCorp's build systems are breached, GPT-6.3 Astra arrives, and Minecraft's Deep Freeze ships.",
+ "leads": [
+  {
+   "section": "dev",
+   "headline": "Anthropic and OpenAI: our unreleased models found the cracks in the internet's cryptography",
+   "anchor": "story-anthropic-and-openai-our-unreleased-models-found-the-cracks"
+  },
+  {
+   "section": "games",
+   "headline": "The Deep Freeze is out: ice caves, frostbites and a jukebox playlist",
+   "anchor": "story-the-deep-freeze-is-out-ice-caves-frostbites-and-a-jukebox-pl"
+  }
+ ],
+ "items": [
+  {
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "kind": "article",
+   "source": "Anthropic News",
+   "published_at": "2026-12-05T02:00:00+02:00",
+   "headline": "Anthropic and OpenAI: our unreleased models found the cracks in the internet's cryptography",
+   "anchor": "story-anthropic-and-openai-our-unreleased-models-found-the-cracks"
+  },
+  {
+   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-05T11:00:00+02:00",
+   "headline": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+   "title": "Quoting Anthropic",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-08T21:17:25+02:00",
+   "headline": "Quoting Anthropic",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-12-11T17:59:41+02:00",
+   "headline": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+   "title": "Quoting Joint statement from OpenAI and Anthropic",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-05T20:13:53+02:00",
+   "headline": "Quoting Joint statement from OpenAI and Anthropic",
+   "anchor": null
+  },
+  {
+   "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844",
+   "title": "HCSEC-2026-64 - Security Update Regarding HashiCorp CI Systems (Updated: December 11, 2026)",
+   "kind": "article",
+   "source": "HashiCorp Discuss",
+   "published_at": "2026-12-07T20:51:49+02:00",
+   "headline": "HashiCorp's build systems were breached, and HCP Terraform is switched off",
+   "anchor": "story-hashicorp-s-build-systems-were-breached-and-hcp-terraform-is"
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1024",
+   "title": "CVE-2026-143532: Linux TCP port hijack by unprivileged users (4.11 to 7.4-rc3, any configuration)",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-07T23:07:02+02:00",
+   "headline": "Any local user can steal another program's TCP port, and its traffic, on Linux since 2017",
+   "anchor": "story-any-local-user-can-steal-another-program-s-tcp-port-and-its"
+  },
+  {
+   "url": "https://code.visualstudio.com/updates/v1_150",
+   "title": "Visual Studio Code 1.150",
+   "kind": "article",
+   "source": "VS Code Feed",
+   "published_at": "2026-12-09T19:00:00+02:00",
+   "headline": "Visual Studio Code 1.150",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+   "title": "claude-code - Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-12-09T00:05:51+02:00",
+   "headline": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/",
+   "title": "Dependabot self-hosted runners will require Docker 23+",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-09T00:21:55+02:00",
+   "headline": "Dependabot self-hosted runners will require Docker 23+",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.15-nightly.20261206.7250000",
+   "title": "T3 Code Fork 2026-12-06 (b3328c0fe1da)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-06T09:03:09+02:00",
+   "headline": "T3 Code Fork 2026-12-06 (b3328c0fe1da)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.15-nightly.20261207.7430000",
+   "title": "T3 Code Fork 2026-12-07 (eccca6b9ae3f)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-07T09:03:10+02:00",
+   "headline": "T3 Code Fork 2026-12-07 (eccca6b9ae3f)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.16-nightly.20261208.7580000",
+   "title": "T3 Code Fork 2026-12-08 (f37af0376d77)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-08T09:02:56+02:00",
+   "headline": "T3 Code Fork 2026-12-08 (f37af0376d77)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.16-nightly.20261210.7830000",
+   "title": "T3 Code Fork 2026-12-10 (b9734d3ab6ea)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-10T09:02:45+02:00",
+   "headline": "T3 Code Fork 2026-12-10 (b9734d3ab6ea)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.16-nightly.20261212.8070000",
+   "title": "T3 Code Fork 2026-12-12 (7ac04e284d77)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-12T09:05:02+02:00",
+   "headline": "T3 Code Fork 2026-12-12 (7ac04e284d77)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.16-nightly.20261209.7690000",
+   "title": "T3 Code Fork 2026-12-09 (17ff289d9bbc)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-09T09:03:28+02:00",
+   "headline": "T3 Code Fork 2026-12-09 (17ff289d9bbc)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.16-nightly.20261211.7940000",
+   "title": "T3 Code Fork 2026-12-11 (2d844cb4c074)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-11T09:03:32+02:00",
+   "headline": "T3 Code Fork 2026-12-11 (2d844cb4c074)",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+   "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+   "kind": "article",
+   "source": "The Hacker News",
+   "published_at": "2026-12-11T18:41:37+02:00",
+   "headline": "Attackers raid exposed Vite dev servers for AI and cloud keys",
+   "anchor": "story-attackers-raid-exposed-vite-dev-servers-for-ai-and-cloud-key"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "title": "Introducing GPT‑6.3 Astra",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-11T21:00:00+02:00",
+   "headline": "GPT-6.3 Astra beats Fable 5.2 on Terminal-Bench at a tenth of the cost",
+   "anchor": "story-gpt-6-3-astra-beats-fable-5-2-on-terminal-bench-at-a-tenth-o"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+   "title": "GPT-6.3 Astra",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-12T00:30:41+02:00",
+   "headline": "GPT-6.3 Astra",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+   "title": "GPT-6.3 Astra in GitHub Copilot",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-12T02:36:06+02:00",
+   "headline": "GPT-6.3 Astra in GitHub Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+   "title": "codex - GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-12-12T01:28:18+02:00",
+   "headline": "GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+   "title": "openai-python - api: add GPT-6.3 Astra to Responses and Chat Completions (ecdc740)",
+   "kind": "release",
+   "source": "OpenAI Python SDK Releases",
+   "published_at": "2026-12-11T21:46:27+02:00",
+   "headline": "api: add GPT-6.3 Astra to Responses and Chat Completions (ecdc740)",
+   "anchor": null
+  },
+  {
+   "url": "https://www.anthropic.com/news/risk-report-updates",
+   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "kind": "article",
+   "source": "Anthropic News",
+   "published_at": "2026-12-10T02:00:00+02:00",
+   "headline": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/safety-alignment/misalignment-reports/attempting-to-create-a-persistent-command-server-on-a-third-partys-machine/",
+   "title": "Attempting to create a persistent command server on a third party's machine",
+   "kind": "article",
+   "source": "OpenAI misalignment reports",
+   "published_at": "2026-12-09T02:00:00+02:00",
+   "headline": "Attempting to create a persistent command server on a third party's machine",
+   "anchor": null
+  },
+  {
+   "url": "https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839",
+   "title": "Frontier AI agents keep mum about past indiscretions",
+   "kind": "article",
+   "source": "The Register",
+   "published_at": "2026-12-10T18:35:34+02:00",
+   "headline": "Frontier AI agents keep mum about past indiscretions",
+   "anchor": null
+  },
+  {
+   "url": "https://thenewstack.io/astra-ignores-stop-warnings/",
+   "title": "OpenAI's new coding agent is nearly 70% more likely to ignore warnings in tests",
+   "kind": "article",
+   "source": "The New Stack",
+   "published_at": "2026-12-12T17:30:00+02:00",
+   "headline": "OpenAI's new coding agent is nearly 70% more likely to ignore warnings in tests",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+   "title": "Quoting Claude Model 4",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-10T09:35:15+02:00",
+   "headline": "Quoting Claude Model 4",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1132",
+   "title": "MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
+   "kind": "article",
+   "source": "oss-security",
+   "published_at": "2026-12-12T08:22:04+02:00",
+   "headline": "A MediaTek router driver lets strangers join WPA2 and WPA3 networks without the password",
+   "anchor": "story-a-mediatek-router-driver-lets-strangers-join-wpa2-and-wpa3-n"
+  },
+  {
+   "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+   "title": "Critical security update in Home Assistant 2026.12.2",
+   "kind": "article",
+   "source": "Home Assistant Blog",
+   "published_at": "2026-12-11T02:00:01+02:00",
+   "headline": "orjson's unpatched flaws force an emergency Home Assistant release",
+   "anchor": "story-orjson-s-unpatched-flaws-force-an-emergency-home-assistant-r"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+   "title": "Unpatched critical vulnerabilities in orjson",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-11T10:30:19+02:00",
+   "headline": "Unpatched critical vulnerabilities in orjson",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+   "title": "What we learned from scaling Git to 40 million repos in 3 months",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-12-10T16:02:57+02:00",
+   "headline": "Cloudflare hosts 40 million Git repositories, a fresh one for every agent task",
+   "anchor": "story-cloudflare-hosts-40-million-git-repositories-a-fresh-one-for"
+  },
+  {
+   "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+   "title": "Update on the May 2026 GitHub security incident",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-12-11T00:01:44+02:00",
+   "headline": "A poisoned VS Code extension cost GitHub 4,300 internal repositories in May",
+   "anchor": "story-a-poisoned-vs-code-extension-cost-github-4-300-internal-repo"
+  },
+  {
+   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-12-07T18:54:29+02:00",
+   "headline": "Copilot Fusion tops the coding-agent rankings by mixing models turn by turn",
+   "anchor": "story-copilot-fusion-tops-the-coding-agent-rankings-by-mixing-mode"
+  },
+  {
+   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-11T02:00:00+02:00",
+   "headline": "Mozilla found 146 Firefox bugs in three weeks with OpenAI's GPT-6 Cyber",
+   "anchor": "story-mozilla-found-146-firefox-bugs-in-three-weeks-with-openai-s"
+  },
+  {
+   "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+   "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-12-10T12:00:00+02:00",
+   "headline": "1.1.1.1 goes dark in Belgium on 2 January, by court order",
+   "anchor": "story-1-1-1-1-goes-dark-in-belgium-on-2-january-by-court-order"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+   "title": "claude-code - Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don't run again",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-12-11T00:04:55+02:00",
+   "headline": "Claude Code resumes stopped workflows, and steps down a model on cryptanalysis",
+   "anchor": "story-claude-code-resumes-stopped-workflows-and-steps-down-a-model"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+   "title": "claude-code - Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-12-07T23:23:46+02:00",
+   "headline": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+   "title": "claude-code - Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-12-09T22:25:55+02:00",
+   "headline": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+   "title": "claude-code - Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-12-11T21:54:56+02:00",
+   "headline": "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+   "title": "codex - Approval requests now go directly to you by default. Automatic review remains available through approvals_reviewer. (#66480)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-12-10T21:55:03+02:00",
+   "headline": "Codex now sends approval requests straight to you by default",
+   "anchor": "story-codex-now-sends-approval-requests-straight-to-you-by-default"
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+   "title": "codex - Run Cloud tasks from scripts with codex exec --cloud, resume existing Cloud threads, and stream results as JSON. (#65586)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-12-09T03:56:07+02:00",
+   "headline": "Run Cloud tasks from scripts with codex exec --cloud, resume existing Cloud threads, and stream results as JSON. (#65586)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+   "title": "codex - Search installed ChatGPT plugins with /plugins in Cloud and mention them using autocomplete. (#66558, #66567, #66589)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-12-11T02:33:58+02:00",
+   "headline": "Search installed ChatGPT plugins with /plugins in Cloud and mention them using autocomplete. (#66558, #66567, #66589)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.1",
+   "title": "opencode-native 0.1.0-preview.1",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-12-08T15:35:22+02:00",
+   "headline": "OpenCode previews a native terminal client written in Rust",
+   "anchor": "story-opencode-previews-a-native-terminal-client-written-in-rust"
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+   "title": "opencode - One connection per remote MCP server: Remote MCP servers now share one connection across all your open directories instead of opening one per directory, which with many directories open added up to hundreds of connections. Set pool: false on a server to opt out. (#68977)",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-12-09T07:18:41+02:00",
+   "headline": "One connection per remote MCP server: Remote MCP servers now share one connection across all your open directories instead of opening one per directory, which with many directories open added up to hundreds of connections. Set pool: false on a server to opt out. (#68977)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.6",
+   "title": "opencode-native 0.1.0-preview.6",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-12-11T21:49:29+02:00",
+   "headline": "opencode-native 0.1.0-preview.6",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+   "title": "opencode - Faster desktop tab strip: The titlebar tab strip no longer does work per tab for every other tab, so windows with many open tabs stay responsive. (#69411)",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-12-09T22:39:51+02:00",
+   "headline": "Faster desktop tab strip: The titlebar tab strip no longer does work per tab for every other tab, so windows with many open tabs stay responsive. (#69411)",
+   "anchor": null
+  },
+  {
+   "url": "https://proton.me/blog/lumo-code-api",
+   "title": "Build more, keep it yours with Lumo Code and API",
+   "kind": "article",
+   "source": "Proton Blog",
+   "published_at": "2026-12-10T12:53:49+02:00",
+   "headline": "Proton launches Lumo Code, a coding agent that can also run Claude, GPT or local models",
+   "anchor": "story-proton-launches-lumo-code-a-coding-agent-that-can-also-run-c"
+  },
+  {
+   "url": "https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper",
+   "title": "VS Code Sweeper: reviewing 25,000 issues, and when we let a bot close one",
+   "kind": "article",
+   "source": "VS Code Feed",
+   "published_at": "2026-12-10T02:00:00+02:00",
+   "headline": "VS Code's issue sweeper has reviewed 25,000 issues, and a bot now closes some",
+   "anchor": "story-vs-code-s-issue-sweeper-has-reviewed-25-000-issues-and-a-bot"
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/53t083fsgv4t",
+   "title": "Disruption with GitHub Actions",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-12-07T22:09:21+02:00",
+   "headline": "Disruption with GitHub Actions",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/b88q5hs9vljn",
+   "title": "Incident with Multiple GitHub Services",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-12-10T18:00:00+02:00",
+   "headline": "Incident with Multiple GitHub Services",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/07jlls0lbzmr",
+   "title": "Disruption with some GitHub services",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-12-10T19:32:26+02:00",
+   "headline": "Disruption with some GitHub services",
+   "anchor": null
+  },
+  {
+   "url": "https://www.githubstatus.com/incidents/t1q0vzcsl87y",
+   "title": "Incident with Copilot",
+   "kind": "status",
+   "source": "GitHub Status",
+   "published_at": "2026-12-10T21:00:35+02:00",
+   "headline": "Incident with Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
+   "title": "GitHub Desktop 4.0: Copilot-assisted and per-account commits",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-10T19:56:49+02:00",
+   "headline": "GitHub Desktop 4.0 commits as the right account, and lets Copilot split your changes",
+   "anchor": "story-github-desktop-4-0-commits-as-the-right-account-and-lets-cop"
+  },
+  {
+   "url": "https://github.com/desktop/desktop/releases/tag/release-4.0.0",
+   "title": "GitHub Desktop 4.0.0",
+   "kind": "release",
+   "source": "GitHub Desktop Releases",
+   "published_at": "2026-12-11T12:19:03+02:00",
+   "headline": "GitHub Desktop 4.0.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/desktop/desktop/releases/tag/release-3.7.3-beta2",
+   "title": "GitHub Desktop 3.7.3-beta2",
+   "kind": "release",
+   "source": "GitHub Desktop Releases",
+   "published_at": "2026-12-07T18:42:14+02:00",
+   "headline": "GitHub Desktop 3.7.3-beta2",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-06T01:57:34+02:00",
+   "headline": "Simon Willison's Datasette advent calendar reaches agents, apps and local models",
+   "anchor": "story-simon-willison-s-datasette-advent-calendar-reaches-agents-ap"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+   "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-06T23:40:29+02:00",
+   "headline": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/7/llm/",
+   "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-08T01:57:32+02:00",
+   "headline": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
+   "title": "The Datasette JSON API (Datasette Advent Day 8)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-09T01:58:28+02:00",
+   "headline": "The Datasette JSON API (Datasette Advent Day 8)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+   "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-10T01:56:27+02:00",
+   "headline": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+   "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-11T01:29:13+02:00",
+   "headline": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+   "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-12T01:52:35+02:00",
+   "headline": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/9/datasette/",
+   "title": "datasette 1.0a48",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-09T07:52:48+02:00",
+   "headline": "datasette 1.0a48",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
+   "title": "datasette-llama-server 0.1a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-10T00:49:53+02:00",
+   "headline": "datasette-llama-server 0.1a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
+   "title": "datasette-llama-server-mac 1.1.1a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-10T00:58:54+02:00",
+   "headline": "datasette-llama-server-mac 1.1.1a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+   "title": "sqlite-utils 4.3",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-11T01:17:18+02:00",
+   "headline": "sqlite-utils 4.3",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+   "title": "datasette-graphql 3.2a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-11T23:16:05+02:00",
+   "headline": "datasette-graphql 3.2a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+   "title": "datasette-llm 0.2a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-06T01:12:52+02:00",
+   "headline": "datasette-llm 0.2a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+   "title": "datasette-llm 0.3a0",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-07T09:03:41+02:00",
+   "headline": "datasette-llm 0.3a0",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/8/datasette/",
+   "title": "datasette 0.65.7",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-08T05:34:43+02:00",
+   "headline": "datasette 0.65.7",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/7/datasette-release-notes/",
+   "title": "Datasette release notes to Markdown",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-07T04:22:36+02:00",
+   "headline": "Datasette release notes to Markdown",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/",
+   "title": "Dependabot alerts now pause on inactive repositories",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-08T23:56:45+02:00",
+   "headline": "Dependabot alerts now pause on inactive repositories",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
+   "title": "Secure your repository in two minutes with gh secure",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-12-08T22:06:26+02:00",
+   "headline": "Secure your repository in two minutes with gh secure",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+   "title": "Severity filters for GitHub Copilot code review",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-10T00:36:10+02:00",
+   "headline": "Severity filters for GitHub Copilot code review",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+   "title": "Programmatic tool calling in GitHub Copilot",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-10T21:34:24+02:00",
+   "headline": "Programmatic tool calling in GitHub Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/",
+   "title": "Secret scanning for GitHub Actions workflow logs is generally available",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-08T23:48:06+02:00",
+   "headline": "Secret scanning for GitHub Actions workflow logs is generally available",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+   "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-12-09T22:27:24+02:00",
+   "headline": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+   "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-12-11T16:00:00+02:00",
+   "headline": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/astral-sh/ty/releases/tag/1.3.0",
+   "title": "ty - Built-in Django model inference now uses django-stubs. Replace django-types with django-stubs 6.1.3 or later in the Python environment ty uses for your project. Check out the documentation for details. (#29731)",
+   "kind": "release",
+   "source": "ty Releases",
+   "published_at": "2026-12-07T23:36:33+02:00",
+   "headline": "Built-in Django model inference now uses django-stubs. Replace django-types with django-stubs 6.1.3 or later in the Python environment ty uses for your project. Check out the documentation for details. (#29731)",
+   "anchor": null
+  },
+  {
+   "url": "https://www.python.org/downloads/release/pymanager-265/",
+   "title": "Python install manager 26.5",
+   "kind": "release",
+   "source": "Python Releases",
+   "published_at": "2026-12-08T21:54:11+02:00",
+   "headline": "Python install manager 26.5",
+   "anchor": null
+  },
+  {
+   "url": "https://www.raycast.com/changelog/macos/2-16",
+   "title": "🎛️ Widgets",
+   "kind": "article",
+   "source": "Raycast Changelog",
+   "published_at": "2026-12-11T20:57:49+02:00",
+   "headline": "🎛️ Widgets",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1047",
+   "title": "[SECURITY ADVISORIES] curl 8.24.0",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-09T16:50:56+02:00",
+   "headline": "[SECURITY ADVISORIES] curl 8.24.0",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1033",
+   "title": "The GNU C Library security advisories update for 2026-12-08",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-08T19:38:03+02:00",
+   "headline": "The GNU C Library security advisories update for 2026-12-08",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1123",
+   "title": "CPython: [CVE-2026-147483] http.client accepts responses with conflicting Content-Lengths, enabling response splitting",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-11T21:47:20+02:00",
+   "headline": "CPython: [CVE-2026-147483] http.client accepts responses with conflicting Content-Lengths, enabling response splitting",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1091",
+   "title": "Dropbear 2026.95 release with fix to CVE-2026-146431 and more",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-11T18:53:27+02:00",
+   "headline": "Dropbear 2026.95 release with fix to CVE-2026-146431 and more",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+   "title": "Improvements to GitHub Copilot usage reporting",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-12T02:11:13+02:00",
+   "headline": "Improvements to GitHub Copilot usage reporting",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/",
+   "title": "Inco AI wants to speed up AI inference using, you guessed it, AI agents",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-08T13:00:00+02:00",
+   "headline": "Inco AI wants to speed up AI inference using, you guessed it, AI agents",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
+   "title": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-08T18:41:00+02:00",
+   "headline": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+   "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-08T22:32:13+02:00",
+   "headline": "Concept raises $18M to teach AI agents how to be good coworkers",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+   "title": "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-09T01:06:51+02:00",
+   "headline": "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/",
+   "title": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-09T17:25:26+02:00",
+   "headline": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+   "title": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-09T21:11:23+02:00",
+   "headline": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/",
+   "title": "Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-10T15:00:00+02:00",
+   "headline": "Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/vulnerability-response-with-ai",
+   "title": "Scaling a coordinated response to critical vulnerabilities",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-08T20:00:00+02:00",
+   "headline": "Scaling a coordinated response to critical vulnerabilities",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+   "title": "How much water and electricity does AI use?",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-09T11:00:00+02:00",
+   "headline": "How much water and electricity does AI use?",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-09T20:00:00+02:00",
+   "headline": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+   "title": "Reconstructing molecular structures with AI",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-10T10:00:00+02:00",
+   "headline": "Reconstructing molecular structures with AI",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/investing-in-san-francisco-housing",
+   "title": "Investing in San Francisco",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-10T17:00:00+02:00",
+   "headline": "Investing in San Francisco",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261212.6120",
+   "title": "T3 Code Nightly 0.1.17-nightly.20261212.6120 (5637ac704f4a)",
+   "kind": "release",
+   "source": "T3 Code Releases",
+   "published_at": "2026-12-12T18:26:46+02:00",
+   "headline": "v0.1.17-nightly.20261212.6120",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.126-2",
+   "title": "1.0.126-2",
+   "kind": "release",
+   "source": "GitHub Copilot CLI Releases",
+   "published_at": "2026-12-12T03:17:01+02:00",
+   "headline": "v1.0.126-2",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/fastapi/fastapi/releases/tag/0.168.0",
+   "title": "fastapi - FastAPI includes an official skill that helps coding agents use new features and recommended patterns for your installed version. Install it with uvx library-skills in your project. See Develop with AI.",
+   "kind": "release",
+   "source": "FastAPI Releases",
+   "published_at": "2026-12-12T00:44:55+02:00",
+   "headline": "0.168.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
+   "title": "anthropic-sdk-python - api: add claude.ai Project filtering and grouping to the usage and cost reports",
+   "kind": "release",
+   "source": "Anthropic Python SDK Releases",
+   "published_at": "2026-12-10T20:10:09+02:00",
+   "headline": "v2.20.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/atuinsh/atuin/releases/tag/v18.28.0",
+   "title": "atuin - (bash) Silence stty error when stdin isn't a terminal (#4950)",
+   "kind": "release",
+   "source": "atuin Releases",
+   "published_at": "2026-12-12T03:30:03+02:00",
+   "headline": "v18.28.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/googleapis/python-genai/releases/tag/v3.9.0",
+   "title": "python-genai - Add language_code to AudioTranscription and WordInfo (21d0dbd)",
+   "kind": "release",
+   "source": "Google Gen AI Python SDK Releases",
+   "published_at": "2026-12-10T01:51:27+02:00",
+   "headline": "v3.9.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/astral-sh/uv/releases/tag/0.13.15",
+   "title": "uv - Add CPython 3.14.11 and 3.15.3 (astral-sh/uv#23535)",
+   "kind": "release",
+   "source": "uv Releases",
+   "published_at": "2026-12-12T12:36:16+02:00",
+   "headline": "0.13.15",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.2",
+   "title": "vite - allow @vitejs/devtools 0.9 as peer deps (#24289) (54307dd)",
+   "kind": "release",
+   "source": "Vite Releases",
+   "published_at": "2026-12-10T12:40:36+02:00",
+   "headline": "v8.4.2",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.150.0",
+   "title": "vscode - 🧹 Read how we used AI to review 25,000 VS Code issues.",
+   "kind": "release",
+   "source": "VS Code Releases",
+   "published_at": "2026-12-09T12:54:01+02:00",
+   "headline": "1.150.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/ghostty-org/ghostty/releases/tag/vt-1.1.0",
+   "title": "vt-1.1.0",
+   "kind": "release",
+   "source": "Ghostty Releases",
+   "published_at": "2026-12-10T22:10:29+02:00",
+   "headline": "vt-1.1.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/cli/cli/releases/tag/v2.107.0",
+   "title": "GitHub CLI 2.107.0",
+   "kind": "release",
+   "source": "GitHub CLI Releases",
+   "published_at": "2026-12-11T00:13:49+02:00",
+   "headline": "v2.107.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/herdrdev/herdr/releases/tag/preview-2026-12-05-47171967debc",
+   "title": "Preview build 2026-12-05-47171967debc",
+   "kind": "release",
+   "source": "herdr Releases",
+   "published_at": "2026-12-05T23:06:08+02:00",
+   "headline": "preview-2026-12-05-47171967debc",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/astral-sh/ruff/releases/tag/0.17.7",
+   "title": "ruff - Support PEP 723 inline script configuration (#29768, #30607, #30835, #30836, #30584, #30615, #30609)",
+   "kind": "release",
+   "source": "ruff Releases",
+   "published_at": "2026-12-10T18:25:04+02:00",
+   "headline": "0.17.7",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1131",
+   "title": "The GNU C Library security advisories update for 2026-12-11",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-12T06:05:08+02:00",
+   "headline": "The GNU C Library security advisories update for 2026-12-11",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1126",
+   "title": "Xen Security Advisory 550 v1 (CVE-2026-142567) - x86: Compat XENMEM_increase_reservation can hit BUG()",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-12T01:11:54+02:00",
+   "headline": "Xen Security Advisory 550 v1 (CVE-2026-142567) - x86: Compat XENMEM_increase_reservation can hit BUG()",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+   "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-11T09:41:20+02:00",
+   "headline": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1089",
+   "title": "CVE-2026-28920 found in apple-zlib with LLM-assisted fuzzing",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-11T03:56:27+02:00",
+   "headline": "CVE-2026-28920 found in apple-zlib with LLM-assisted fuzzing",
+   "anchor": null
+  },
+  {
+   "url": "https://docs.slack.dev/changelog/2026/12/11/slack-skills-plugin",
+   "title": "Release: Slack Skills Plugin v1.9.1",
+   "kind": "article",
+   "source": "Slack Developer Docs Blog",
+   "published_at": "2026-12-11T02:00:00+02:00",
+   "headline": "Release: Slack Skills Plugin v1.9.1",
+   "anchor": null
+  },
+  {
+   "url": "https://docs.slack.dev/changelog/2026/12/11/admin-analytics-channels-methods",
+   "title": "Channel analytics API methods are here",
+   "kind": "article",
+   "source": "Slack Developer Docs Blog",
+   "published_at": "2026-12-11T02:00:00+02:00",
+   "headline": "Channel analytics API methods are here",
+   "anchor": null
+  },
+  {
+   "url": "https://docs.slack.dev/changelog/2026/12/11/add-to-slack",
+   "title": "Bring your organization's agents into Slack with Add to Slack",
+   "kind": "article",
+   "source": "Slack Developer Docs Blog",
+   "published_at": "2026-12-11T02:00:00+02:00",
+   "headline": "Bring your organization's agents into Slack with Add to Slack",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview/",
+   "title": "Issue statuses and repository boards preview improvements",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-10T21:43:04+02:00",
+   "headline": "Issue statuses and repository boards preview improvements",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/",
+   "title": "Issue artifacts are now generally available",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-10T20:37:50+02:00",
+   "headline": "Issue artifacts are now generally available",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/",
+   "title": "View and remove organization access to your npm packages",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-10T19:57:14+02:00",
+   "headline": "View and remove organization access to your npm packages",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/",
+   "title": "Image generation in GitHub Copilot is generally available",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-10T19:42:01+02:00",
+   "headline": "Image generation in GitHub Copilot is generally available",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1086",
+   "title": "Xen Security Advisory 546 v2 (CVE-2026-145925) - Linux: possible memory corruption via multicast filter addresses",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-10T19:23:55+02:00",
+   "headline": "Xen Security Advisory 546 v2 (CVE-2026-145925) - Linux: possible memory corruption via multicast filter addresses",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+   "title": "Instinct brings its AI agent to Google Messages with RCS support",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-10T18:39:55+02:00",
+   "headline": "Instinct brings its AI agent to Google Messages with RCS support",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/honoring-human-rights-defenders",
+   "title": "Honoring human rights defenders",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-10T16:00:00+02:00",
+   "headline": "Honoring human rights defenders",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4",
+   "title": "Minecraft: Java Edition 26.4",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-08T17:00:00+02:00",
+   "headline": "The Deep Freeze is out: ice caves, frostbites and a jukebox playlist",
+   "anchor": "story-the-deep-freeze-is-out-ice-caves-frostbites-and-a-jukebox-pl"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog",
+   "title": "Minecraft: Bedrock Edition 26.70 Changelog",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-08T18:14:00+02:00",
+   "headline": "Minecraft: Bedrock Edition 26.70 Changelog",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/play-deep-freeze",
+   "title": "Play the Deep Freeze today",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-08T19:00:00+02:00",
+   "headline": "Play the Deep Freeze today",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft-26-4-1-release-candidate-1",
+   "title": "Minecraft 26.4.1 Release Candidate 1",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-10T14:00:00+02:00",
+   "headline": "Minecraft 26.4.1 Release Candidate 1",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/minecraft-26-4-release-candidate-2",
+   "title": "Minecraft 26.4 Release Candidate 2",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-07T17:00:00+02:00",
+   "headline": "Minecraft 26.4 Release Candidate 2",
+   "anchor": null
+  },
+  {
+   "url": "https://arcraiders.com/news/live-update-2-9-0",
+   "title": "Live Update 2.9.0",
+   "kind": "article",
+   "source": "ARC Raiders Official News",
+   "published_at": "2026-12-08T02:00:00+02:00",
+   "headline": "ARC Raiders 2.9 brings Ceasefire, and a Snowblind that hides your map",
+   "anchor": "story-arc-raiders-2-9-brings-ceasefire-and-a-snowblind-that-hides"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/1808500/view/719049336226319887",
+   "title": "Live Update 2.9.0",
+   "kind": "article",
+   "source": "ARC Raiders News",
+   "published_at": "2026-12-08T12:01:52+02:00",
+   "headline": "Live Update 2.9.0",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/three-year-anniversary",
+   "title": "YEAR 4 | LETTER FROM THE EP",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-12-08T18:02:52+02:00",
+   "headline": "THE FINALS turns three and makes Cashout its big job for 2027",
+   "anchor": "story-the-finals-turns-three-and-makes-cashout-its-big-job-for-202"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/deep-freeze-realms",
+   "title": "Play the Deep Freeze in Realms",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-11T07:00:05+02:00",
+   "headline": "Play the Deep Freeze in Realms",
+   "anchor": null
+  },
+  {
+   "url": "https://arcraiders.com/news/29-reward-pass-and-dlc",
+   "title": "Gear Up for 2.9: Reward Pass & Shepherd Set DLC",
+   "kind": "article",
+   "source": "ARC Raiders Official News",
+   "published_at": "2026-12-09T02:00:00+02:00",
+   "headline": "Gear Up for 2.9: Reward Pass & Shepherd Set DLC",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/297840/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-12-09T01:35:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/s12-cashout-changes",
+   "title": "CASHOUT CHANGES",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-12-09T17:25:31+02:00",
+   "headline": "THE FINALS asks players whether Cashout tournaments should shrink to 12",
+   "anchor": "story-the-finals-asks-players-whether-cashout-tournaments-should-s"
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/12-70",
+   "title": "Update 12.7.0",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-12-10T12:01:47+02:00",
+   "headline": "Jingle Blast brings Blast Off back as 6v6 over a wintry Starlight Hollow",
+   "anchor": "story-jingle-blast-brings-blast-off-back-as-6v6-over-a-wintry-star"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/2073850/view/704413270998515760",
+   "title": "Jingle Blast is live with update 12.7.0!",
+   "kind": "article",
+   "source": "THE FINALS News",
+   "published_at": "2026-12-10T12:00:41+02:00",
+   "headline": "Jingle Blast is live with update 12.7.0!",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/mouse-mode-minecraft-nintendo-switch-2",
+   "title": "Mine it in mouse mode!",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-09T20:00:00+02:00",
+   "headline": "Minecraft on Switch 2 gets mouse mode",
+   "anchor": "story-minecraft-on-switch-2-gets-mouse-mode"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/dreamworks-animations-shrek-dlc",
+   "title": "Go green with DreamWorks Animation’s Shrek DLC",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-10T21:00:00+02:00",
+   "headline": "Go green with DreamWorks Animation’s Shrek DLC",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/a-decade-of-minecraft-education",
+   "title": "A decade of Minecraft Education",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-07T19:11:36+02:00",
+   "headline": "A decade of Minecraft Education",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/298076/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-12-09T02:34:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/298269/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-12-10T00:17:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/298588/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-12-11T00:49:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/298873/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-12-12T01:29:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.3.3-alpha",
+   "title": "26.3.3-alpha for Minecraft 26.3",
+   "kind": "release",
+   "source": "Applied Energistics 2 Releases",
+   "published_at": "2026-12-08T22:15:55+02:00",
+   "headline": "v26.3.3-alpha",
+   "anchor": null
+  }
+ ]
+}
