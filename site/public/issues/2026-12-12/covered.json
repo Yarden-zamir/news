@@ -4,12 +4,12 @@
  "date": "2026-12-12",
  "built": "2026-12-12T20:00:40.577175+02:00",
  "title": "The Riffle",
- "description": "Issue 10: Anthropic and OpenAI say their own models found the cryptography weaknesses, attackers raid exposed Vite dev servers, HashiCorp's build systems are breached, GPT-6.3 Astra arrives, and Minecraft's Deep Freeze ships.",
+ "description": "GPT-6.3 Astra becomes the Codex default, developers test its limits, two labs explain the cryptography warning and Minecraft opens its ice caves.",
  "leads": [
   {
    "section": "dev",
-   "headline": "Anthropic and OpenAI: our unreleased models found the cracks in the internet's cryptography",
-   "anchor": "story-anthropic-and-openai-our-unreleased-models-found-the-cracks"
+   "headline": "GPT-6.3 Astra becomes the Codex default and can spend a day on one request",
+   "anchor": "story-gpt-6-3-astra-becomes-the-codex-default-and-can-spend-a-day"
   },
   {
    "section": "games",
@@ -19,13 +19,58 @@
  ],
  "items": [
   {
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "title": "Introducing GPT‑6.3 Astra",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-11T21:00:00+02:00",
+   "headline": "GPT-6.3 Astra becomes the Codex default and can spend a day on one request",
+   "anchor": "story-gpt-6-3-astra-becomes-the-codex-default-and-can-spend-a-day"
+  },
+  {
+   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+   "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
+   "kind": "article",
+   "source": "Artificial Analysis",
+   "published_at": "2026-12-11T02:00:00+02:00",
+   "headline": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
+   "anchor": null
+  },
+  {
+   "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+   "title": "GPT-6.3 Astra System Card",
+   "kind": "article",
+   "source": "OpenAI Deployment Safety Hub",
+   "published_at": "2026-12-11T02:00:00+02:00",
+   "headline": "GPT-6.3 Astra System Card",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+   "title": "codex - GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-12-12T01:28:18+02:00",
+   "headline": "GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+   "title": "openai-python - api: add GPT-6.3 Astra to Responses and Chat Completions (ecdc740)",
+   "kind": "release",
+   "source": "OpenAI Python SDK Releases",
+   "published_at": "2026-12-11T21:46:27+02:00",
+   "headline": "api: add GPT-6.3 Astra to Responses and Chat Completions (ecdc740)",
+   "anchor": null
+  },
+  {
    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
    "kind": "article",
    "source": "Anthropic News",
    "published_at": "2026-12-05T02:00:00+02:00",
-   "headline": "Anthropic and OpenAI: our unreleased models found the cracks in the internet's cryptography",
-   "anchor": "story-anthropic-and-openai-our-unreleased-models-found-the-cracks"
+   "headline": "Anthropic and OpenAI explain last week’s cryptography warning",
+   "anchor": "story-anthropic-and-openai-explain-last-week-s-cryptography-warnin"
   },
   {
    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
@@ -34,24 +79,6 @@
    "source": "OpenAI News",
    "published_at": "2026-12-05T11:00:00+02:00",
    "headline": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-   "anchor": null
-  },
-  {
-   "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
-   "title": "Quoting Anthropic",
-   "kind": "article",
-   "source": "Simon Willison",
-   "published_at": "2026-12-08T21:17:25+02:00",
-   "headline": "Quoting Anthropic",
-   "anchor": null
-  },
-  {
-   "url": "https://blog.cloudflare.com/pq-your-domain/",
-   "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
-   "kind": "article",
-   "source": "Cloudflare Blog",
-   "published_at": "2026-12-11T17:59:41+02:00",
-   "headline": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
    "anchor": null
   },
   {
@@ -69,8 +96,8 @@
    "kind": "article",
    "source": "HashiCorp Discuss",
    "published_at": "2026-12-07T20:51:49+02:00",
-   "headline": "HashiCorp's build systems were breached, and HCP Terraform is switched off",
-   "anchor": "story-hashicorp-s-build-systems-were-breached-and-hcp-terraform-is"
+   "headline": "HashiCorp suspends HCP Terraform after unauthorized access",
+   "anchor": "story-hashicorp-suspends-hcp-terraform-after-unauthorized-access"
   },
   {
    "url": "https://seclists.org/oss-sec/2026/q4/1024",
@@ -78,8 +105,8 @@
    "kind": "article",
    "source": "oss-security: core tools",
    "published_at": "2026-12-07T23:07:02+02:00",
-   "headline": "Any local user can steal another program's TCP port, and its traffic, on Linux since 2017",
-   "anchor": "story-any-local-user-can-steal-another-program-s-tcp-port-and-its"
+   "headline": "Linux flaw lets a local user take over another program’s TCP port",
+   "anchor": "story-linux-flaw-lets-a-local-user-take-over-another-program-s-tcp"
   },
   {
    "url": "https://code.visualstudio.com/updates/v1_150",
@@ -106,6 +133,15 @@
    "source": "Github Blog Changelog",
    "published_at": "2026-12-09T00:21:55+02:00",
    "headline": "Dependabot self-hosted runners will require Docker 23+",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-12-11T17:59:41+02:00",
+   "headline": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
    "anchor": null
   },
   {
@@ -172,22 +208,40 @@
    "anchor": null
   },
   {
-   "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
-   "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+   "url": "https://news.ycombinator.com/item?id=50860707",
+   "title": "Comment by jumploops on GPT-6.3 Astra",
    "kind": "article",
-   "source": "The Hacker News",
-   "published_at": "2026-12-11T18:41:37+02:00",
-   "headline": "Attackers raid exposed Vite dev servers for AI and cloud keys",
-   "anchor": "story-attackers-raid-exposed-vite-dev-servers-for-ai-and-cloud-key"
+   "source": "Hacker News",
+   "published_at": "2026-12-12T01:22:58+02:00",
+   "headline": "Comment by jumploops on GPT-6.3 Astra",
+   "anchor": null
   },
   {
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-   "title": "Introducing GPT‑6.3 Astra",
+   "url": "https://news.ycombinator.com/item?id=50866062",
+   "title": "Comment by rationalist on GPT-6.3 Astra",
    "kind": "article",
-   "source": "OpenAI News",
-   "published_at": "2026-12-11T21:00:00+02:00",
-   "headline": "GPT-6.3 Astra beats Fable 5.2 on Terminal-Bench at a tenth of the cost",
-   "anchor": "story-gpt-6-3-astra-beats-fable-5-2-on-terminal-bench-at-a-tenth-o"
+   "source": "Hacker News",
+   "published_at": "2026-12-12T16:51:47+02:00",
+   "headline": "Comment by rationalist on GPT-6.3 Astra",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reddit.com/r/OpenAI/comments/1yj4jm9/astra_63_can_figure_out_what_i_am_typing_from/",
+   "title": "Astra 6.3 can figure out what I am typing from video",
+   "kind": "article",
+   "source": "Reddit · r/OpenAI",
+   "published_at": "2026-12-12T16:03:54+02:00",
+   "headline": "Astra 6.3 can figure out what I am typing from video",
+   "anchor": null
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=50862577",
+   "title": "Comment by tkgally on GPT-6.3 Astra",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-12T06:15:47+02:00",
+   "headline": "Comment by tkgally on GPT-6.3 Astra",
+   "anchor": null
   },
   {
    "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
@@ -199,31 +253,22 @@
    "anchor": null
   },
   {
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+   "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+   "kind": "article",
+   "source": "The Hacker News",
+   "published_at": "2026-12-11T18:41:37+02:00",
+   "headline": "Attackers raid exposed Vite dev servers for AI and cloud keys",
+   "anchor": "story-attackers-raid-exposed-vite-dev-servers-for-ai-and-cloud-key"
+  },
+  {
    "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
    "title": "GPT-6.3 Astra in GitHub Copilot",
    "kind": "article",
    "source": "Github Blog Changelog",
    "published_at": "2026-12-12T02:36:06+02:00",
-   "headline": "GPT-6.3 Astra in GitHub Copilot",
-   "anchor": null
-  },
-  {
-   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
-   "title": "codex - GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)",
-   "kind": "release",
-   "source": "Codex CLI Releases",
-   "published_at": "2026-12-12T01:28:18+02:00",
-   "headline": "GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)",
-   "anchor": null
-  },
-  {
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-   "title": "openai-python - api: add GPT-6.3 Astra to Responses and Chat Completions (ecdc740)",
-   "kind": "release",
-   "source": "OpenAI Python SDK Releases",
-   "published_at": "2026-12-11T21:46:27+02:00",
-   "headline": "api: add GPT-6.3 Astra to Responses and Chat Completions (ecdc740)",
-   "anchor": null
+   "headline": "GitHub says Astra 6.3 caught nearly twice as many problems as Sol 6.1 in code review",
+   "anchor": "story-github-says-astra-6-3-caught-nearly-twice-as-many-problems-a"
   },
   {
    "url": "https://www.anthropic.com/news/risk-report-updates",
@@ -321,8 +366,8 @@
    "kind": "article",
    "source": "GitHub Blog",
    "published_at": "2026-12-07T18:54:29+02:00",
-   "headline": "Copilot Fusion tops the coding-agent rankings by mixing models turn by turn",
-   "anchor": "story-copilot-fusion-tops-the-coding-agent-rankings-by-mixing-mode"
+   "headline": "GitHub mixes models on each turn to cut Copilot Fusion costs",
+   "anchor": "story-github-mixes-models-on-each-turn-to-cut-copilot-fusion-costs"
   },
   {
    "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
@@ -456,8 +501,8 @@
    "kind": "article",
    "source": "VS Code Feed",
    "published_at": "2026-12-10T02:00:00+02:00",
-   "headline": "VS Code's issue sweeper has reviewed 25,000 issues, and a bot now closes some",
-   "anchor": "story-vs-code-s-issue-sweeper-has-reviewed-25-000-issues-and-a-bot"
+   "headline": "VS Code’s team reviewed 25,000 reports with AI",
+   "anchor": "story-vs-code-s-team-reviewed-25-000-reports-with-ai"
   },
   {
    "url": "https://www.githubstatus.com/incidents/53t083fsgv4t",
@@ -862,6 +907,15 @@
    "source": "TechCrunch: AI agents",
    "published_at": "2026-12-10T15:00:00+02:00",
    "headline": "Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+   "title": "Quoting Anthropic",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-08T21:17:25+02:00",
+   "headline": "Quoting Anthropic",
    "anchor": null
   },
   {
