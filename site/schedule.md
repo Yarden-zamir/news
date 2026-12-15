@@ -10,14 +10,14 @@ Make this week's issue of The Riffle and publish it on https://news.yarden-zamir
 Use the `newspaper` skill (its steps, rules, images and Check) and the `riffle` skill.
 
 Paths: `REPO=~/Github/news/main`, `SITE=$REPO/site`, `SKILL=$REPO/skills/newspaper`.
-Run each script as `uv run --no-project --python 3.12 python -I $SKILL/<script>`.
+Run the helpers as described in the newspaper skill.
 
 1. If `git pull --ff-only` failed, or `git status` shows changes, stop. Reply with the output.
 2. Set `DATE` to today's local date as `YYYY-MM-DD`. Run:
    ```sh
    riffle_items.py $SITE/desk/$DATE/items.json --profiles dev,games --days 8
    ```
-   If Riffle needs a sign-in, run the login of the `riffle` skill with `--write`, because the user keeps write access.
+   Check Riffle access before collection. The required Follow previews use POST and need write access. If needed, use the `riffle` login flow with `--write`. Keep the account data unchanged.
    Post the link and the code in this thread. Run the login at most three times.
    If the user does not approve, stop, and reply that the issue is skipped because the sign-in was not approved.
 3. Read `$SITE/public/issues/*/covered.json`: every item that earlier issues showed. No item from these files may appear again.
@@ -65,7 +65,7 @@ Run each script as `uv run --no-project --python 3.12 python -I $SKILL/<script>`
 9. Do the Check steps of the `newspaper` skill in the T3 browser preview. Fix problems, then do steps 7 and 8 again.
 10. Run `git status`. Only these files may change: the new issue folder, the new desk picks file, and the files of step 8.
     If a file of an earlier issue shows as changed or deleted, stop and reply with the list.
-11. Commit with the message `feat(site): issue No. N of $DATE`, and push to `main`. The push publishes: kitshn 2 deploys `site/public` to both hosts. Never run `wrangler deploy`: kitshn 2 owns these addresses.
+11. Commit with the message `feat(site): issue No. N of $DATE`, and push to `main`. Kitshn deploys `site/public` to both hosts on push. Never run `wrangler deploy` for these addresses.
 12. Wait for the deploy. Find its run with `gh run list -R Yarden-zamir/news -w kitshn.yml -c $(git rev-parse HEAD) -L 1`, then run `gh run watch <id> -R Yarden-zamir/news --exit-status` in the foreground. If the run fails, stop and reply with its link and the failed step.
 13. Check the live site:
     - The title of https://news.yarden-zamir.com/ has the new issue number and date.

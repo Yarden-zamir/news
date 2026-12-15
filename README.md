@@ -20,7 +20,7 @@ Each story links to its source. Images load from the publishers' websites and cr
 Readers can sign in to Riffle with GitHub from the page. The page then marks what they viewed and shelved in their own Riffle.
 To mark the items of a block as viewed or shelved, point at the block, or press and hold it on a phone. The changes go straight to Riffle.
 Bonus stories come from outside the feeds. Each one has a Riffle source that catches it and stories like it, and signed-in readers can follow that source in one click.
-[`SKILL.md`](skills/newspaper/SKILL.md#reader-sync) describes how a block finds its items.
+[Reader sync](skills/newspaper/references/riffle.md#reader-sync) describes how a block finds its items.
 
 ## Make your own paper
 
@@ -41,7 +41,7 @@ You need [uv](https://docs.astral.sh/uv/), Node.js for the deploy, and an agent 
    ```
 5. Ask the agent: "Make an issue of the Gazette in ~/my-paper from my Riffle profiles dev and games."
    The skill signs the Riffle CLI in, writes the items and picks, renders the issue and checks it.
-   The first sign-in prints a link and a code. Open the link and approve.
+   The first sign-in prints a link and a code. Check the code and scope before approving. Reading profiles needs read access. Previewing a Follow source requires write access even though the preview saves nothing.
 
 [`skills/newspaper/SKILL.md`](skills/newspaper/SKILL.md) describes the setup, the steps, the file formats and the editorial rules.
 
@@ -49,7 +49,8 @@ You need [uv](https://docs.astral.sh/uv/), Node.js for the deploy, and an agent 
 
 ```text
 skills/newspaper/          the agent skill
-├── SKILL.md               steps, file formats, editorial rules and checks
+├── SKILL.md               editorial and publication decisions
+├── references/            file formats, source checks and publication steps
 ├── riffle_items.py    Riffle profiles → items file
 ├── gazette.py             items file + picks file → issue; issues → site files
 ├── page_images.py         lists the images of an article, to pick one
@@ -70,7 +71,7 @@ The deny list holds words that must never appear on the public page.
 
 The site is a static site on [kitshn](https://github.com/Yarden-zamir/kitshn), a Cloudflare Worker with static assets only. It runs no Worker code.
 
-- Settings: [`kitshn.config.ts`](kitshn.config.ts). Hosts: `news.yarden-zamir.com` (canonical) and `the-riffle.yarden-zamir.com`, both public.
+- Settings: [`kitshn.recipe.ts`](kitshn.recipe.ts). Hosts: `news.yarden-zamir.com` (canonical) and `the-riffle.yarden-zamir.com`, both public.
 - A missing page returns `public/404.html` with status 404.
 - Cloudflare Web Analytics counts visits. Cloudflare adds its script at the edge. It sets no cookies.
 - Reader sync needs the Riffle deployment to allow both hosts: in its CORS origins, and in the `--whitelist-domain` of its oauth2-proxy. The `compose.yml` of [Riffle](https://github.com/Yarden-zamir/riffle) sets both.
@@ -86,7 +87,7 @@ The deny list is local only. In the worktree layout of the maintainer, it is `_s
 
 A T3 Code scheduled task makes a new issue every Sunday at 09:00 local time. It looks back 8 days.
 Its prompt is one line that points to [`site/schedule.md`](site/schedule.md), so the steps live in this repository.
-The run renders the issue, checks it in a browser, deploys it, checks the live site, then commits and pushes.
+The run renders the issue, checks it in a browser, commits it and pushes it for deployment, then checks the live site.
 
 ## License
 

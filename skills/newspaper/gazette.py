@@ -14,7 +14,7 @@ stops the build, and automatic lists skip such items.
 site: reads PUBLIC_DIR/issues/*/covered.json. It copies the newest issue to PUBLIC_DIR/index.html and writes the
 archive page, issues/index.json, feed.xml, sitemap.xml, 404.html and the fonts.
 
-SKILL.md next to this file describes the file formats.
+references/issue.md describes the file formats.
 """
 
 import argparse
