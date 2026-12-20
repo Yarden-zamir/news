@@ -18,7 +18,7 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 # A pinned CLI keeps the weekly run stable when Riffle main moves. Bump it when the API changes.
 CLI_SPEC = os.environ.get("RIFFLE_CLI", "git+https://github.com/Yarden-zamir/riffle@8da103912562316a8178bbe7e706f9b4bc288b2d")
@@ -65,6 +65,18 @@ def kind(source_name: str) -> str:
     return "article"
 
 
+# Sources that link to other sites. A story from one credits the site it links to, the way a paper credits a wire service.
+AGGREGATORS = {"Hacker News": "news.ycombinator.com"}
+
+
+def credit(source_name: str, url: str | None) -> str:
+    for prefix, home in AGGREGATORS.items():
+        if source_name.startswith(prefix):
+            host = urlsplit(url or "").netloc.lower().removeprefix("www.")
+            return f"{host} via {prefix}" if host and host != home else prefix
+    return source_name
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     parser.add_argument("out", type=Path)
@@ -94,7 +106,7 @@ def main() -> None:
             items.append({
                 "id": str(row["id"]), "section": name, "title": row["title"], "url": row.get("url"),
                 "summary": row.get("summary") or row.get("content") or "", "published_at": row["published_at"],
-                "source": row["source_name"], "kind": kind(row["source_name"]),
+                "source": credit(row["source_name"], row.get("url")), "kind": kind(row["source_name"]),
                 "read": bool(row.get("dismissed")), "saved": bool(row.get("saved")),
             })
         token = by_name[name].get("share_token")

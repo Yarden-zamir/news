@@ -32,8 +32,12 @@ from typing import Literal, NoReturn, get_args
 from urllib.parse import quote, urlsplit, urlunsplit
 
 type Kind = Literal["article", "release", "status"]
-type BoxKind = Literal["weather", "classifieds", "corrections", "blotter", "overheard", "wire", "prolific"]
+type BoxKind = Literal["weather", "classifieds", "corrections", "blotter", "overheard", "wire", "prolific", "patch"]
+type PatchStatus = Literal["exploited", "public exploit", "fixed", "no fix"]
 type Audience = Literal["public", "private"]
+
+# The sticker of each patch status, from most to least urgent.
+PATCH_STICKERS: dict[str, str] = {"exploited": "alarm", "public exploit": "warn", "fixed": "bonus", "no fix": "wait"}
 
 # Logos, share cards and house illustrations say nothing about a story. A picked image with one of these markers stops the build.
 GENERIC_IMAGE_MARKERS = ("generic-", "social-v3-", "steam_share_image", "arc-raiders-social", "opengraph.githubassets.com", "/og/")
@@ -199,6 +203,10 @@ class Row:
     head: str
     text: str
     item: str
+    # Only rows of a patch box: what to install or do, how urgent it is, and other reports of the same vulnerability.
+    fix: str | None = None
+    status: str | None = None
+    also: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -360,6 +368,17 @@ def row(raw: object, where: str, head: str, body: str) -> Row:
     return Row(head=req_text(raw, head, where), text=req_text(raw, body, where), item=item_id(raw["item"], f"{where}.item"))
 
 
+def patch_row(raw: object, where: str) -> Row:
+    """One vulnerability: the product, what an attacker gets, and optionally the fix, its status and other reports of it."""
+    raw = keys(raw, where, {"head", "text", "item"}, {"fix", "status", "also"})
+    status = opt_text(raw, "status", where)
+    if status is not None and status not in get_args(PatchStatus.__value__):
+        fail(f"{where}.status must be one of {get_args(PatchStatus.__value__)}, not {status!r}")
+    also = tuple(item_id(value, f"{where}.also") for value in as_list(raw, "also", where))
+    return Row(head=req_text(raw, "head", where), text=req_text(raw, "text", where), item=item_id(raw["item"], f"{where}.item"),
+               fix=opt_text(raw, "fix", where), status=status, also=also)
+
+
 def follow_source(raw: object, here: str, items: tuple[str, ...] | None = None) -> Follow:
     """A Riffle source draft. Without `items`, the entry lists the items that the source catches."""
     raw = keys(raw, here, {"name", "plugin", "config"} | ({"items"} if items is None else set()))
@@ -431,7 +450,8 @@ def load_picks(path: Path) -> Picks:
                 part = keys(part, part_where, {"box", "title"}, {"note", "rows"})
                 if part["box"] not in get_args(BoxKind.__value__):
                     fail(f"{part_where}.box must be one of {get_args(BoxKind.__value__)}")
-                rows = tuple(row(item, f"{part_where}.rows[{n}]", "head", "text") for n, item in enumerate(as_list(part, "rows", part_where)))
+                rows = tuple(patch_row(item, f"{part_where}.rows[{n}]") if part["box"] == "patch" else row(item, f"{part_where}.rows[{n}]", "head", "text")
+                             for n, item in enumerate(as_list(part, "rows", part_where)))
                 if (part["box"] == "prolific") == bool(rows):
                     fail(f"{part_where}: a prolific box takes no rows; every other box needs rows")
                 flow.append(Box(kind=part["box"], title=req_text(part, "title", part_where), note=opt_text(part, "note", part_where), rows=rows))
@@ -677,8 +697,9 @@ class Paper:
 
     @staticmethod
     def also(extras: list[Item], main: Item) -> str:
-        """Extra sources of a story. Name the source, or a short title when the source repeats."""
-        return "".join(f' · {a(item, item.source if item.source != main.source else short_title(item))}' for item in extras)
+        """Extra sources of a story. Name the source, or a short title when the story names that source more than once."""
+        counts = Counter(item.source for item in [main, *extras])
+        return "".join(f' · {a(item, item.source if counts[item.source] == 1 else short_title(item))}' for item in extras)
 
     def card(self, story: Story) -> str:
         item, story_anchor = self.story_use(story)
@@ -705,12 +726,28 @@ class Paper:
                 f'<span class="bar" style="--w:{count / peak:.3f}"></span><b>{count}</b></li>'
                 for name, count in counts)
             return f'<section class="card box prolific">{self.box_head(box)}<ol>{rows}</ol></section>'
+        if box.kind == "patch":
+            return self.patch(box)
         lines = [(line, self.use(line.item)) for line in box.rows]
         rows = "".join(
             f'<li><span class="{"sticker wait" if box.kind == "classifieds" else "label"}">{e(line.head)}</span> '
             f'{a(item, line.text)}</li>'
             for line, item in lines)
         return f'<section class="card box {e(box.kind)}"{entries(item for _, item in lines)}>{self.box_head(box)}<ul>{rows}</ul></section>'
+
+    def patch(self, box: Box) -> str:
+        """A list of vulnerabilities, one row each: product, status sticker, what an attacker gets with its reports, and the fix."""
+        parts, shown = [], []
+        for line in box.rows:
+            item = self.use(line.item)
+            extras = [self.use(extra_id) for extra_id in line.also]
+            shown += [item, *extras]
+            status = (f'<span class="sticker {PATCH_STICKERS[line.status]}" title="Status of the vulnerability">{e(line.status)}</span>'
+                      if line.status else "")
+            fix = f'<span class="fix">Fix: {e(line.fix)}</span>' if line.fix else ""
+            parts.append(f'<li><span class="label">{e(line.head)}</span>{status}'
+                         f'<span class="what">{a(item, line.text)}{self.also(extras, item)}</span>{fix}</li>')
+        return f'<section class="card box patch"{entries(shown)}>{self.box_head(box)}<ul>{"".join(parts)}</ul></section>'
 
     def lead(self, edition: Edition) -> str:
         story = edition.lead.story
@@ -1139,7 +1176,7 @@ h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); t
   text-transform: uppercase; color: #000000; background: var(--pink); border: var(--bw) solid var(--shadow-ink);
   border-radius: 4px; box-shadow: 2px 2px 0 0 var(--shadow-ink); transform: rotate(var(--tilt, -3deg)); }
 .sticker.info { background: var(--info); } .sticker.wait { background: var(--yellow); } .sticker.warn { background: var(--warning); }
-.sticker.bonus { background: var(--green); }
+.sticker.bonus { background: var(--green); } .sticker.alarm { background: var(--error); }
 .sticker.dev { background: var(--accent); color: var(--accent-fg); }
 .follows { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
 .follows a { color: var(--ink); text-decoration-thickness: 2px; }
@@ -1301,6 +1338,13 @@ h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); t
   background: var(--error); border: var(--bw) solid var(--shadow-ink); border-radius: 3px; transform: rotate(-2deg); }
 .overheard li { display: grid; gap: 0.1rem; }
 .overheard a { font-weight: 700; font-style: italic; }
+.patch > header h2::before { content: "🩹 "; }
+.patch li { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.45rem; align-items: start; }
+.patch .label { grid-column: 1 / -1; }
+.patch .sticker { --tilt: 0deg; justify-self: start; }
+.patch .what { grid-column: 2; }
+.patch .label + .what { grid-column: 1 / -1; }
+.patch .fix { grid-column: 1 / -1; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
 .classifieds ul { font-family: var(--mono); }
 .classifieds li { font-size: 0.74rem; }
 .classifieds .sticker { font-family: var(--sans); margin-right: 0.2rem; }

@@ -15,7 +15,7 @@ Run the helpers as described in the newspaper skill.
 1. If `git pull --ff-only` failed, or `git status` shows changes, stop. Reply with the output.
 2. Set `DATE` to today's local date as `YYYY-MM-DD`. Run:
    ```sh
-   riffle_items.py $SITE/desk/$DATE/items.json --profiles dev,games --days 8
+   riffle_items.py $SITE/desk/$DATE/items.json --profiles dev,games,security --days 8
    ```
    Check Riffle access before collection. The required Follow previews use POST and need write access. If needed, use the `riffle` login flow with `--write`. Keep the account data unchanged.
    Post the link and the code in this thread. Run the login at most three times.
@@ -24,8 +24,8 @@ Run the helpers as described in the newspaper skill.
 4. Add 2 to 5 bonus stories from outside the feed. Find them with web search: news from this week that the feed does not have and that no earlier issue showed.
    Interests: coding agents and Claude Code, T3 Code, herdr and terminals, git and worktrees, Cloudflare, Python and uv, self-hosting, OpenStreetMap, Minecraft and ARC Raiders.
    Also search for severe vulnerabilities of the week in software that developers or self-hosters run.
-   Examples are OpenSSH, git, curl, OpenSSL, glibc or musl, the Linux kernel and package registries.
-   Such a story is always a candidate for the front page, also when the feed does not have it.
+   Examples are OpenSSH, git, curl, OpenSSL, glibc or musl, the Linux kernel, macOS and package registries.
+   Put such a story in the `security` section. It is a candidate for Patch now and for the lead of the security edition, also when the feed does not have it.
    Read every headline of each feed that you open, not only the entries that match your search.
    Read each page. Append each story to `items.json` with `"bonus": true`, the matching section, a unique id such as `bonus-1`, its real URL and its publish time.
    Find the rows of the police blotter of step 6 in the same way. They do not count toward the 5.
@@ -47,6 +47,9 @@ Run the helpers as described in the newspaper skill.
      Copy the sentences from the release page with a script, not by hand. Quote every daily release at least once.
      An `image` is optional: a screenshot of a fork change from a release of the week, without private paths or names.
      If a daily release of the window is not in `items.json`, add it from https://github.com/Yarden-zamir/t3code/releases as a bonus item.
+   - Editions in this order: dev, games, security. Follow "Security desk" of the `newspaper` skill for the security edition, titled `Security edition`:
+     a lead, at most two side stories, and the patch boxes `Patch now`, `Patch this week` and `Know about`, in that order.
+     Move every vulnerability, breach and exploit of the dev section there, except attacks on how developers work, and add the `numbers` entry for Patch now.
    - `follow`: a Riffle source for each bonus item, the blotter rows included. Follow "Follow sources" of the `newspaper` skill.
      Reuse the source of an earlier issue for the same publication: copy it from the picks of that issue.
      Run `follow_check.py $SITE/desk/$DATE/items.json $SITE/desk/$DATE/picks.json`. Fix every MISSED item. Check every UNSURE item in the feed.
@@ -73,7 +76,7 @@ Run the helpers as described in the newspaper skill.
     - https://the-riffle.yarden-zamir.com/ shows the same issue.
     - https://news.yarden-zamir.com/no-such-page returns status 404.
     - Right after a deploy, new files can return 404 for a short time. If a check fails, wait one minute, then check again once.
-14. Reply in a few lines: the link, the lead headline of each edition, the developments and what they follow, the bonus stories and their Riffle sources, any Riffle pull request,
+14. Reply in a few lines: the link, the lead headline of each edition, the Patch now rows, the developments and what they follow, the bonus stories and their Riffle sources, any Riffle pull request,
     the duplicate check line from the build output ("checked against N earlier issues"), and anything that failed.
 
 Do not change Riffle data in this run: no saves and no dismissals.
