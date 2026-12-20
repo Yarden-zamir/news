@@ -64,6 +64,9 @@ Give each box a `box` kind, a `title` and optionally a `note`. Provide `rows` wi
 | `overheard` | Put the speaker in the head and exact words in curly quotes in the text. |
 | `wire` | Date the head for a headline-only feed. |
 | `prolific` | Let the renderer chart the busiest sources. Omit rows. |
+| `patch` | Vulnerabilities, one per row, for the [security desk](../SKILL.md#security-desk). Put the product in the head and what an attacker gets in the text. |
+
+Rows of a `patch` box also take optional `fix` (the fixed versions or a workaround), `status` (`exploited`, `public exploit`, `fixed` or `no fix`) and `also` (IDs of other reports of the same vulnerability). Other boxes reject these keys.
 
 ## Spotlight
 

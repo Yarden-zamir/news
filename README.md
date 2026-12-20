@@ -6,7 +6,8 @@ This repository holds the renderer, the agent skill, and the site with every iss
 
 ## How it works
 
-1. [Riffle](https://github.com/Yarden-zamir/riffle) collects news from feeds, release pages and status pages into profiles, such as `dev` and `games`.
+1. [Riffle](https://github.com/Yarden-zamir/riffle) collects news from feeds, release pages and status pages into profiles, such as `dev`, `games` and `security`.
+   The security edition lists vulnerabilities as rows to patch, so they stay out of the other editions.
 2. `riffle_items.py` reads the profiles through the Riffle CLI and writes an items file.
 3. An AI agent reads the items, ranks them, and writes a picks file: the lead, headlines, decks, images and boxes.
 4. `gazette.py render` checks the picks and renders one static HTML issue.
@@ -29,7 +30,8 @@ You need [uv](https://docs.astral.sh/uv/), Node.js for the deploy, and an agent 
 1. Open https://riffle.yarden-zamir.com and sign in with GitHub.
 2. Add sources in the source editor. One profile becomes one edition of the paper.
    To start from the sources of this paper, open a share link and import the sources into a new profile:
-   [dev](https://riffle.yarden-zamir.com/share/m6fTRqPU_Tpy8oo6hBwdCg), [games](https://riffle.yarden-zamir.com/share/iEZKXyhEwHhL264-p53VWg).
+   [dev](https://riffle.yarden-zamir.com/share/m6fTRqPU_Tpy8oo6hBwdCg), [games](https://riffle.yarden-zamir.com/share/iEZKXyhEwHhL264-p53VWg),
+   [security](https://riffle.yarden-zamir.com/share/A4UR5zoS1ctO0jAIwX9xFA).
 3. Clone this repository and give the skill to your agent:
    ```sh
    git clone https://github.com/Yarden-zamir/news.git

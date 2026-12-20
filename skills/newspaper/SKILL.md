@@ -31,6 +31,21 @@ Run each helper as `uv run --no-project --python 3.12 "$SKILL/<script>" <argumen
 - Write one or two sentences per deck, at most 25 words total. Add information beyond the headline. Explain unfamiliar names for public readers. Keep facts plain. Save fresh jokes for banners, box titles, notes, classifieds and blotter charges.
 - With fewer than eight items in a section, use a lead and side stories with `flow: []`. Use status items only in a weather box. Leave routine releases to the ticker. Add links through picks so each story link carries the source and original headline.
 
+### Security desk
+
+When the paper has a security profile, it becomes its own edition, after the others. Vulnerabilities, breaches and exploits go there, so they never crowd the other editions.
+
+- Readers run the projects in the desk's release sources, plus their platforms and self-hosted apps, such as macOS, iOS, Linux, OpenSSH, git, Node.js, Python and Docker. Leave out flaws in products they do not run, such as enterprise appliances.
+- Sort each vulnerability into one tier, and give each tier a [patch box](references/issue.md#press-boxes) in that order:
+  - **Patch now**: readers run it, and it is exploited, has a public exploit, or runs code without a login.
+  - **Patch this week**: readers run it and a fix exists, with no known attacks.
+  - **Know about**: breaches, incidents and research that need no action from readers.
+- Give one vulnerability one row. Put its primary advisory in `item` and other reports of the same CVE or incident in `also`. Say what an attacker gets in `text`, the fixed versions or the workaround in `fix`, and the status.
+- Give cards only to the edition's lead and at most two side stories: the worst Patch now item, or an incident whose story matters beyond its patch.
+- Attacks on how developers work, such as poisoned agent instructions or fake fixes in issue trackers, are dev stories. Put at most one security story on the front of the dev edition.
+- Add a `numbers` entry that counts the Patch now rows and links to `#security`.
+- A security item from another section, such as one from a general news source, moves to the security edition. Put outside stories about vulnerabilities in the `security` section.
+
 ### Follow sources
 
 For outside stories, record the real URL, publication time and `bonus: true`. Give every displayed bonus item exactly one [checked Riffle source](references/riffle.md#follow-sources). Discovery and preview need write access even though they save nothing. Skip optional extras if the check is unavailable. If required coverage is blocked, keep the issue in draft and report the gap.
