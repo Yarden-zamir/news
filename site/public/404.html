@@ -47,7 +47,7 @@ h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); t
   text-transform: uppercase; color: #000000; background: var(--pink); border: var(--bw) solid var(--shadow-ink);
   border-radius: 4px; box-shadow: 2px 2px 0 0 var(--shadow-ink); transform: rotate(var(--tilt, -3deg)); }
 .sticker.info { background: var(--info); } .sticker.wait { background: var(--yellow); } .sticker.warn { background: var(--warning); }
-.sticker.bonus { background: var(--green); }
+.sticker.bonus { background: var(--green); } .sticker.alarm { background: var(--error); }
 .sticker.dev { background: var(--accent); color: var(--accent-fg); }
 .follows { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
 .follows a { color: var(--ink); text-decoration-thickness: 2px; }
@@ -209,6 +209,13 @@ h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); t
   background: var(--error); border: var(--bw) solid var(--shadow-ink); border-radius: 3px; transform: rotate(-2deg); }
 .overheard li { display: grid; gap: 0.1rem; }
 .overheard a { font-weight: 700; font-style: italic; }
+.patch > header h2::before { content: "🩹 "; }
+.patch li { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.45rem; align-items: start; }
+.patch .label { grid-column: 1 / -1; }
+.patch .sticker { --tilt: 0deg; justify-self: start; }
+.patch .what { grid-column: 2; }
+.patch .label + .what { grid-column: 1 / -1; }
+.patch .fix { grid-column: 1 / -1; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
 .classifieds ul { font-family: var(--mono); }
 .classifieds li { font-size: 0.74rem; }
 .classifieds .sticker { font-family: var(--sans); margin-right: 0.2rem; }

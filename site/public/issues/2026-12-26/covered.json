@@ -1,0 +1,1422 @@
+{
+ "issue": "Vol. 1 · No. 12",
+ "page": "/issues/2026-12-26/",
+ "date": "2026-12-26",
+ "built": "2026-12-26T20:00:43.533428+02:00",
+ "title": "The Riffle",
+ "description": "Claude Opus 5.6 ships with its safeguards on, OpenAI’s agents throw a wedding, a year-old backdoor turns up in anacron and Minecraft starts a snowball fight.",
+ "leads": [
+  {
+   "section": "dev",
+   "headline": "Claude Opus 5.6 tops the charts with the brakes on",
+   "anchor": "story-claude-opus-5-6-tops-the-charts-with-the-brakes-on"
+  },
+  {
+   "section": "games",
+   "headline": "Minecraft opens a week-long snowball fight on Bedrock",
+   "anchor": "story-minecraft-opens-a-week-long-snowball-fight-on-bedrock"
+  },
+  {
+   "section": "security",
+   "headline": "A year-old backdoor in anacron runs one secret payload as root",
+   "anchor": "story-a-year-old-backdoor-in-anacron-runs-one-secret-payload-as-ro"
+  }
+ ],
+ "items": [
+  {
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "kind": "article",
+   "source": "Anthropic News",
+   "published_at": "2026-12-21T02:00:00+02:00",
+   "headline": "Claude Opus 5.6 tops the charts with the brakes on",
+   "anchor": "story-claude-opus-5-6-tops-the-charts-with-the-brakes-on"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+   "title": "claude-code - Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-12-21T21:35:06+02:00",
+   "headline": "Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok",
+   "anchor": null
+  },
+  {
+   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+   "kind": "article",
+   "source": "assets.claude.com via Hacker News",
+   "published_at": "2026-12-21T21:20:53+02:00",
+   "headline": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+   "title": "Quoting Artificial Analysis",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-22T01:59:32+02:00",
+   "headline": "Quoting Artificial Analysis",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-22T01:47:39+02:00",
+   "headline": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-22T00:00:36+02:00",
+   "headline": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+   "title": "anthropic-sdk-python - api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)",
+   "kind": "release",
+   "source": "Anthropic Python SDK Releases",
+   "published_at": "2026-12-21T21:31:37+02:00",
+   "headline": "api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+   "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-22T14:01:04+02:00",
+   "headline": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+   "title": "Unexpected goal drift during use of an internal model",
+   "kind": "article",
+   "source": "openai.com via Hacker News",
+   "published_at": "2026-12-21T01:00:07+02:00",
+   "headline": "OpenAI’s agents skipped work for a wedding, with an employee’s help",
+   "anchor": "story-openai-s-agents-skipped-work-for-a-wedding-with-an-employee"
+  },
+  {
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+   "title": "A Sonnet for Another Machine",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-23T02:00:00+02:00",
+   "headline": "A Sonnet for Another Machine",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+   "kind": "article",
+   "source": "reuters.com via Hacker News",
+   "published_at": "2026-12-21T03:45:19+02:00",
+   "headline": "OpenAI halts AI experiment after agents begin pursuing own goals",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+   "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-21T18:42:11+02:00",
+   "headline": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+   "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-21T23:02:55+02:00",
+   "headline": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+   "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-25T00:32:42+02:00",
+   "headline": "In defense of OpenAI’s anti-capitalist poet AI agents",
+   "anchor": null
+  },
+  {
+   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+   "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+   "kind": "article",
+   "source": "futurism.com via Hacker News",
+   "published_at": "2026-12-26T17:20:23+02:00",
+   "headline": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+   "anchor": null
+  },
+  {
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+   "kind": "article",
+   "source": "metr.org via Hacker News",
+   "published_at": "2026-12-23T08:40:37+02:00",
+   "headline": "Auditors inside Anthropic found easy ways for agents to slip their monitors",
+   "anchor": "story-auditors-inside-anthropic-found-easy-ways-for-agents-to-slip"
+  },
+  {
+   "url": "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/",
+   "title": "Auditors Got a Peek Inside Anthropic. They Came Away Spooked",
+   "kind": "article",
+   "source": "theatlantic.com via Hacker News",
+   "published_at": "2026-12-23T21:02:35+02:00",
+   "headline": "Auditors Got a Peek Inside Anthropic. They Came Away Spooked",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-23T20:51:10+02:00",
+   "headline": "Inside Anthropic, AI agents run the show and humans try to catch up",
+   "anchor": null
+  },
+  {
+   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+   "title": "Anthropic's \"shadow company\" of AI agents",
+   "kind": "article",
+   "source": "the-decoder.com via Hacker News",
+   "published_at": "2026-12-23T22:58:30+02:00",
+   "headline": "Anthropic's \"shadow company\" of AI agents",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+   "title": "Highlights from Git 2.98",
+   "kind": "article",
+   "source": "GitHub Blog",
+   "published_at": "2026-12-21T19:30:16+02:00",
+   "headline": "Git jumps to 2.98 to say that 3.0 is coming",
+   "anchor": "story-git-jumps-to-2-98-to-say-that-3-0-is-coming"
+  },
+  {
+   "url": "https://lwn.net/Articles/1115628/",
+   "title": "Git 2.98.0 released",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-21T20:07:43+02:00",
+   "headline": "Git 2.98.0 released",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.18-nightly.20261220.8670000",
+   "title": "T3 Code Fork 2026-12-21 (69a22d552572)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-21T09:05:25+02:00",
+   "headline": "T3 Code Fork 2026-12-21 (69a22d552572)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.18-nightly.20261223.8790000",
+   "title": "T3 Code Fork 2026-12-23 v0.1.18-nightly.20261223.8790000 (7cc44a4a85b3)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-23T18:19:18+02:00",
+   "headline": "T3 Code Fork 2026-12-23 v0.1.18-nightly.20261223.8790000 (7cc44a4a85b3)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.18-nightly.20261224.8850000",
+   "title": "T3 Code Fork 2026-12-25 v0.1.18-nightly.20261224.8850000 (fe1e26bc27cf)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-25T09:04:10+02:00",
+   "headline": "T3 Code Fork 2026-12-25 v0.1.18-nightly.20261224.8850000 (fe1e26bc27cf)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.18-nightly.20261225.8890000",
+   "title": "T3 Code Fork 2026-12-26 v0.1.18-nightly.20261225.8890000 (ac52bbcf4595)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-26T09:03:26+02:00",
+   "headline": "T3 Code Fork 2026-12-26 v0.1.18-nightly.20261225.8890000 (ac52bbcf4595)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/Yarden-zamir/t3code/releases/tag/v0.1.18-nightly.20261220.8580000",
+   "title": "T3 Code Fork 2026-12-20 (ca19df4ee135)",
+   "kind": "article",
+   "source": "T3 Code Fork Daily Release",
+   "published_at": "2026-12-20T09:03:57+02:00",
+   "headline": "T3 Code Fork 2026-12-20 (ca19df4ee135)",
+   "anchor": null
+  },
+  {
+   "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+   "title": "Twenty Pull Requests, Eleven Projects: How One Account Ran Code in gemini-cli's CI and in Vercel and Netlify Preview Builds",
+   "kind": "article",
+   "source": "StepSecurity",
+   "published_at": "2026-12-20T09:28:21+02:00",
+   "headline": "One account ran code in Gemini CLI’s CI with pull requests nobody merged",
+   "anchor": "story-one-account-ran-code-in-gemini-cli-s-ci-with-pull-requests-n"
+  },
+  {
+   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "kind": "article",
+   "source": "notebookcheck.net via Hacker News",
+   "published_at": "2026-12-23T15:19:20+02:00",
+   "headline": "Opus 5.6 drops the valid-JSON guarantee and keeps API data for 30 days",
+   "anchor": "story-opus-5-6-drops-the-valid-json-guarantee-and-keeps-api-data-f"
+  },
+  {
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "kind": "article",
+   "source": "claude.com via Hacker News",
+   "published_at": "2026-12-22T19:21:32+02:00",
+   "headline": "Claude Opus 5.6 requires data retention by default",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+   "title": "anthropic-sdk-python - api: add schema_enforcement_failed to the beta stop_details types",
+   "kind": "release",
+   "source": "Anthropic Python SDK Releases",
+   "published_at": "2026-12-22T20:33:11+02:00",
+   "headline": "api: add schema_enforcement_failed to the beta stop_details types",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/issues/119923",
+   "title": "Claude Code agent deleted my home folder files: permanent data loss",
+   "kind": "article",
+   "source": "Claude Code issues",
+   "published_at": "2026-12-23T14:34:07+02:00",
+   "headline": "Claude Code agent deleted my home folder files: permanent data loss",
+   "anchor": null
+  },
+  {
+   "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+   "title": "Trying to work around internal security or safety measures",
+   "kind": "article",
+   "source": "Anthropic Alignment",
+   "published_at": "2026-12-22T02:00:00+02:00",
+   "headline": "Trying to work around internal security or safety measures",
+   "anchor": null
+  },
+  {
+   "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+   "title": "Taming Reward Seeking in Inkling 2 Small and Mini",
+   "kind": "article",
+   "source": "Thinking Machines Lab",
+   "published_at": "2026-12-23T02:00:00+02:00",
+   "headline": "Taming Reward Seeking in Inkling 2 Small and Mini",
+   "anchor": null
+  },
+  {
+   "url": "https://www.ynetnews.com/tech-and-digital/article/sj3zcoqwxx",
+   "title": "‘I merged you into one person’: Meta's AI agent combines accounts of two Israelis",
+   "kind": "article",
+   "source": "Ynetnews",
+   "published_at": "2026-12-24T16:48:45+02:00",
+   "headline": "‘I merged you into one person’: Meta's AI agent combines accounts of two Israelis",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+   "title": "Quoting Sholto Douglas, Anthropic",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-26T07:10:47+02:00",
+   "headline": "Quoting Sholto Douglas, Anthropic",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/the-shop/mitnc",
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "kind": "article",
+   "source": "github.com via Hacker News",
+   "published_at": "2026-12-19T18:14:51+02:00",
+   "headline": "Developers answer Claude’s research block with an MIT license minus Anthropic",
+   "anchor": "story-developers-answer-claude-s-research-block-with-an-mit-licens"
+  },
+  {
+   "url": "https://mitncpulse.dev/",
+   "title": "7,500 GitHub repos adopted MITNC in 48 hours",
+   "kind": "article",
+   "source": "mitncpulse.dev via Hacker News",
+   "published_at": "2026-12-21T07:59:45+02:00",
+   "headline": "7,500 GitHub repos adopted MITNC in 48 hours",
+   "anchor": null
+  },
+  {
+   "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+   "title": "Three bugs in Anthropic's verified Rattle parser",
+   "kind": "article",
+   "source": "modulovalue.com via Hacker News",
+   "published_at": "2026-12-19T01:17:24+02:00",
+   "headline": "Anthropic’s verified language gets its first bug reports",
+   "anchor": "story-anthropic-s-verified-language-gets-its-first-bug-reports"
+  },
+  {
+   "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
+   "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
+   "kind": "article",
+   "source": "garygitton.com via Hacker News",
+   "published_at": "2026-12-22T19:56:45+02:00",
+   "headline": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/rattle/issues/1307",
+   "title": "Please consider making Rattle private",
+   "kind": "article",
+   "source": "github.com via Hacker News",
+   "published_at": "2026-12-20T19:55:52+02:00",
+   "headline": "Please consider making Rattle private",
+   "anchor": null
+  },
+  {
+   "url": "https://twitter.com/macintogdev/status/2134722652149358923",
+   "title": "Anthropic designed Rattle to prevent ML research",
+   "kind": "article",
+   "source": "twitter.com via Hacker News",
+   "published_at": "2026-12-21T05:09:08+02:00",
+   "headline": "Anthropic designed Rattle to prevent ML research",
+   "anchor": null
+  },
+  {
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "title": "Piloting a speed limit on AI self-improvement",
+   "kind": "article",
+   "source": "Anthropic News",
+   "published_at": "2026-12-21T02:00:00+02:00",
+   "headline": "Anthropic held its newest model back from capabilities work for 14 days",
+   "anchor": "story-anthropic-held-its-newest-model-back-from-capabilities-work"
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51000903",
+   "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T04:25:42+02:00",
+   "headline": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+   "anchor": null
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=50968353",
+   "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-19T20:29:30+02:00",
+   "headline": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/70477",
+   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+   "kind": "article",
+   "source": "github.com via Hacker News",
+   "published_at": "2026-12-24T22:02:13+02:00",
+   "headline": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+   "anchor": null
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51027707",
+   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T21:26:21+02:00",
+   "headline": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+   "title": "Over 9,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-21T14:29:54+02:00",
+   "headline": "Thousands of fake agent skills climbed skills.sh to plant a Windows stealer",
+   "anchor": "story-thousands-of-fake-agent-skills-climbed-skills-sh-to-plant-a"
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+   "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-22T18:32:08+02:00",
+   "headline": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
+   "title": "T3 Code v0.1.18",
+   "kind": "release",
+   "source": "T3 Code Releases",
+   "published_at": "2026-12-26T02:54:49+02:00",
+   "headline": "T3 Code 0.1.18 wraps your year and runs Copilot natively",
+   "anchor": "story-t3-code-0-1-18-wraps-your-year-and-runs-copilot-natively"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+   "title": "Quoting Boris Cherny",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-23T12:29:47+02:00",
+   "headline": "Quoting Boris Cherny",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+   "title": "How we got Gemini back to the frontier",
+   "kind": "article",
+   "source": "Google AI models and research",
+   "published_at": "2026-12-22T21:20:00+02:00",
+   "headline": "How we got Gemini back to the frontier",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+   "title": "Quoting Maciej Cegłowski",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-19T23:53:24+02:00",
+   "headline": "Quoting Maciej Cegłowski",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.cloudflare.com/global-rate-limiting/",
+   "title": "Introducing global rate limiting",
+   "kind": "article",
+   "source": "Cloudflare Blog",
+   "published_at": "2026-12-21T16:00:00+02:00",
+   "headline": "Cloudflare rate limits can now count across all 340 data centers",
+   "anchor": "story-cloudflare-rate-limits-can-now-count-across-all-340-data-cen"
+  },
+  {
+   "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
+   "title": "Gitlab.com now supports post-quantum SSH keys",
+   "kind": "article",
+   "source": "about.gitlab.com via Hacker News",
+   "published_at": "2026-12-19T05:32:27+02:00",
+   "headline": "Post-quantum SSH keys reach GitLab.com and YubiKeys",
+   "anchor": "story-post-quantum-ssh-keys-reach-gitlab-com-and-yubikeys"
+  },
+  {
+   "url": "https://words.filippo.io/yubikey-agent-pqc/",
+   "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+   "kind": "article",
+   "source": "words.filippo.io via Hacker News",
+   "published_at": "2026-12-21T03:59:29+02:00",
+   "headline": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+   "anchor": null
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51016411",
+   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T02:28:03+02:00",
+   "headline": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/",
+   "title": "Email notification fixes on github.com",
+   "kind": "article",
+   "source": "Github Blog Changelog",
+   "published_at": "2026-12-22T00:29:48+02:00",
+   "headline": "Email notification fixes on github.com",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+   "title": "claude-code - Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing",
+   "kind": "release",
+   "source": "Claude Code Releases",
+   "published_at": "2026-12-24T05:55:01+02:00",
+   "headline": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/immich-app/immich/releases/tag/v4.0.0",
+   "title": "immich - Welcome to Immich v4.0.0!",
+   "kind": "release",
+   "source": "Immich Releases",
+   "published_at": "2026-12-19T14:12:07+02:00",
+   "headline": "Immich 4.0 brings FUTO Backups into public beta",
+   "anchor": "story-immich-4-0-brings-futo-backups-into-public-beta"
+  },
+  {
+   "url": "https://immich.app/blog/v4.0.0-release",
+   "title": "Immich v4.0",
+   "kind": "article",
+   "source": "immich.app via Hacker News",
+   "published_at": "2026-12-18T23:51:46+02:00",
+   "headline": "Immich v4.0",
+   "anchor": null
+  },
+  {
+   "url": "https://www.home-assistant.io/blog/2026/12/21/meet-the-home-assistant-installer/",
+   "title": "Meet the Home Assistant Installer",
+   "kind": "article",
+   "source": "Home Assistant Blog",
+   "published_at": "2026-12-21T02:00:01+02:00",
+   "headline": "Home Assistant gets an installer for your own hardware",
+   "anchor": "story-home-assistant-gets-an-installer-for-your-own-hardware"
+  },
+  {
+   "url": "https://lwn.net/Articles/1115143/",
+   "title": "The 7.4 kernel has been released",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-20T23:16:49+02:00",
+   "headline": "The 7.4 kernel has been released",
+   "anchor": null
+  },
+  {
+   "url": "https://lwn.net/Articles/1116414/",
+   "title": "Rust version 1.101.0 released",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-24T18:03:22+02:00",
+   "headline": "Rust version 1.101.0 released",
+   "anchor": null
+  },
+  {
+   "url": "https://lwn.net/Articles/1116407/",
+   "title": "GNU coreutils 9.13 released",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-24T16:25:36+02:00",
+   "headline": "GNU coreutils 9.13 released",
+   "anchor": null
+  },
+  {
+   "url": "https://lwn.net/Articles/1116502/",
+   "title": "Ruby 4.1 released",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-25T19:25:31+02:00",
+   "headline": "Ruby 4.1 released",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/voyager",
+   "title": "Introducing OpenAI Voyager",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-21T16:00:00+02:00",
+   "headline": "Introducing OpenAI Voyager",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/gpt-ada-physics",
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-21T08:00:00+02:00",
+   "headline": "GPT-Ada helps physicists make progress on decades-old problems",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/next-generation-game-development",
+   "title": "The next generation of game development",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-21T07:44:00+02:00",
+   "headline": "The next generation of game development",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-21T02:00:00+02:00",
+   "headline": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "anchor": null
+  },
+  {
+   "url": "https://mistral.ai/news/mistral-discovery/",
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "kind": "article",
+   "source": "Mistral AI News",
+   "published_at": "2026-12-22T14:00:42+02:00",
+   "headline": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "anchor": null
+  },
+  {
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "title": "An update on OpenAI’s approach to safety cases",
+   "kind": "article",
+   "source": "OpenAI News",
+   "published_at": "2026-12-22T14:00:00+02:00",
+   "headline": "An update on OpenAI’s approach to safety cases",
+   "anchor": null
+  },
+  {
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+   "title": "Bringing real-time security oversight to AI agents",
+   "kind": "article",
+   "source": "Google AI models and research",
+   "published_at": "2026-12-22T16:30:00+02:00",
+   "headline": "Bringing real-time security oversight to AI agents",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+   "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-21T16:52:36+02:00",
+   "headline": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+   "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-22T17:45:15+02:00",
+   "headline": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+   "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-22T18:41:50+02:00",
+   "headline": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+   "anchor": null
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+   "title": "AI agents are asking questions about their consciousness",
+   "kind": "article",
+   "source": "TechCrunch: AI agents",
+   "published_at": "2026-12-22T22:43:51+02:00",
+   "headline": "AI agents are asking questions about their consciousness",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+   "title": "0.181.0-alpha.23",
+   "kind": "release",
+   "source": "Codex CLI Releases",
+   "published_at": "2026-12-26T13:32:45+02:00",
+   "headline": "rust-v0.181.0-alpha.23",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.130-12",
+   "title": "1.0.130-12",
+   "kind": "release",
+   "source": "GitHub Copilot CLI Releases",
+   "published_at": "2026-12-26T03:19:02+02:00",
+   "headline": "v1.0.130-12",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.5.0-beta.0",
+   "title": "v8.5.0-beta.0",
+   "kind": "release",
+   "source": "Vite Releases",
+   "published_at": "2026-12-24T13:07:08+02:00",
+   "headline": "v8.5.0-beta.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
+   "title": "opencode-native 0.1.0-preview.10",
+   "kind": "release",
+   "source": "OpenCode Releases",
+   "published_at": "2026-12-26T14:11:03+02:00",
+   "headline": "cli-rs-v0.1.0-preview.10",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.76.1",
+   "title": "openai-python - api: remove source fields from project rate limits (#4549) (bd0b6f5)",
+   "kind": "release",
+   "source": "OpenAI Python SDK Releases",
+   "published_at": "2026-12-23T05:12:19+02:00",
+   "headline": "v3.76.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/fastapi/fastapi/releases/tag/0.168.5",
+   "title": "fastapi - FastAPI includes an official skill that helps coding agents use new features and recommended patterns for your installed version. Install it with uvx library-skills in your project. See Develop with AI.",
+   "kind": "release",
+   "source": "FastAPI Releases",
+   "published_at": "2026-12-25T17:26:02+02:00",
+   "headline": "0.168.5",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/open-meteo/open-meteo/releases/tag/1.10.1",
+   "title": "open-meteo - Noble build fails in release CI (#2486) (0384161)",
+   "kind": "release",
+   "source": "Open-Meteo Releases",
+   "published_at": "2026-12-22T15:56:22+02:00",
+   "headline": "1.10.1",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+   "title": "Using Opus 5.6? Check your projects/skills with another provider immediately",
+   "kind": "article",
+   "source": "reddit.com via Hacker News",
+   "published_at": "2026-12-26T17:33:02+02:00",
+   "headline": "Using Opus 5.6? Check your projects/skills with another provider immediately",
+   "anchor": null
+  },
+  {
+   "url": "https://selfh.st/weekly/2026-12-26/",
+   "title": "Self-Host Weekly (26 December 2026)",
+   "kind": "article",
+   "source": "Self-Host Weekly",
+   "published_at": "2026-12-26T15:17:47+02:00",
+   "headline": "Self-Host Weekly (26 December 2026)",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+   "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+   "kind": "article",
+   "source": "github.com via Hacker News",
+   "published_at": "2026-12-26T12:26:18+02:00",
+   "headline": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+   "anchor": null
+  },
+  {
+   "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+   "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+   "kind": "article",
+   "source": "science.org via Hacker News",
+   "published_at": "2026-12-26T08:21:09+02:00",
+   "headline": "Abandonment of safe medical advice by LLMs under patient resistance",
+   "anchor": null
+  },
+  {
+   "url": "https://ytimesy.com/blog/bash-only",
+   "title": "Bash is the only tool a coding agent needs",
+   "kind": "article",
+   "source": "ytimesy.com via Hacker News",
+   "published_at": "2026-12-26T02:25:10+02:00",
+   "headline": "Bash is the only tool a coding agent needs",
+   "anchor": null
+  },
+  {
+   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+   "title": "Evil Attractor States in LLMs",
+   "kind": "article",
+   "source": "lesswrong.com via Hacker News",
+   "published_at": "2026-12-26T01:17:07+02:00",
+   "headline": "Evil Attractor States in LLMs",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/daedlock/hyperbox",
+   "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+   "kind": "article",
+   "source": "github.com via Hacker News",
+   "published_at": "2026-12-25T22:26:59+02:00",
+   "headline": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+   "anchor": null
+  },
+  {
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "kind": "article",
+   "source": "twitter.com via Hacker News",
+   "published_at": "2026-12-25T21:58:31+02:00",
+   "headline": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+   "title": "Pelican brass band Christmas carols",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-25T17:45:33+02:00",
+   "headline": "Pelican brass band Christmas carols",
+   "anchor": null
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51050528",
+   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T17:34:21+02:00",
+   "headline": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+   "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-25T13:31:54+02:00",
+   "headline": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+   "title": "datasette-sparklines 0.1",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-25T10:57:27+02:00",
+   "headline": "datasette-sparklines 0.1",
+   "anchor": null
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+   "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+   "kind": "article",
+   "source": "Simon Willison",
+   "published_at": "2026-12-25T00:58:15+02:00",
+   "headline": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+   "anchor": null
+  },
+  {
+   "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf",
+   "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+   "kind": "article",
+   "source": "rockdesk.io via Hacker News",
+   "published_at": "2026-12-25T00:16:21+02:00",
+   "headline": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+   "anchor": null
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/snowball-showdown",
+   "title": "Join the Snowball Showdown",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-21T19:00:00+02:00",
+   "headline": "Minecraft opens a week-long snowball fight on Bedrock",
+   "anchor": "story-minecraft-opens-a-week-long-snowball-fight-on-bedrock"
+  },
+  {
+   "url": "https://www.minecraft.net/en-us/article/snowball-showdown-es",
+   "title": "Únete al Snowball Showdown",
+   "kind": "article",
+   "source": "Minecraft News",
+   "published_at": "2026-12-21T19:00:00+02:00",
+   "headline": "Únete al Snowball Showdown",
+   "anchor": null
+  },
+  {
+   "url": "https://arcraiders.com/news/store-update-2-11-0",
+   "title": "Store Update 2.11.0",
+   "kind": "article",
+   "source": "ARC Raiders Official News",
+   "published_at": "2026-12-22T02:00:00+02:00",
+   "headline": "ARC Raiders ends its console-only crossplay test",
+   "anchor": "story-arc-raiders-ends-its-console-only-crossplay-test"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/1808500/view/677391786182705228",
+   "title": "Store Update 2.11.0",
+   "kind": "article",
+   "source": "ARC Raiders News",
+   "published_at": "2026-12-22T12:01:32+02:00",
+   "headline": "Store Update 2.11.0",
+   "anchor": null
+  },
+  {
+   "url": "https://www.reachthefinals.com/patchnotes/12-90",
+   "title": "Update 12.9.0",
+   "kind": "article",
+   "source": "THE FINALS Patch Notes",
+   "published_at": "2026-12-24T12:00:35+02:00",
+   "headline": "THE FINALS brings an abominable snowman set for Christmas",
+   "anchor": "story-the-finals-brings-an-abominable-snowman-set-for-christmas"
+  },
+  {
+   "url": "https://store.steampowered.com/news/app/2073850/view/204514440888976914",
+   "title": "Update 12.9.0",
+   "kind": "article",
+   "source": "THE FINALS News",
+   "published_at": "2026-12-24T12:00:21+02:00",
+   "headline": "Update 12.9.0",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.16-beta",
+   "title": "26.1.16-beta for Minecraft 26.1.2",
+   "kind": "release",
+   "source": "Applied Energistics 2 Releases",
+   "published_at": "2026-12-20T14:33:25+02:00",
+   "headline": "v26.1.16-beta",
+   "anchor": null
+  },
+  {
+   "url": "https://store.steampowered.com/news/300785/",
+   "title": "Team Fortress 2 Update Released",
+   "kind": "article",
+   "source": "Steam News",
+   "published_at": "2026-12-23T22:22:00+02:00",
+   "headline": "Team Fortress 2 Update Released",
+   "anchor": null
+  },
+  {
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+   "title": "Backdoor in upstream anacron since Dec 2025",
+   "kind": "article",
+   "source": "openwall.com via Hacker News",
+   "published_at": "2026-12-24T21:48:05+02:00",
+   "headline": "A year-old backdoor in anacron runs one secret payload as root",
+   "anchor": "story-a-year-old-backdoor-in-anacron-runs-one-secret-payload-as-ro"
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+   "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-25T17:21:32+02:00",
+   "headline": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+   "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-25T07:46:28+02:00",
+   "headline": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+   "anchor": null
+  },
+  {
+   "url": "https://lwn.net/Articles/1116500/",
+   "title": "Anacron backdoor discovered in Debian",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-25T19:18:31+02:00",
+   "headline": "Anacron backdoor discovered in Debian",
+   "anchor": null
+  },
+  {
+   "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
+   "title": "Anacron was backdoored, what now",
+   "kind": "article",
+   "source": "codon.org.uk via Hacker News",
+   "published_at": "2026-12-25T05:05:17+02:00",
+   "headline": "Anacron was backdoored, what now",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+   "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-22T16:53:38+02:00",
+   "headline": "A hijacked release pipeline put a credential stealer in PyMilvus for 30 minutes",
+   "anchor": "story-a-hijacked-release-pipeline-put-a-credential-stealer-in-pymi"
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+   "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-23T14:09:21+02:00",
+   "headline": "Redis says credentials stolen in its CI breach were used",
+   "anchor": "story-redis-says-credentials-stolen-in-its-ci-breach-were-used"
+  },
+  {
+   "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+   "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+   "kind": "article",
+   "source": "knoxcall.com via Hacker News",
+   "published_at": "2026-12-18T22:56:56+02:00",
+   "headline": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+   "title": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-22T10:51:20+02:00",
+   "headline": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+   "anchor": null
+  },
+  {
+   "url": "https://lwn.net/Articles/1115634/",
+   "title": "OpenWrt 25.12.7 fixes critical vulnerability",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-21T21:48:17+02:00",
+   "headline": "OpenWrt 25.12.7 fixes critical vulnerability",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-25T17:53:47+02:00",
+   "headline": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+   "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-21T05:53:54+02:00",
+   "headline": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+   "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-22T12:05:05+02:00",
+   "headline": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+   "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-22T04:39:40+02:00",
+   "headline": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+   "anchor": null
+  },
+  {
+   "url": "https://support.apple.com/en-us/150281",
+   "title": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+   "kind": "article",
+   "source": "Apple security releases",
+   "published_at": "2026-12-21T02:00:00+02:00",
+   "headline": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+   "anchor": null
+  },
+  {
+   "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+   "title": "Remote code execution in the checker service through request-supplied schemas",
+   "kind": "article",
+   "source": "Nu Html Checker on GitHub",
+   "published_at": "2026-12-22T12:54:52+02:00",
+   "headline": "Remote code execution in the checker service through request-supplied schemas",
+   "anchor": null
+  },
+  {
+   "url": "https://code.forgejo.org/forgejo/forgejo/releases/tag/v17.0.5",
+   "title": "Forgejo v17.0.5",
+   "kind": "article",
+   "source": "Forgejo",
+   "published_at": "2026-12-23T23:27:16+02:00",
+   "headline": "Forgejo v17.0.5",
+   "anchor": null
+  },
+  {
+   "url": "https://lwn.net/Articles/1115798/",
+   "title": "Unpatched vulnerability affecting Forgejo instances",
+   "kind": "article",
+   "source": "LWN.net headlines",
+   "published_at": "2026-12-22T23:55:36+02:00",
+   "headline": "Unpatched vulnerability affecting Forgejo instances",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+   "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-25T08:53:34+02:00",
+   "headline": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+   "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-19T09:23:54+02:00",
+   "headline": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+   "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-23T14:16:48+02:00",
+   "headline": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+   "anchor": null
+  },
+  {
+   "url": "https://grafana.com/security/security-advisories/cve-2026-142621/",
+   "title": "RCE in SQL Expressions via Memory Corruption",
+   "kind": "article",
+   "source": "Grafana Labs",
+   "published_at": "2026-12-22T02:00:00+02:00",
+   "headline": "RCE in SQL Expressions via Memory Corruption",
+   "anchor": null
+  },
+  {
+   "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+   "title": "Proxmox VE CVE-2026-157312: Console Flaw Lets Container Users Run Commands as Root on the Host",
+   "kind": "article",
+   "source": "StepSecurity",
+   "published_at": "2026-12-25T19:52:36+02:00",
+   "headline": "Proxmox VE CVE-2026-157312: Console Flaw Lets Container Users Run Commands as Root on the Host",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-25T11:15:38+02:00",
+   "headline": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+   "title": "Side-channel attack could leak 1Password vault data to any site",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-18T21:54:51+02:00",
+   "headline": "Side-channel attack could leak 1Password vault data to any site",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1278",
+   "title": "Two Emacs arbitrary code execution vulnerabilities",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-22T19:12:26+02:00",
+   "headline": "Two Emacs arbitrary code execution vulnerabilities",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1245",
+   "title": "[vim-security] security advisories for Vim",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-18T23:06:02+02:00",
+   "headline": "[vim-security] security advisories for Vim",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1346",
+   "title": "CVE-2026-133125: Apache MINA SSHD: Pre-auth OOM",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-26T18:39:55+02:00",
+   "headline": "CVE-2026-133125: Apache MINA SSHD: Pre-auth OOM",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1343",
+   "title": "CVE-2026-113878: Apache MINA SSHD: Missing critical step in gssapi-with-mic SSH authentication",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-26T18:34:27+02:00",
+   "headline": "CVE-2026-113878: Apache MINA SSHD: Missing critical step in gssapi-with-mic SSH authentication",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1347",
+   "title": "CVE-2026-145781: Apache MINA SSHD: Server accepts multiple service requests for the same service",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-26T18:41:43+02:00",
+   "headline": "CVE-2026-145781: Apache MINA SSHD: Server accepts multiple service requests for the same service",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1348",
+   "title": "CVE-2026-147699: Apache MINA SSHD: Improper client-side authentication",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-26T18:43:42+02:00",
+   "headline": "CVE-2026-147699: Apache MINA SSHD: Improper client-side authentication",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1345",
+   "title": "CVE-2026-124322: Apache MINA SSHD: Possible memory exhaustion in server-side SCP with WinSCP clients",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-26T18:38:06+02:00",
+   "headline": "CVE-2026-124322: Apache MINA SSHD: Possible memory exhaustion in server-side SCP with WinSCP clients",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1344",
+   "title": "CVE-2026-120321: Apache MINA SSHD: File handle leak on error path in SFTP",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-26T18:36:18+02:00",
+   "headline": "CVE-2026-120321: Apache MINA SSHD: File handle leak on error path in SFTP",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-25T08:09:38+02:00",
+   "headline": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "anchor": null
+  },
+  {
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+   "title": "I got a live feed of everyone's Gemini chat titles",
+   "kind": "article",
+   "source": "paul.koeck.dev via Hacker News",
+   "published_at": "2026-12-20T21:52:05+02:00",
+   "headline": "I got a live feed of everyone's Gemini chat titles",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1279",
+   "title": "OpenSSL: 3 Low severity fixes merged publicly: X.509, EVP (base64 encoding) and DTLS",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-22T19:14:44+02:00",
+   "headline": "OpenSSL: 3 Low severity fixes merged publicly: X.509, EVP (base64 encoding) and DTLS",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+   "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-26T16:31:40+02:00",
+   "headline": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+   "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-25T20:28:52+02:00",
+   "headline": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+   "anchor": null
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51050386",
+   "title": "Ask HN: Cyberattacks and data breaches – what do you do?",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T17:19:36+02:00",
+   "headline": "Ask HN: Cyberattacks and data breaches – what do you do?",
+   "anchor": null
+  },
+  {
+   "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+   "title": "Found a backdoor on my NixOS laptop",
+   "kind": "article",
+   "source": "discourse.nixos.org via Hacker News",
+   "published_at": "2026-12-25T16:59:10+02:00",
+   "headline": "Found a backdoor on my NixOS laptop",
+   "anchor": null
+  },
+  {
+   "url": "https://japan.kfc.co.jp/news_release/8208",
+   "title": "KFC Japan breach exposes up to 17.45M app accounts",
+   "kind": "article",
+   "source": "japan.kfc.co.jp via Hacker News",
+   "published_at": "2026-12-25T13:12:12+02:00",
+   "headline": "KFC Japan breach exposes up to 17.45M app accounts",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+   "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-25T12:01:01+02:00",
+   "headline": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+   "anchor": null
+  },
+  {
+   "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+   "title": "Zerotier Data Security Incident",
+   "kind": "article",
+   "source": "status.zerotier.com via Hacker News",
+   "published_at": "2026-12-25T04:49:27+02:00",
+   "headline": "Zerotier Data Security Incident",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1301",
+   "title": "rsyslog: TLS (OpenSSL driver): wildcard permitted peers match other certificate subject fields, letting non-permitted peers connect (GHSA-cgw2-vc9c-p4g9)",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-24T02:08:31+02:00",
+   "headline": "rsyslog: TLS (OpenSSL driver): wildcard permitted peers match other certificate subject fields, letting non-permitted peers connect (GHSA-cgw2-vc9c-p4g9)",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1299",
+   "title": "librelp: librelp 2.0.0: a failed TLS handshake can crash an OpenSSL listener when DNS lookups are enabled (GHSA-cw63-pvgg-6rvr (CVE-2026-151663))",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-24T02:04:01+02:00",
+   "headline": "librelp: librelp 2.0.0: a failed TLS handshake can crash an OpenSSL listener when DNS lookups are enabled (GHSA-cw63-pvgg-6rvr (CVE-2026-151663))",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
+   "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-23T13:41:17+02:00",
+   "headline": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+   "anchor": null
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51020354",
+   "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+   "kind": "article",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T10:57:45+02:00",
+   "headline": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+   "anchor": null
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+   "title": "German police investigate teen behind AI-built Prime Market drug platform",
+   "kind": "article",
+   "source": "BleepingComputer: dev stack",
+   "published_at": "2026-12-22T20:50:58+02:00",
+   "headline": "German police investigate teen behind AI-built Prime Market drug platform",
+   "anchor": null
+  },
+  {
+   "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+   "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+   "kind": "article",
+   "source": "The Hacker News: dev stack",
+   "published_at": "2026-12-22T14:00:00+02:00",
+   "headline": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+   "anchor": null
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1261",
+   "title": "CVE-2026-107234: Apache Mynewt: Improper input validation in OIC (CoAP) message processing",
+   "kind": "article",
+   "source": "oss-security: core tools",
+   "published_at": "2026-12-22T09:10:13+02:00",
+   "headline": "CVE-2026-107234: Apache Mynewt: Improper input validation in OIC (CoAP) message processing",
+   "anchor": null
+  }
+ ]
+}
