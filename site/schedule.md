@@ -1,7 +1,7 @@
 # Weekly issue
 
-A T3 Code scheduled task runs these steps every Sunday at 09:00 local time.
-The task prompt is one line: "Weekly Riffle: in ~/Github/news/main, run `git pull --ff-only`, then read site/schedule.md and do its steps."
+A T3 Code scheduled task runs these steps every Saturday at 20:00 local time.
+The task prompt is one line: "Weekly Riffle: in ~/Github/Yarden-zamir/news/main, run `git pull --ff-only`, then read site/schedule.md and do its steps."
 To change the weekly run, change this file.
 
 ## Steps
@@ -9,8 +9,8 @@ To change the weekly run, change this file.
 Make this week's issue of The Riffle and publish it on https://news.yarden-zamir.com. The site is public.
 Use the `newspaper` skill (its steps, rules, images and Check) and the `riffle` skill.
 
-Paths: `REPO=~/Github/news/main`, `SITE=$REPO/site`, `SKILL=$REPO/skills/newspaper`.
-Run the helpers as described in the newspaper skill.
+Paths: `REPO` is the checkout that holds this file, `SITE=$REPO/site`, `SKILL=$REPO/skills/newspaper`.
+Run the helpers as described in the newspaper skill. Set `UV_PYTHON=3.13` first: the Riffle CLI needs DuckDB, which has no ready build for newer Python versions.
 
 1. If `git pull --ff-only` failed, or `git status` shows changes, stop. Reply with the output.
 2. Set `DATE` to today's local date as `YYYY-MM-DD`. Run:
@@ -53,7 +53,7 @@ Run the helpers as described in the newspaper skill.
    - `follow`: a Riffle source for each bonus item, the blotter rows included. Follow "Follow sources" of the `newspaper` skill.
      Reuse the source of an earlier issue for the same publication: copy it from the picks of that issue.
      Run `follow_check.py $SITE/desk/$DATE/items.json $SITE/desk/$DATE/picks.json`. Fix every MISSED item. Check every UNSURE item in the feed.
-     If no Riffle plugin can catch a publication, open a pull request in `~/Github/riffle` that adds the ability, with tests and spec changes.
+     If no Riffle plugin can catch a publication, open a pull request in the `Yarden-zamir/riffle` repository that adds the ability, with tests and spec changes.
      Merge it after its checks pass and its review findings are fixed. Wait until https://riffle.yarden-zamir.com runs it, then run `follow_check.py` again.
 7. Render. If the build stops, fix the picks: pick another item, make it a development, or give a bonus item its source. Then render again.
    ```sh
